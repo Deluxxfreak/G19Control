@@ -1,0 +1,490 @@
+# German source string <TAB> English translation.
+# Lines starting with # are comments, lines starting with ~ are substring rules for
+# composite status strings. "\n" is an escaped newline. Keys are matched exactly.
+# German UI text lives in XAML/code; this file is the only English UI dictionary.
+# Kept in German so the source strings stay the single source of truth.
+# A tab separates key and value because German strings contain '=' themselves
+# (e.g. "M1 = zurück" or "HOOK VK=…").
+
+# --- Container ---
+Profile-Container v1	Profile Container v1
+Diagnose	Diagnostics
+Host-Diagnosehistorie	Host diagnostics history
+%APPDATA%\G19Control\diagnostics.json – rein hostseitig. Slot-Relokalisierungen ändern weder Validierung noch Auswahl.	%APPDATA%\G19Control\diagnostics.json – host-side only. Slot relocation affects neither validation nor selection.
+Aktualisieren	Refresh
+Letzte Ereignisse	Recent events
+Datei / Import	File / Import
+Container-Abbild aus Datei	Container image from file
+Abbild öffnen…	Open image…
+Noch kein Abbild geöffnet.	No image opened yet.
+Der Import schreibt nie profiles.json oder macros.json. Es werden nur Medien extrahiert.	Import never writes profiles.json or macros.json. Only media is extracted.
+Import in Modelle prüfen	Validate import against models
+Medien nach %APPDATA%\G19Control\resources übernehmen	Copy media to %APPDATA%\G19Control\resources
+Sicherheitsgrenze: Dieser Dialog greift nicht auf die G19 zu und löst keinen Sync aus. Ein Schreiben auf den Onboard-Speicher bleibt bewusst gesperrt.	Safety boundary: this dialog never accesses the G19 and does not trigger sync. Writing to onboard memory remains deliberately disabled.
+Export	Export
+Export aus den aktuellen Host-Modellen	Export from current host models
+Videos einbetten (Standard: extern)	Embed videos (default: external)
+Ressourcen mit Brotli komprimieren, wenn es spart	Compress resources with Brotli when it saves space
+Abbild speichern…	Save image…
+PNG-Dateien werden auf 320 × 240 abgeleitet und eingebettet; GIFs werden als Animation übernommen. Originaldateien, Layouts, profiles.json und macros.json bleiben unverändert.	PNG files are derived to 320 × 240 and embedded; GIFs are kept as animations. Original files, layouts, profiles.json and macros.json remain unchanged.
+Bereit. Kein Gerätezugriff in diesem Dialog.	Ready. No device access in this dialog.
+Container-Abbild öffnen	Open container image
+Container-Abbild speichern	Save container image
+
+# --- Layer manager ---
+Globale Layer	Global layers
+Löschen	Delete
+Abläufe (Blöcke)	Flows (blocks)
+Öffnet den Block-Editor der zentralen State Engine.	Opens the block editor of the central state engine.
+Definition	Definition
+Name	Name
+Quelle	Source
+Quellname / Plugin-ID	Source name / plugin ID
+Bild oder animiertes GIF auswählen	Select an image or animated GIF
+Text (nur für Text-Layer)	Text (text layers only)
+Darf angezeigt werden, wenn	May be shown when
+z. B. time:09:00-17:00 && process:game.exe; leer = immer	e.g. time:09:00-17:00 && process:game.exe; empty = always
+Bedingung gilt zusätzlich zu Ereignisregeln. Leer = keine Einschränkung.	Condition applies in addition to event rules. Empty = no restriction.
+aktiv	active
+standardmäßig sichtbar	visible by default
+Background-Layer	Background layer
+Position und Größe	Position and size
+Breite	Width
+Höhe	Height
+Bildausschnitt in der Quelle (Applet/Karte)	Source crop (applet/card)
+0/0/0/0 oder Breite/Höhe 0 = vollständiges 320×240-Quellbild. Der Ausschnitt wird in die Zieldimension skaliert.	0/0/0/0 or width/height 0 = full 320×240 source image. The crop is scaled to the target dimensions.
+Background-Erkennung	Background removal
+Modus	Mode
+Key-Farbe	Key colour
+Toleranz %	Tolerance %
+Mindestfläche %	Minimum area %
+Konturfarbe	Outline colour
+Kontur %	Outline %
+Eingeschlossene schützen	Protect enclosed areas
+Automatic, ColorKey und ManualMask sind aktiv. Automatic bestätigt neue Farben über mehrere Frames, toleriert leichte Schwankungen und hält einen Key bei kurzen Fehlschlägen. ManualMask benötigt mindestens einen Transparent-Bereich in der Liste unten. Nur der erste sichtbare Background-Layer mit aktivem Modus bestimmt die Maske.	Automatic, ColorKey and ManualMask are active. Automatic confirms new colours across several frames, tolerates slight variations and keeps a key through brief misses. ManualMask needs at least one transparent area in the list below. Only the first visible background layer with an active mode determines the mask.
+Debug: RemoveBg pro Quelle	Debug: RemoveBg per source
+Übernehmen	Apply
+Einstellungen	Settings
+Helligkeit	Brightness
+Allgemein	General
+Zurücksetzen	Reset
+Nur im Debug-Build und nicht persistent. Screen-Mirror, Program Capture und Video bleiben immer ausgeschlossen.	Debug build only and not persistent. Screen mirror, program capture and video are always excluded.
+Manuelle Maskenbereiche	Manual mask areas
+Art	Type
++ Bereich	+ Area
+Entfernen	Remove
+Deckkraft (0-255)	Opacity (0-255)
+Z-Reihenfolge	Z-order
+Schriftgröße	Font size
+Hintergrund	Background
+Vordergrund	Foreground
+Speichern	Save
+Schließen	Close
+
+# --- LCD editor ---
+LCD-Editor	LCD Editor
+Layout	Layout
+Neu	New
+Karte anzeigen	Show card
+Entwurf · 320 × 240 (2×) · Ziehen verschiebt das Widget	Design · 320 × 240 (2×) · drag to move the widget
+Raster: 1 px · Auswahl anklicken, Werte rechts ändern	Grid: 1 px · click to select, edit values on the right
+LCD-Vorschau (echtes Rendering)	LCD preview (real rendering)
++ Widget	+ Widget
+Duplizieren	Duplicate
+Ebenen · Reihenfolge = unten nach oben	Layers · order = bottom to top
++ Ebene	+ Layer
+Ebene löschen	Delete layer
+Layout & Ebene	Layout & layer
+Layout-Hintergrund (leer = Standard)	Layout background (empty = default)
+Seek-Schritt der LCD-Tasten (1–60 s, Standard 10)	LCD key seek step (1–60 s, default 10)
+Media-Overlay: Position und Größe (320 × 240)	Media overlay: position and size (320 × 240)
+X (leer = automatisch)	X (empty = automatic)
+Y (leer = automatisch)	Y (empty = automatic)
+Alle vier Felder ausfüllen für eine feste Position; sonst erscheint das Overlay automatisch unten im aktiven Video-Widget.	Fill in all four fields for a fixed position; otherwise the overlay appears automatically at the bottom of the active video widget.
+Ebene (in der Liste wählen)	Layer (select from list)
+sichtbar	visible
+Ebenen-Hintergrund (leer = transparent)	Layer background (empty = transparent)
+Hintergrundbild (Pfad)	Background image (path)
+Hintergrundvideo (Pfad, stumm)	Background video (path, muted)
+Hintergrundvideo: Bilder/s (1–60, 30 = Ziel)	Background video: frames/s (1–60, 30 = target)
+Background-Erkennung auf Video erlauben	Allow background removal on video
+Sichtbar wenn (leer = immer)	Visible when (empty = always)
+z. B. lcd, !lcd, profile:Gaming, page:2, time:18:00-06:00, process:game.exe, mit && kombinierbar.	e.g. lcd, !lcd, profile:Gaming, page:2, time:18:00-06:00, process:game.exe; combine with &&.
+Widget	Widget
+Farbe #RRGGBB	Colour #RRGGBB
+Text / Präfix	Text / prefix
+Ebene des Widgets (leer = Basis)	Widget layer (empty = base)
+Verlauf (zweite Farbe, optional)	Gradient (second colour, optional)
+Quelle (Wert/Balken)	Source (value/bar)
+Format (z. B. {0:0} % oder HH:mm)	Format (e.g. {0:0} % or HH:mm)
+Fett	Bold
+Rechtsbündig	Right-aligned
+Zentriert	Centred
+Umbruch	Wrap
+Laufschrift	Marquee
+Blinken	Blink
+Laufschrift px/s	Marquee px/s
+Blinken ms	Blink ms
+Video wiederholen	Loop video
+Bild (Pfad)	Image (path)
+Video: Bilder/s (1–60, 30 = Ziel)	Video: frames/s (1–60, 30 = target)
+Ton auf Host wiedergeben	Play audio on host
+Lautstärke (0–100 %, 0 = stumm)	Volume (0–100 %, 0 = muted)
+Plugins (C#-DLL)	Plugins (C# DLL)
+Plugin-Ordner öffnen	Open plugin folder
+Layouts liegen in %APPDATA%\G19Control\lcd. Jede Datei wird eine eigene LCD-Karte.	Layouts are in %APPDATA%\G19Control\lcd. Each file becomes its own LCD card.
+Bild oder Video für das Widget	Select image or video for the widget
+Hintergrundbild der Ebene	Layer background image
+Hintergrundvideo der Ebene	Layer background video
+Layout "…" löschen?	Delete layout "…"?
+
+# --- Macro editor ---
+Makro-Editor	Macro Editor
+Makros	Macros
+Umbenennen	Rename
+Globaler Hotkey (z. B. Ctrl+Alt+1)	Global hotkey (e.g. Ctrl+Alt+1)
+Setzen	Set
+Hotkey entfernen	Remove hotkey
+Wiedergabe	Playback
+Toggle – 2. Auslösen stoppt (aus = neu starten)	Toggle – second trigger stops (off = restart)
+Wiederholung	Repeat
+Anzahl, wenn „x-mal“ gewählt ist	Count when "x times" is selected
+Folgemakro	Follow-up macro
+Kreiswarnung ignorieren	Ignore loop warning
+Wiedergabe übernehmen	Apply playback
+● Aufnehmen	● Record
+▶ Abspielen	▶ Play
+＋ Schritt	＋ Step
+nach oben	move up
+nach unten	move down
+Bereit.	Ready.
+
+# --- Main window ---
+Seite	Page
+Karte	Card
+LGS-Applets	LGS applets
+Pfad zu einer Applet-EXE. Vorher muss die passende x86-/x64-CLSID-Brücke aktiv sein; es wird keine LGS-Datei ersetzt.	Path to an applet EXE. The matching x86/x64 CLSID bridge must be active first; no LGS file is replaced.
+Liste	List
+Starten	Start
+Anzeigen	Show
+Konfigurieren	Configure
+Öffnet den Dialog des ausgewählten Applets, sofern es OnConfigure registriert hat.	Opens the selected applet's dialog if it registered OnConfigure.
+Beenden	Stop
+Vorschau des ausgewählten Applets; LGS liefert nur das fertige Bild, keine Einzelbitmaps.	Preview of the selected applet; LGS supplies only the finished image, no individual bitmaps.
+Alle vorhandenen LCD-Applets beim Start registrieren	Register all available LCD applets at startup
+Startet alle gefundenen Applet-EXEs im Hintergrund. Die normale G19Control-Anzeige bleibt aktiv, bis „Anzeigen“ geklickt wird.	Starts all found applet EXEs in the background. The normal G19Control display stays active until "Show" is clicked.
+Mehrere Applets können gleichzeitig laufen. „Anzeigen“ wählt in g19control das Anzeigeziel; die LCD-Tasten bleiben bei G19-Funktionen.	Several applets can run at once. "Show" selects the display target in g19control; the LCD keys keep their G19 functions.
+Layer	Layer
+Globale Layer definieren: Karte, Plugin, altes Applet oder Text. Der User entscheidet, was wann angezeigt wird.	Define global layers: card, plugin, old applet or text. The user decides what is shown when.
+Regeln	Rules
+Visueller Editor für die zentrale State Engine: Trigger, Bedingungen, Aktionen, Übergänge und Simulation.	Visual editor for the central state engine: triggers, conditions, actions, transitions and simulation.
+Abläufe	Flows
+Block-Editor der zentralen State Engine: Trigger → Bedingungen → Aktionen → Zustände.	Block editor of the central state engine: trigger → conditions → actions → states.
+Container	Container
+Testmuster	Test pattern
+Schwarz	Black
+Onboard-Test	Onboard test
+Neu verbinden	Reconnect
+Externe neu laden	Reload externals
+Externe neu geladen	External components reloaded
+Externe neu geladen mit Fehlern	External reload finished with errors
+Beendet alle Plugin-Instanzen und lädt die Plugin-Dateien erneut. Python-Skripte starten dadurch neu; C#-DLLs bleiben bis zum Programmneustart im Prozess.	Stops all plugin instances and reloads the plugin files. Python scripts restart; C# DLLs stay loaded until the app restarts.
+Anzeige	Display
+OSD-Quelle	OSD source
+Video (sonst Windows)	Video (otherwise Windows)
+Video + Windows (2 Zeilen)	Video + Windows (2 lines)
+Einblendung	Overlay
+Nur Debug: Quelle und Dauer hier ändern. Die LCD-Taste „Einstellungen“ zeigt die gewählte Ansicht.	Debug only: change source and duration here. The LCD "Settings" key shows the selected view.
+Bildschirm auf LCD	Screen to LCD
+Start	Start
+Bilder/s	Frames/s
+Verfahren	Method
+Ziel-Fenster neben den Bildschirm parken	Park target window just off the screen
+Verschiebt ein sichtbares Fenster knapp außerhalb des Desktops, damit es weiter zeichnet, aber nicht mehr stört. Beim Stoppen wird die Position wiederhergestellt.	Moves a visible window just outside the desktop so it keeps drawing without getting in the way. The position is restored on stop.
+aus	off
+Video auf LCD	Video on LCD
+Datei	File
+Wiederholen	Loop
+Ton auf Host	Audio on host
+Spielt die Tonspur dieser Datei über das Windows-Standardausgabegerät ab (kein Systemlautstärke-Eingriff).	Plays this file's audio track through the default Windows output device (no system volume change).
+Lautstärke	Volume
+Hintergrundbeleuchtung	Backlight
+Dieses Gerät hat keine frei wählbare RGB-Beleuchtung.	This device has no user-selectable RGB lighting.
+Setzen	Set
+Profile · M1 = zurück, M3 = weiter, M2 = Nr. springen	Profiles · M1 = back, M3 = forward, M2 = jump to number
+LED aus	LED off
+Aktion	Action
+Makro	Macro
+Wie Makro = Einstellung des Makros verwenden	Like macro = use the macro's setting
+Tasten	Keys
+Profil	Profile
+Argumente (optional)	Arguments (optional)
+Ebene	Layer
+Zuweisen	Assign
+Makro-Editor…	Macro editor…
+M-LEDs · Profilnummer in Binär	M LEDs · profile number in binary
+Kurz	Short
+Lang	Long
+Ziffer	Digit
+Zahl → LEDs	Number → LEDs
+LCD-Helligkeit	LCD brightness
+Tasten-Helligkeit (RGB)	Key brightness (RGB)
+Skaliert die Profilfarbe; 0 % schaltet die Tastenbeleuchtung praktisch aus, ohne die Farbe zu verlieren.	Scales the profile colour; 0 % practically turns off key lighting without losing the colour.
+Start & Infobereich (Debug)	Start & tray (Debug)
+Sprache	Language
+Mit Windows starten	Start with Windows
+Das Symbol im Infobereich öffnet Fenster, Makro-Editor und Beenden. Schließen des Fensters beendet das Programm.	The tray icon opens windows, macro editor and exit. Closing the window exits the program.
+Tasten (G/M/LCD · Medientasten-Diagnose)	Keys (G/M/LCD · media key diagnostics)
+Medientasten drücken: „HOOK VK=…“ oder „APPCOMMAND cmd=…“ zeigt die gemeldeten Codes.	Press media keys: "HOOK VK=…" or "APPCOMMAND cmd=…" shows the reported codes.
+Verbinde …	Connecting …
+Submit = Dauer des WriteFile-Aufrufs inkl. Warten auf die Bulk-Übertragung. Ein Vollbild (154112 Byte) braucht über den Overlapped-Pfad gemessen rund 13 ms.	Submit = duration of the WriteFile call including the wait for the bulk transfer. A full frame (154112 bytes) takes about 13 ms over the overlapped path.
+Fenster öffnen	Open window
+Makro-Editor	Macro editor
+G-Tasten · pro Profil frei belegbar	G keys · freely assignable per profile
+G-Taste	G key
+0 = alle vier   1 = M1   2 = M2   3 = M1+M2   4 = M3   5 = M1+M3\n6 = M2+M3   7 = M1+M2+M3   8 = MR   9 = M1+MR   (als Ziffer: 0 = alle vier)	0 = all four   1 = M1   2 = M2   3 = M1+M2   4 = M3   5 = M1+M3\n6 = M2+M3   7 = M1+M2+M3   8 = MR   9 = M1+MR   (as digit: 0 = all four)
+Kein laufendes Applet ausgewählt.	No running applet selected.
+Konfiguration verfügbar	Configuration available
+keine Optionen über LGS gemeldet	no options reported via LGS
+Bitte eine vorhandene Applet-EXE auswählen.	Please select an existing applet EXE.
+Bitte ein laufendes Applet auswählen.	Please select a running applet.
+Applet-Modus – kein Applet aktiv (Platzhalter)	Applet mode – no applet active (placeholder)
+Applet beendet – letztes Frame bleibt in der Vorschau	Applet stopped – last frame stays in preview
+Applet starten oder aus Liste wählen	Start an applet or select one from the list
+
+# --- Flow / rule editors ---
+Ablauf-Editor – State Machine	Flow Editor – State Machine
+Bausteine	Building blocks
+Baustein wählen, dann auf die Fläche klicken. Ziehen verschiebt, "Verbinden" verknüpft zwei Blöcke.	Select a block, then click on the canvas. Drag to move; "Connect" links two blocks.
+Verbinden	Connect
+Ordnen	Arrange
+Aus Regeln laden	Load from rules
+Eigenschaften	Properties
+Kein Block ausgewählt.	No block selected.
+Anwenden	Apply
+Neu laden	Reload
+Regel-Editor – Zentrale State Engine	Rule Editor – Central State Engine
+Regeln	Rules
++ Regel	+ Rule
+Kopie	Copy
+Regel	Rule
+Beschreibung	Description
+Priorität (klein zuerst)	Priority (lowest first)
+Laufzustand	Run state
+Aufrufender Scope	Calling scope
+Trigger (durch Komma getrennt, z. B. host.key:g1.press)	Triggers (comma-separated, e.g. host.key:g1.press)
+Name oder quelle:name. Leer = keine Auslösung.	Name or source:name. Empty = no trigger.
+regel aktiv	rule active
+beliebiger Trigger genügt	any trigger is sufficient
+Verknüpfung der Bedingungen	Condition combination
+Bedingungen	Conditions
++ Bedingung	+ Condition
+– Bedingung	– Condition
+Ergebnis negieren	Negate result
+Parameter	Parameter
+Aktionen	Actions
++ Aktion	+ Action
+– Aktion	– Action
+auf Antwort warten	wait for reply
+Timeout (ms)	Timeout (ms)
+Übergänge	Transitions
++ Übergang	+ Transition
+– Übergang	– Transition
+Zustandsname	State name
+Von	From
+Nach	To
+Nur Ereignis	Event only
+Bedingungen des Übergangs	Transition conditions
+Aktionen des Übergangs	Transition actions
+Simulation	Simulation
+Ereignis simulieren	Simulate event
+Quelle	Source
+Ereignisname	Event name
+Nutzlast	Payload
+Simulieren	Simulate
+Die Simulation wertet Bedingungen aus und protokolliert Aktionen und Übergänge, führt aber keine Aktion aus und ändert keine Zustände.	Simulation evaluates conditions and logs actions and transitions, but executes no actions and changes no states.
+Verlauf leeren	Clear history
+Aktivieren	Activate
+Pausieren	Pause
+Stoppen	Stop
+Zustände	States
+Protokoll	Log
+Änderungen wirken sofort; Speichern schreibt state-engine.json.	Changes take effect immediately; Save writes state-engine.json.
+
+# --- Status strings written from code-behind ---
+aktiv	active
+0–15 eingeben	Enter 0–15
+nur 0–15	only 0–15
+nicht verfügbar	unavailable
+Kein LCD verfügbar	No LCD available
+verbunden · LCore-SDK	connected · LCore-SDK
+LCD-Tasten aktiv	LCD keys active
+LCD nicht verfügbar – LGS läuft noch und hält das Display. Automatisches Beenden ist aktiv; klappt es nicht, läuft LGS als Administrator.	LCD unavailable – LGS is still running and holding the display. Automatic stop is active; if it fails, LGS is running as administrator.
+LCD nicht verfügbar (läuft LGS noch?)	LCD unavailable (is LGS still running?)
+Ruhezustand · Aufnahme pausiert	Standby · capture paused
+Ruhezustand · Verbindung getrennt	Standby · connection lost
+Bildschirm geändert · Aufnahme wird neu aufgebaut	Display changed · rebuilding capture
+Sitzung gesperrt · Aufnahme pausiert	Session locked · capture paused
+Sitzung zurück · Aufnahme wird neu aufgebaut	Session unlocked · rebuilding capture
+nicht verbunden	not connected
+LCD fehlt	LCD missing
+Beleuchtung ok	Lighting ok
+Beleuchtung fehlt	Lighting missing
+G-Tasten ok	G keys ok
+G-Tasten gesperrt	G keys blocked
+LGS-Shim aktiv	LGS shim active
+LCD nachträglich verbunden	LCD connected later
+LGS-Applets beendet – LCore bleibt aktiv	LGS applets stopped – LCore stays active
+LGS-Applets laufen weiter	LGS applets keep running
+LGS läuft weiter	LGS keeps running
+ungültiger Wert	invalid value
+LED aus – Animation gestoppt	LED off – animation stopped
+nur 0-15	only 0-15
+mindestens ein Profil bleibt erhalten	at least one profile is kept
+Bitte zuerst eine G-Taste wählen.	Please select a G key first.
+Kein Makro vorhanden – im Makro-Editor eins anlegen.	No macro available – create one in the macro editor.
+Wiederholung: bitte eine Zahl ab 1 angeben.	Repeat: please enter a number from 1.
+Tasten ungültig	Invalid keys
+Kein Zielprofil gewählt.	No target profile selected.
+Bitte ein Programm angeben.	Please specify a program.
+Bitte eine Ebene angeben (Name aus dem LCD-Editor).	Please specify a layer (name from the LCD editor).
+Bitte eine Karte angeben.	Please specify a card.
+Makro-Editor geschlossen.	Macro editor closed.
+Hotkey nicht möglich	Hotkey not possible
+Makro existiert nicht mehr.	Macro no longer exists.
+gesendet	sent
+gestartet	started
+Start fehlgeschlagen	Start failed
+Ebene: die aktuelle Karte ist kein Layout.	Layer: the current card is not a layout.
+Aktion fehlgeschlagen	Action failed
+Makro konnte nicht gestartet werden.	Macro could not be started.
+Makro fertig.	Macro finished.
+Makro abgebrochen	Macro aborted
+nicht möglich	not possible
+Direktes Video: Wiedergabe	Direct video: Playing
+Direktes Video: Pause	Direct video: Paused
+Seek-Modus AN	Seek mode ON
+Seek-Modus AUS	Seek mode OFF
+Direktes Video: Vor 	Direct video: Forward 
+Direktes Video: Zurück 	Direct video: Back 
+Fenster geparkt	window parked
+Fenster nicht mehr offen – Aufnahme beendet	Window no longer open – capture stopped
+Schleife	loop
+Bitte zuerst eine Videodatei wählen.	Please select a video file first.
+Audioausgabe nicht verfügbar.	Audio output unavailable.
+Video für das LCD wählen	Choose video for the LCD
+Lautstärke konnte nicht gespeichert werden:	Volume could not be saved:
+Layout ist noch nicht gespeichert - bitte im Editor speichern.	Layout is not saved yet - save it in the editor.
+Onboard-Kanal nicht verfügbar - MI_01/COL02 muss HidUsb sein.	Onboard channel unavailable - MI_01/COL02 must be HidUsb.
+kein Ziel gewählt	no target selected
+Der Block-Editor konnte nicht geöffnet werden:\n\n	The block editor could not be opened:\n\n
+Makro löschen	Delete macro
+~ löschen?	 delete?
+
+# --- LCD screens (drawn directly, not through WPF) ---
+Uhr	Clock
+Gerät	Device
+GERÄT	DEVICE
+HID-Kanal nicht verfügbar	HID channel unavailable
+Ebene ohne Namen - erwartet z. B. layer:toggle:Details	Layer without a name - expected e.g. layer:toggle:Details
+Bild?	Image?
+Video .	Video …
+Ziffern tippen – Enter = wechseln – Esc = abbrechen	Type digits – Enter = switch – Esc = cancel
+aktuell	current
+gesendet	sent
+übersprungen	skipped
+effektiv	effective
+Profil	Profile
+Backlight	Backlight
+Weiß	White
+Grün	Green
+
+# --- Phrase rules for composite status text (longest match wins) ---
+~LGS läuft weiter	LGS keeps running
+~LGS-Applets laufen weiter	LGS applets keep running
+~Onboard-Test läuft	Onboard test running
+~Tastatur nicht gefunden, suche weiter	keyboard not found, still searching
+~nicht gespeichert	not saved
+~nicht möglich	not possible
+~nicht verfügbar	unavailable
+~neu verbunden	reconnected
+~verbinde neu	reconnecting
+~Ruhezustand	Standby
+~Aufnahme pausiert	capture paused
+~Bildschirm geändert	Display changed
+~Sitzung gesperrt	Session locked
+~Sitzung zurück	Session unlocked
+~Anzeige: 	Display: 
+~Lautstärke 	Volume 
+~Makro 	Macro 
+~Profil 	Profile 
+~Profile · 	Profiles · 
+~Externe neu geladen	External components reloaded
+~Applet-Start fehlgeschlagen	Applet start failed
+~Seite 	Page 
+~G-Tasten 	G keys 
+~Beleuchtung 	Lighting 
+~Onboard-Test 	Onboard test 
+~Applet-Modus	Applet mode
+~gesendet 	sent 
+~übersprungen 	skipped 
+~gestartet	started
+~fehlgeschlagen	failed
+~gespeichert	saved
+~abgebrochen	aborted
+~läuft weiter	keeps running
+~läuft	running
+~Bitte 	Please 
+~Ziel 	Target 
+~Schleife	loop
+
+# --- Additional labels used by LCD screens and dialogs ---
+Ablauf-Editor	Flow Editor
+Farbe	Colour
+Letzte Taste	Last key
+stillstehende Karte (Frame-Skip aktiv)	Static card (frame skip active)
+Arbeitsspeicher	Memory
+Laufzeit	Uptime
+effektiv	effective
+Sektor	Sector
+BEREIT	READY
+Speichertest	Memory test
+Onboard-Muster-Test	Onboard pattern test
+MI_01/COL02 muss HidUsb sein.	MI_01/COL02 must be HidUsb.
+gibt es auf dieser Karte nicht.	does not exist on this card.
+ausgeblendet	hidden
+Bedingung	Condition
+Ebene	Layer
+
+# --- Confirmation dialogs (format templates keep values out of the dictionary) ---
+Makro „{0}“ löschen?	Delete macro "{0}"?
+Alle {0} Schritte in diesem Zweig löschen?	Delete all {0} steps in this branch?
+Layout "{0}" löschen?	Delete layout "{0}"?
+\n\nTrotzdem übernehmen? Die Kette läuft dann im Kreis, bis	\n\nApply anyway? The chain will loop until
+ du sie stoppst (Sicherheitsgrenze: 	 you stop it (safety limit: 
+ Glieder).	 links).
+Kreis in der Makrokette	Cycle in macro chain
+Zweig leeren	Clear branch
+Makro gelöscht.	Macro deleted.
+Zweig geleert.	Branch cleared.
+# --- Composite status fragments verified in the running UI ---
+~aktiv	active
+~Arbeit 	Work 
+~Ende-Signal	End signal
+~ lang)	 long)
+~wartet auf das erste Frame	is waiting for the first frame
+~wartet auf Frame	is waiting for a frame
+~ wartet · 	 waiting · 
+~LCD bei G19Control	LCD at G19Control
+~zeigt die Vorschau	shows the preview
+~Konfiguration verfügbar	Configuration available
+~keine Optionen über LGS gemeldet	no options reported via LGS
+~LGS liefert nur das fertige Bild	LGS supplies only the finished image
+Zahlen erwartet	Numbers expected
+Makro „{0}“ löschen?	Delete macro "{0}"?
+~verbunden · 	connected · 
+~effektiv	effective
+~LCD-Applet(s) beim Start registriert	LCD applet(s) registered at startup
+~Applet beim Start registriert	Applet registered at startup
+~Tasten 	Keys 
+~ ist nicht belegt.	 is unassigned.

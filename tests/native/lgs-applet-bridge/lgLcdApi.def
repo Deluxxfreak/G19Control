@@ -1,0 +1,5 @@
+LIBRARY LgLcdApi
+EXPORTS
+    GetInterface = GetInterface@4
+    DllRegisterServer = DllRegisterServer@0
+    DllUnregisterServer = DllUnregisterServer@0

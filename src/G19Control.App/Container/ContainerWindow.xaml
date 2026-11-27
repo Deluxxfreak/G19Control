@@ -1,0 +1,94 @@
+<Window x:Class="G19Control.App.Container.ContainerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Profile-Container v1" Height="720" Width="980"
+        MinHeight="560" MinWidth="820"
+        Background="#1B1B1F" Foreground="#E8E8EA"
+        WindowStartupLocation="CenterOwner"
+        TextOptions.TextFormattingMode="Display">
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl Background="Transparent">
+            <TabItem Header="Diagnose">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="Host-Diagnosehistorie" Style="{StaticResource CardTitle}" />
+                        <TextBlock Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                   Text="%APPDATA%\G19Control\diagnostics.json – rein hostseitig. Slot-Relokalisierungen ändern weder Validierung noch Auswahl." />
+                        <Button Content="Aktualisieren" Click="OnRefreshDiagnostics"
+                                HorizontalAlignment="Left" Margin="0,10,0,0" />
+                        <TextBlock x:Name="DiagnosticSummary" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" FontSize="12" />
+                        <TextBlock Text="Letzte Ereignisse" Style="{StaticResource CardTitle}"
+                                   Margin="0,16,0,4" />
+                        <ListBox x:Name="DiagnosticEvents" Height="340" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Datei / Import">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="Container-Abbild aus Datei" Style="{StaticResource CardTitle}" />
+                        <WrapPanel>
+                            <Button Content="Abbild öffnen…" Click="OnOpenImage" />
+                        </WrapPanel>
+                        <TextBlock x:Name="ContainerInfo" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" FontSize="12"
+                                   Text="Noch kein Abbild geöffnet." />
+
+                        <TextBlock Text="Der Import schreibt nie profiles.json oder macros.json. Es werden nur Medien extrahiert."
+                                   Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                   Margin="0,14,0,0" />
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button Content="Import in Modelle prüfen" Click="OnPreviewImport" />
+                            <Button Content="Medien nach %APPDATA%\G19Control\resources übernehmen"
+                                    Click="OnExtractMedia" Margin="8,0,0,0" />
+                        </WrapPanel>
+                        <TextBlock x:Name="ImportResult" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" FontSize="12" />
+
+                        <Border Background="#241E14" BorderBrush="#6B5426" BorderThickness="1"
+                                CornerRadius="4" Padding="10" Margin="0,18,0,0">
+                            <TextBlock Foreground="#F2C14E" FontSize="11" TextWrapping="Wrap"
+                                       Text="Sicherheitsgrenze: Dieser Dialog greift nicht auf die G19 zu und löst keinen Sync aus. Ein Schreiben auf den Onboard-Speicher bleibt bewusst gesperrt." />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Export">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="Export aus den aktuellen Host-Modellen" Style="{StaticResource CardTitle}" />
+                        <TextBlock x:Name="ExportInputInfo" TextWrapping="Wrap" FontSize="12" />
+                        <CheckBox x:Name="EmbedVideosCheck" Content="Videos einbetten (Standard: extern)"
+                                  Margin="0,12,0,0" />
+                        <CheckBox x:Name="CompressResourcesCheck"
+                                  Content="Ressourcen mit Brotli komprimieren, wenn es spart"
+                                  IsChecked="True" Margin="0,6,0,0" />
+                        <Button Content="Abbild speichern…" Click="OnExport"
+                                HorizontalAlignment="Left" Margin="0,12,0,0" />
+                        <TextBlock x:Name="ExportResult" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" FontSize="12" />
+                        <TextBlock Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                   Margin="0,16,0,0"
+                                   Text="PNG-Dateien werden auf 320 × 240 abgeleitet und eingebettet; GIFs werden als Animation übernommen. Originaldateien, Layouts, profiles.json und macros.json bleiben unverändert." />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="1" Background="#141418" BorderBrush="#33333C" BorderThickness="1"
+                CornerRadius="4" Padding="8" Margin="0,10,0,0">
+            <TextBlock x:Name="StatusText" Foreground="#9A9AA2" FontSize="11"
+                       TextWrapping="Wrap"
+                       Text="Bereit. Kein Gerätezugriff in diesem Dialog." />
+        </Border>
+    </Grid>
+</Window>

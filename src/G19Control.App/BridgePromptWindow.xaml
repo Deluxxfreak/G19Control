@@ -1,0 +1,28 @@
+<Window x:Class="G19Control.App.BridgePromptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LGS-Applet-Kompatibilität" Width="470" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="#141418" Foreground="#E8E8EA">
+    <Border BorderBrush="#34343C" BorderThickness="1" Padding="20">
+        <StackPanel>
+            <TextBlock Text="LGS-Applet-Kompatibilität" FontSize="16" FontWeight="SemiBold"
+                       Foreground="#E8E8EA" Margin="0,0,0,12"
+                       AutomationProperties.AutomationId="BridgePromptTitle" />
+            <TextBlock x:Name="QuestionText" FontSize="13" TextWrapping="Wrap"
+                       Foreground="#E8E8EA"
+                       Text="Möchtest du die Logitech-Gaming-Software-Applets über die G19Control-Bridge ausführen?"
+                       AutomationProperties.AutomationId="BridgePromptText" />
+            <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="#9A9AA2" Margin="0,12,0,10"
+                       Text="Die Bridge ermöglicht kompatiblen originalen LGS-Applets die Kommunikation mit G19Control. Dafür wird eine systemweite Windows-Registrierung angepasst. Vorhandene Einträge werden gesichert." />
+            <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="#6E6E78" Margin="0,0,0,16"
+                       Text="Die Auswahl kann später jederzeit in den Einstellungen geändert werden." />
+            <WrapPanel HorizontalAlignment="Right">
+                <Button Content="Ja, Bridge aktivieren" Padding="12,6" Margin="0,0,8,0"
+                        Click="OnYes" AutomationProperties.AutomationId="BridgePromptYesButton" />
+                <Button Content="Nein, ohne Bridge" Padding="12,6"
+                        Click="OnNo" AutomationProperties.AutomationId="BridgePromptNoButton" />
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</Window>

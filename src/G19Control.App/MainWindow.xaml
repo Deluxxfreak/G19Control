@@ -1,0 +1,793 @@
+<Window x:Class="G19Control.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:G19Control.App.Controls"
+        Title="G19 Control"
+        Height="880" Width="1200"
+        MinHeight="720" MinWidth="1200" MaxWidth="1200"
+        Background="#1B1B1F" Foreground="#E8E8EA"
+        WindowStartupLocation="CenterScreen"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <!-- Dark tabs: the default WPF TabControl paints a white content area and light headers. -->
+        <Style x:Key="DarkTabItem" TargetType="TabItem">
+            <Setter Property="Foreground" Value="#9FD8F5" />
+            <Setter Property="Background" Value="#1B1B1F" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Margin" Value="0,0,2,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="#3C3C46" BorderThickness="1"
+                                CornerRadius="4,4,0,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="ContentSite" ContentSource="Header"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#4FC3F7" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="#24495C" />
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#4FC3F7" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="DarkTabControl" TargetType="TabControl">
+            <Setter Property="Background" Value="#232327" />
+            <Setter Property="BorderBrush" Value="#3C3C46" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource DarkTabItem}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Background="#1B1B1F"
+                                    BorderBrush="#3C3C46" BorderThickness="0,0,0,1">
+                                <TabPanel x:Name="HeaderPanel" IsItemsHost="True" Margin="6,4,0,0" />
+                            </Border>
+                            <Border Grid.Row="1" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter x:Name="PART_SelectedContentHost"
+                                                  ContentSource="SelectedContent" />
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <!-- 200 px main navigation plus two 500 px content columns. -->
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- New main navigation. The three radio buttons switch the content area below. -->
+        <Border Grid.Row="0" Grid.Column="0" Background="#16161A"
+                BorderBrush="#33333C" BorderThickness="0,0,1,0">
+            <StackPanel Margin="10,14,10,10">
+                <TextBlock Text="Navigation" Style="{StaticResource CardTitle}" Margin="0,0,0,12" />
+                <RadioButton x:Name="NavLcd" Content="LCD" Style="{StaticResource MainNavItem}"
+                             GroupName="MainNavigation" IsChecked="True"
+                             Click="OnNavigate" AutomationProperties.AutomationId="NavLcd" />
+                <RadioButton x:Name="NavControl" Content="Steuerung" Style="{StaticResource MainNavItem}"
+                             GroupName="MainNavigation" Click="OnNavigate"
+                             AutomationProperties.AutomationId="NavControl" />
+                <RadioButton x:Name="NavSettings" Content="Einstellungen" Style="{StaticResource MainNavItem}"
+                             GroupName="MainNavigation" Click="OnNavigate"
+                             AutomationProperties.AutomationId="NavSettings" />
+                <TextBlock Margin="4,16,4,0" Foreground="#6E6E78" FontSize="11"
+                           TextWrapping="Wrap"
+                           Text="LCD, Steuerung und Einstellungen teilen sich dieselben Daten und denselben Gerätezugriff." />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="0" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <!-- Row 0 is the full-width LCD preview plus its tabs; row 1 holds the columns. -->
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="500" />
+                <ColumnDefinition Width="500" />
+            </Grid.ColumnDefinitions>
+
+        <!-- Row 0 spans both columns so the LCD preview is centered in the whole main area. -->
+        <Grid x:Name="LcdHeaderPanel" Grid.Row="0" Grid.ColumnSpan="2"
+              AutomationProperties.AutomationId="LcdHeaderPanel">
+            <StackPanel x:Name="DisplayPanel" Margin="0,6,0,6">
+                <TextBlock Text="LCD-Vorschau und Anzeige" Style="{StaticResource CardTitle}"
+                           HorizontalAlignment="Center" />
+                <TextBlock x:Name="LcdTitle" Text="LCD 320 × 240" Style="{StaticResource CardTitle}"
+                           HorizontalAlignment="Center" />
+                <Border BorderBrush="#3C3C46" BorderThickness="1" Background="Black" Padding="1"
+                        HorizontalAlignment="Center">
+                    <Image x:Name="LcdPreview"
+                           Width="320" Height="240" Stretch="None"
+                           RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                </Border>
+                <!-- Tabs sit directly under the preview, not in a separate side bar. -->
+                <TabControl x:Name="LcdTabs" Style="{StaticResource DarkTabControl}"
+                            Margin="0,10,0,0" AutomationProperties.AutomationId="LcdTabs">
+                    <TabItem Header="Karten" AutomationProperties.AutomationId="LcdTabCards">
+                        <StackPanel Margin="8">
+                            <TextBlock x:Name="LcdButtonHint" Text="Karte" Foreground="#9A9AA2"
+                                       FontSize="11" Margin="0,0,0,6" />
+                            <WrapPanel x:Name="PagePanel" />
+                            <TextBlock x:Name="PageStatus" Foreground="#6E6E78" FontSize="11"
+                                       TextWrapping="Wrap" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem Header="Plugins" AutomationProperties.AutomationId="LcdTabPlugins">
+                        <StackPanel Margin="8">
+                            <TextBlock Foreground="#9A9AA2" FontSize="11" TextWrapping="Wrap"
+                                       Margin="0,0,0,6"
+                                       Text="Geladene Plugin-Seiten als LCD-Karten. Python-Plugins brauchen CPython 3.14, g19_lcd und Pillow; pr0gramm.py nutzt optional Playwright und greift auf pr0gramm.com zu." />
+                            <WrapPanel x:Name="PluginPagePanel" />
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem Header="LGS-Applets" AutomationProperties.AutomationId="LcdTabApplets">
+                        <StackPanel Margin="8">
+                            <TextBlock Foreground="#9A9AA2" FontSize="11" TextWrapping="Wrap"
+                                       Margin="0,0,0,6"
+                                       Text="Jede registrierte Applet-Identität erscheint als eigene Karte. Über „Externe neu laden“ werden Applets und Plugins gemeinsam neu gestartet." />
+                            <WrapPanel x:Name="AppletPagePanel" />
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem Header="LCD-Editor" AutomationProperties.AutomationId="LcdTabEditor">
+                        <StackPanel Margin="8">
+                            <TextBlock Text="LCD-Editor und Layouts" Style="{StaticResource CardTitle}"
+                                       Margin="0,0,0,4" />
+                            <WrapPanel>
+                                <Button x:Name="LcdEditorButton" Content="LCD-Editor" Click="OnOpenLcdEditor" />
+                                <Button x:Name="ContainerButton" Content="Container" Click="OnOpenContainer" />
+                            </WrapPanel>
+                            <TextBlock Text="Layer, Regeln und Abläufe" Style="{StaticResource CardTitle}"
+                                       Margin="0,8,0,4" />
+                            <WrapPanel>
+                                <Button x:Name="LayerButton" Content="Layer" Click="OnOpenLayerManager"
+                                        ToolTip="Globale Layer definieren: Karte, Plugin, altes Applet oder Text. Der User entscheidet, was wann angezeigt wird." />
+                                <Button x:Name="RuleEditorButton" Content="Regeln" Click="OnOpenRuleEditor"
+                                        ToolTip="Visueller Editor für die zentrale State Engine: Trigger, Bedingungen, Aktionen, Übergänge und Simulation." />
+                                <Button x:Name="FlowEditorButton" Content="Abläufe" Click="OnOpenFlowEditor"
+                                        ToolTip="Block-Editor der zentralen State Engine: Trigger → Bedingungen → Aktionen → Zustände." />
+                            </WrapPanel>
+                        </StackPanel>
+                    </TabItem>
+                </TabControl>
+            </StackPanel>
+        </Grid>
+
+        <!-- Row 1 left: status and connection/debug actions only. -->
+        <ScrollViewer x:Name="LcdLeftColumn" Grid.Row="1" Grid.Column="0"
+                      AutomationProperties.AutomationId="LcdLeftColumn"
+                      VerticalScrollBarVisibility="Disabled"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <TextBlock x:Name="LcdStatus" Width="322" Margin="0,8,0,0"
+                           Foreground="#9A9AA2" FontSize="11" TextWrapping="Wrap"
+                           TextAlignment="Center" HorizontalAlignment="Center" />
+                <StackPanel x:Name="LcdActionsPanel" Margin="0,8,0,0">
+                    <TextBlock Text="Verbindung und externe Quellen" Style="{StaticResource CardTitle}"
+                               Margin="0,0,0,4" />
+                    <WrapPanel>
+                        <Button x:Name="TestPatternButton" Content="Testmuster" Click="OnTestPattern" />
+                        <Button x:Name="BlackButton" Content="Schwarz" Click="OnBlack" />
+                        <Button x:Name="OnboardTestButton" Content="Onboard-Test" Click="OnStartOnboardTest" />
+                        <Button Content="Neu verbinden" Click="OnReconnect" />
+                        <Button x:Name="ReloadExternalButton" Content="Externe neu laden" Click="OnReloadExternal"
+                                ToolTip="Lädt alle Plugins neu und startet alle bekannten LGS-Applet-EXEs erneut. Registrierungen erscheinen als eigene LCD-Karten." />
+                    </WrapPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="MainColumn" Grid.Row="1" Grid.Column="1"
+                      VerticalScrollBarVisibility="Visible"
+                      AutomationProperties.AutomationId="MainColumn">
+            <StackPanel>
+                <StackPanel x:Name="LcdGroup"
+                            AutomationProperties.AutomationId="LcdGroup">
+                <TextBlock Text="Externe Anzeige" Style="{StaticResource CardTitle}" />
+                <Border x:Name="ExternalDisplayCard" Style="{StaticResource Card}"
+                        AutomationProperties.AutomationId="ExternalDisplayCard">
+                    <StackPanel>
+                        <TextBlock Text="Quelle" Foreground="#9A9AA2" FontSize="11"
+                                   Margin="0,0,0,6" />
+                        <WrapPanel Margin="0,0,0,10">
+                            <RadioButton x:Name="ExternalSourceVideo" Content="Video auf LCD"
+                                         GroupName="ExternalSource" IsChecked="True"
+                                         Checked="OnExternalSourceChanged"
+                                         AutomationProperties.AutomationId="ExternalSourceVideo" />
+                            <RadioButton x:Name="ExternalSourceScreen" Content="Bildschirmspiegelung"
+                                         GroupName="ExternalSource" Margin="16,0,0,0"
+                                         Checked="OnExternalSourceChanged"
+                                         AutomationProperties.AutomationId="ExternalSourceScreen" />
+                        </WrapPanel>
+
+                        <!-- Nur die Einstellungen der gewählten Quelle sind sichtbar. -->
+                        <StackPanel x:Name="ExternalVideoPanel"
+                                    AutomationProperties.AutomationId="ExternalVideoPanel">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Datei" Click="OnBrowseVideo"
+                                        Margin="6,0,0,0" />
+                                <TextBox x:Name="VideoPath" />
+                            </DockPanel>
+                            <WrapPanel Margin="0,6,0,0">
+                                <Button x:Name="VideoToggle" Content="Start" Click="OnVideoToggle" />
+                                <CheckBox x:Name="VideoLoop" Content="Wiederholen" IsChecked="True"
+                                          VerticalAlignment="Center" Margin="12,0,0,0" />
+                                <TextBlock Text="Bilder/s" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                           Margin="12,0,6,0" />
+                                <ComboBox x:Name="VideoFps" Width="64" />
+                            </WrapPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <CheckBox x:Name="VideoHostAudio" Content="Ton auf Host"
+                                          VerticalAlignment="Center"
+                                          Checked="OnVideoHostAudioChanged"
+                                          Unchecked="OnVideoHostAudioChanged"
+                                          ToolTip="Spielt die Tonspur dieser Datei über das Windows-Standardausgabegerät ab (kein Systemlautstärke-Eingriff)." />
+                                <TextBlock Text="Lautstärke" Foreground="#9A9AA2"
+                                           VerticalAlignment="Center" Margin="12,0,6,0" />
+                                <Slider x:Name="VideoVolume" Width="130" Minimum="0" Maximum="100"
+                                        Value="70" VerticalAlignment="Center"
+                                        IsEnabled="{Binding IsChecked, ElementName=VideoHostAudio}"
+                                        ValueChanged="OnVideoVolumeChanged" />
+                                <TextBlock x:Name="VideoVolumeLabel" Text="70 %" Foreground="#9A9AA2"
+                                           VerticalAlignment="Center" Margin="6,0,0,0"
+                                           AutomationProperties.AutomationId="VideoVolumeLabel" />
+                                <TextBlock x:Name="VideoStatus" Foreground="#9A9AA2" FontSize="11"
+                                           VerticalAlignment="Center" Margin="12,0,0,0" MaxWidth="110"
+                                           TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                           Text="aus"
+                                           AutomationProperties.AutomationId="VideoStatus" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel x:Name="ExternalCapturePanel"
+                                    AutomationProperties.AutomationId="ExternalCapturePanel">
+                            <TextBlock Text="Bildschirm oder Fenster" Foreground="#9A9AA2" FontSize="11"
+                                       TextWrapping="Wrap" Margin="0,0,0,6" />
+                            <TextBlock Text="Monitor oder Zielfenster auswählen"
+                                       Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                       Margin="0,0,0,6" />
+                            <!-- Debug-only OSD overrides. Collapsed by default; Release never shows them. -->
+                            <StackPanel x:Name="OsdSection" Visibility="Collapsed">
+                                <TextBlock Text="OSD-Quelle" Style="{StaticResource CardTitle}" />
+                                <ComboBox x:Name="OsdSource" Margin="0,0,0,6"
+                                          SelectionChanged="OnOsdSourceChanged">
+                                    <ComboBoxItem Content="Video (sonst Windows)" Tag="Video" />
+                                    <ComboBoxItem Content="Windows" Tag="Windows" />
+                                    <ComboBoxItem Content="Video + Windows (2 Zeilen)" Tag="Both" />
+                                </ComboBox>
+                                <WrapPanel>
+                                    <TextBlock Text="Einblendung" Foreground="#9A9AA2"
+                                               VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <Slider x:Name="OsdDuration" Width="150" Minimum="0.6" Maximum="10"
+                                            TickFrequency="0.2" IsSnapToTickEnabled="True" Value="3"
+                                            ValueChanged="OnOsdDurationChanged" />
+                                    <TextBlock x:Name="OsdDurationLabel" Text="3,0 s"
+                                               Foreground="#9A9AA2" VerticalAlignment="Center"
+                                               Margin="6,0,0,0" />
+                                </WrapPanel>
+                                <TextBlock x:Name="LcdSettingsHint"
+                                           Text="Nur Debug: Quelle und Dauer hier ändern. Die LCD-Taste „Einstellungen“ zeigt die gewählte Ansicht."
+                                           Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                           Margin="0,6,0,0" />
+                            </StackPanel>
+                            <StackPanel x:Name="CaptureSection">
+                                <ComboBox x:Name="CaptureTargetSelect" Margin="0,0,0,6" />
+                                <WrapPanel>
+                                    <Button Content="Liste" Click="OnCaptureRefresh" Margin="0,0,6,0" />
+                                    <Button x:Name="CaptureToggle" Content="Start" Click="OnCaptureToggle" />
+                                    <TextBlock Text="Bilder/s" Foreground="#9A9AA2"
+                                               VerticalAlignment="Center" Margin="12,0,6,0" />
+                                    <ComboBox x:Name="CaptureFps" Width="64" />
+                                </WrapPanel>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Verfahren" Foreground="#9A9AA2"
+                                               VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <ComboBox x:Name="CaptureMethod" Width="164" />
+                                    <CheckBox x:Name="CapturePark" Content="Ziel-Fenster parken"
+                                              VerticalAlignment="Center" Margin="12,0,0,0"
+                                              ToolTip="Verschiebt ein sichtbares Fenster knapp außerhalb des Desktops, damit es weiter zeichnet, aber nicht mehr stört. Beim Stoppen wird die Position wiederhergestellt." />
+                                </WrapPanel>
+                                <TextBlock x:Name="CaptureStatus" Foreground="#9A9AA2" FontSize="11"
+                                           Margin="0,6,0,0" TextWrapping="Wrap" Text="aus" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Die Hintergrundbeleuchtung gehört zur Steuerung und liegt jetzt in ControlGroup. -->
+                </StackPanel>
+
+                <StackPanel x:Name="ControlGroup" Visibility="Collapsed"
+                            AutomationProperties.AutomationId="ControlGroup">
+                <TextBlock Text="Steuerung" FontSize="15" FontWeight="SemiBold"
+                           Foreground="#E8E8EA" Margin="0,0,0,10" />
+                <!-- Links zwei große Module, rechts drei kompakte Karten. Keine Einklappfunktion. -->
+                <Grid x:Name="ControlGrid" AutomationProperties.AutomationId="ControlGrid">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="0.85*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel x:Name="ControlLeftColumn" Grid.Column="0">
+                    <Border x:Name="ProfileCard"
+                            Style="{StaticResource Card}"
+                            AutomationProperties.AutomationId="ProfileCard">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Profile verwalten" Style="{StaticResource CardTitle}"
+                                           Margin="0,0,0,2" />
+                                <TextBlock Text="Neu · Löschen · LED aus" Foreground="#6E6E78"
+                                           FontSize="11" Margin="0,0,0,8" />
+                            </StackPanel>
+                            <ListBox x:Name="ProfileList" Grid.Row="1" MinHeight="120"
+                                     Margin="0,2,0,8" SelectionChanged="OnProfileSelected"
+                                     AutomationProperties.AutomationId="ProfileList" />
+                            <StackPanel Grid.Row="2">
+                                <WrapPanel>
+                                    <Button Content="Neu" Click="OnProfileAdd" Margin="0,0,6,6" />
+                                    <Button Content="Löschen" Click="OnProfileDelete" Margin="0,0,6,6" />
+                                    <Button Content="LED aus" Click="OnProfileLedOff" Margin="0,0,6,6" />
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <TextBlock Text="Name" VerticalAlignment="Center"
+                                               Foreground="#9A9AA2" Margin="0,0,6,0" />
+                                    <TextBox x:Name="ProfileName" Width="170"
+                                             KeyDown="OnProfileNameKeyDown"
+                                             AutomationProperties.AutomationId="ProfileName" />
+                                    <Button Content="Übernehmen" Click="OnRenameProfile"
+                                            Margin="6,0,6,6" />
+                                </StackPanel>
+                                <TextBlock x:Name="ProfileStatus" Foreground="#9A9AA2" FontSize="11"
+                                           Margin="0,4,0,0" TextWrapping="Wrap"
+                                           AutomationProperties.AutomationId="ProfileStatus" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="GKeyCard"
+                            Style="{StaticResource Card}"
+                            AutomationProperties.AutomationId="GKeyCard">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="G-Tasten belegen" Style="{StaticResource CardTitle}"
+                                           Margin="0,0,0,2" />
+                                <TextBlock Text="G1–G12 · profilabhängig" Foreground="#6E6E78"
+                                           FontSize="11" Margin="0,0,0,8" />
+                            </StackPanel>
+                            <ListBox x:Name="GKeyList" Grid.Row="1" MinHeight="168"
+                                     FontFamily="Consolas" FontSize="11" Margin="0,2,0,8"
+                                     SelectionChanged="OnGKeySelected"
+                                     AutomationProperties.AutomationId="GKeyList" />
+                            <StackPanel Grid.Row="2">
+                        <WrapPanel Margin="0,6,0,0">
+                            <TextBlock Text="G-Taste" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Margin="0,0,6,0" />
+                            <ComboBox x:Name="GKeySelect" Width="76" Margin="0,0,14,0"
+                                      SelectionChanged="OnActionTargetChanged" />
+                            <TextBlock Text="Aktion" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Margin="0,0,6,0" />
+                            <ComboBox x:Name="ActionKindSelect" Width="158" Margin="0"
+                                      SelectionChanged="OnActionKindChanged" />
+                        </WrapPanel>
+
+                        <StackPanel x:Name="ActionMacroPanel" Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="Collapsed">
+                            <TextBlock Text="Makro" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="64" />
+                            <ComboBox x:Name="ActionMacroSelect" Width="250" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="ActionMacroRepeatPanel" Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="Collapsed">
+                            <TextBlock Text="Wiederholung" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="64" />
+                            <ComboBox x:Name="ActionRepeatMode" Width="130" Margin="0,0,6,0"
+                                      ToolTip="Wie Makro = Einstellung des Makros verwenden" />
+                            <TextBox x:Name="ActionRepeatCount" Width="64"
+                                     ToolTip="Anzahl, wenn „x-mal“ gewählt ist" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="ActionKeysPanel" Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="Collapsed">
+                            <TextBlock Text="Tasten" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="64" />
+                            <TextBox x:Name="ActionKeysText" Width="250" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="ActionProfilePanel" Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="Collapsed">
+                            <TextBlock Text="Profil" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="64" />
+                            <ComboBox x:Name="ActionProfileSelect" Width="250" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="ActionLaunchPanel" Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="Collapsed">
+                            <TextBlock Text="Start" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="64" />
+                            <TextBox x:Name="ActionLaunchPath" Width="260" />
+                            <Button Content="…" MinWidth="28" Margin="4,0,4,0" Click="OnBrowseActionProgram" />
+                            <TextBox x:Name="ActionLaunchArgs" Width="150"
+                                     ToolTip="Argumente (optional)" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="ActionLayerPanel" Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="Collapsed">
+                            <TextBlock Text="Ebene" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="64" />
+                            <ComboBox x:Name="ActionLayerOp" Width="110" Margin="0,0,6,0" />
+                            <ComboBox x:Name="ActionLayerSelect" Width="180" IsEditable="True" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="ActionPagePanel" Orientation="Horizontal" Margin="0,6,0,0"
+                                    Visibility="Collapsed">
+                            <TextBlock Text="Karte" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="64" />
+                            <ComboBox x:Name="ActionPageSelect" Width="250" IsEditable="True" />
+                        </StackPanel>
+
+                            <WrapPanel Margin="0,8,0,0">
+                                <TextBlock Text="Aktion zuweisen · Entfernen" Foreground="#6E6E78"
+                                           FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <Button Content="Zuweisen" Click="OnAssignGKey" />
+                                <Button Content="Entfernen" Click="OnClearGKey" />
+                                <Button Content="Makro-Editor…" Click="OnOpenMacroEditor" Margin="12,0,6,6" />
+                            </WrapPanel>
+                            <TextBlock x:Name="ActionStatus" Foreground="#9A9AA2" FontSize="11"
+                                       TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ControlRightColumn" Grid.Column="1">
+                    <Border x:Name="ModeLedCard" Margin="0"
+                            Style="{StaticResource Card}"
+                            AutomationProperties.AutomationId="ModeLedCard">
+                        <StackPanel>
+                            <TextBlock Text="M-LEDs" Style="{StaticResource CardTitle}"
+                                       Margin="0,0,0,2" />
+                            <TextBlock Text="Binäre Profilanzeige und Signal" Foreground="#6E6E78"
+                                       FontSize="11" Margin="0,0,0,8"
+                                       ToolTip="0 = alle vier · 1 = M1 · 2 = M2 · 3 = M1+M2 · 4 = M3 · 5 = M1+M3 · 6 = M2+M3 · 7 = M1+M2+M3 · 8 = MR · 9 = M1+MR" />
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
+                                <StackPanel Margin="0,0,14,0">
+                                    <Border x:Name="LedM1" Width="30" Height="30" CornerRadius="15"
+                                            Background="#26262C" BorderBrush="#3C3C46" BorderThickness="1" />
+                                    <TextBlock Text="M1" FontSize="11" Foreground="#9A9AA2"
+                                               HorizontalAlignment="Center" Margin="0,4,0,0"
+                                               AutomationProperties.AutomationId="LedM1Label" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,14,0">
+                                    <Border x:Name="LedM2" Width="30" Height="30" CornerRadius="15"
+                                            Background="#26262C" BorderBrush="#3C3C46" BorderThickness="1" />
+                                    <TextBlock Text="M2" FontSize="11" Foreground="#9A9AA2"
+                                               HorizontalAlignment="Center" Margin="0,4,0,0"
+                                               AutomationProperties.AutomationId="LedM2Label" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,14,0">
+                                    <Border x:Name="LedM3" Width="30" Height="30" CornerRadius="15"
+                                            Background="#26262C" BorderBrush="#3C3C46" BorderThickness="1" />
+                                    <TextBlock Text="M3" FontSize="11" Foreground="#9A9AA2"
+                                               HorizontalAlignment="Center" Margin="0,4,0,0"
+                                               AutomationProperties.AutomationId="LedM3Label" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,18,0">
+                                    <Border x:Name="LedMR" Width="30" Height="30" CornerRadius="15"
+                                            Background="#26262C" BorderBrush="#3C3C46" BorderThickness="1" />
+                                    <TextBlock Text="MR" FontSize="11" Foreground="#9A9AA2"
+                                               HorizontalAlignment="Center" Margin="0,4,0,0"
+                                               AutomationProperties.AutomationId="LedMRLabel" />
+                                </StackPanel>
+                                <TextBlock x:Name="LedReadout" Text="–" Foreground="#E8E8EA" FontSize="12"
+                                           VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="330" />
+                            </StackPanel>
+
+                            <!-- Debug-only: release uses the default timings from Profile.Led. -->
+                            <StackPanel x:Name="LedTimingDebugPanel" Orientation="Horizontal" Margin="0,8,0,0"
+                                        Visibility="Collapsed"
+                                        AutomationProperties.AutomationId="LedTimingDebugPanel">
+                                <TextBlock Text="Kurz" Foreground="#9A9AA2" VerticalAlignment="Center" />
+                                <TextBox x:Name="LedShortPulse" Width="52" Margin="4,0,12,0"
+                                         AutomationProperties.AutomationId="DebugLedShortPulse" />
+                                <TextBlock Text="Lang" Foreground="#9A9AA2" VerticalAlignment="Center" />
+                                <TextBox x:Name="LedLongPulse" Width="52" Margin="4,0,12,0" />
+                                <TextBlock Text="Ziffer" Foreground="#9A9AA2" VerticalAlignment="Center" />
+                                <TextBox x:Name="LedDigitHold" Width="52" Margin="4,0,4,0" />
+                                <TextBlock Text="ms" Foreground="#9A9AA2" VerticalAlignment="Center" />
+                                <Button Content="Übernehmen" Click="OnApplyLedTimings" Margin="12,0,0,0" />
+                                <TextBlock x:Name="LedTimingStatus" Foreground="#6E6E78" FontSize="11"
+                                           VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </StackPanel>
+
+                            <!-- Debug-only: the number-to-LED probe is a development aid. -->
+                            <StackPanel x:Name="LedProbeDebugPanel" Orientation="Horizontal" Margin="0,8,0,0"
+                                        Visibility="Collapsed"
+                                        AutomationProperties.AutomationId="LedProbeDebugPanel">
+                                <TextBlock Text="Zahl → LEDs" Foreground="#9A9AA2" VerticalAlignment="Center" />
+                                <TextBox x:Name="LedProbe" Width="52" Margin="6,0,8,0"
+                                         TextChanged="OnLedProbeChanged"
+                                         AutomationProperties.AutomationId="DebugLedProbe" />
+                                <TextBlock x:Name="LedProbeResult" Foreground="#E8E8EA" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="MacroCard" Margin="0"
+                            Style="{StaticResource Card}"
+                            AutomationProperties.AutomationId="MacroCard">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Makros" Style="{StaticResource CardTitle}"
+                                       Margin="0,0,0,2" />
+                            <TextBlock Grid.Row="1" Text="Aufzeichnen und bearbeiten"
+                                       Foreground="#6E6E78" FontSize="11" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="2" Foreground="#9A9AA2" FontSize="11"
+                                       TextWrapping="Wrap" VerticalAlignment="Top"
+                                       Text="Makros werden im eigenen Editor aufgezeichnet oder bearbeitet und anschließend einer G-Taste zugeordnet." />
+                            <Button Grid.Row="3" Content="Makro-Editor öffnen"
+                                    Style="{StaticResource AccentPillButton}"
+                                    Click="OnOpenMacroEditor" Margin="0,12,0,0"
+                                    AutomationProperties.AutomationId="ControlMacroButton" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Kompakte Karte rechts unten: Farbrad und Presets nebeneinander, ohne HEX-Feld. -->
+                    <Border x:Name="BacklightCard" Margin="0,12,0,0"
+                            Style="{StaticResource Card}"
+                            AutomationProperties.AutomationId="BacklightCard">
+                        <StackPanel>
+                            <TextBlock Text="Hintergrundbeleuchtung" Style="{StaticResource CardTitle}"
+                                       Margin="0,0,0,2" />
+                            <TextBlock Text="Farbwahl · Helligkeitsregler · Presets"
+                                       Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                       Margin="0,0,0,8" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Background="#1B1B1F" BorderBrush="#33333C" BorderThickness="1"
+                                        CornerRadius="4" Margin="0,0,10,0">
+                                    <controls:ColorWheel x:Name="BacklightWheel"
+                                                         HorizontalAlignment="Center"
+                                                         VerticalAlignment="Center"
+                                                         ToolTip="Winkel = Farbton, Abstand = Sättigung, Regler = Helligkeit"
+                                                         AutomationProperties.AutomationId="BacklightColorWheel" />
+                                </Border>
+                                <WrapPanel x:Name="ColorPanel" Grid.Column="1"
+                                           VerticalAlignment="Top"
+                                           AutomationProperties.AutomationId="ColorPanel" />
+                            </Grid>
+                            <TextBlock x:Name="ColorStatus" Margin="0,6,0,0"
+                                       Foreground="#6E6E78" FontSize="10" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                            <TextBlock x:Name="FixedBacklightHint"
+                                       Text="Dieses Gerät hat keine frei wählbare RGB-Beleuchtung."
+                                       Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                       Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+                    </StackPanel>
+                </Grid>
+                </StackPanel>
+
+                <StackPanel x:Name="SettingsGroup" Visibility="Collapsed"
+                            AutomationProperties.AutomationId="SettingsGroup">
+                <TextBlock Text="Einstellungen" FontSize="15" FontWeight="SemiBold"
+                           Foreground="#E8E8EA" Margin="0,0,0,10" />
+                <TextBlock Text="Geräte- und Treibereinstellungen" Style="{StaticResource CardTitle}" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock x:Name="SettingsDeviceInfo" Text="nicht verbunden"
+                                   Foreground="#CFCFD6" FontSize="12" TextWrapping="Wrap"
+                                   AutomationProperties.AutomationId="SettingsDeviceInfo" />
+                        <TextBlock Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                   Margin="0,8,0,0"
+                                   Text="Nur das LCD-Interface MI_00 wird für die direkte Anzeige genutzt; MI_01 bleibt bei HidUsb für Beleuchtung und Tasten." />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Verbindungsverwaltung" Style="{StaticResource CardTitle}" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Foreground="#9A9AA2" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"
+                                   Text="Baut LCD, Beleuchtung und Tastenhandles neu auf, z. B. nach Standby oder einem Treiberwechsel." />
+                        <Button Content="Neu verbinden" Click="OnReconnect" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Allgemeine Anwendungseinstellungen" Style="{StaticResource CardTitle}" />
+                <Border x:Name="GeneralSettingsCard" Style="{StaticResource Card}"
+                        AutomationProperties.AutomationId="GeneralSettingsCard">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="Sprache" Foreground="#9A9AA2" VerticalAlignment="Center"
+                                       Width="120" />
+                            <ComboBox x:Name="LanguageSelect" Width="180"
+                                      SelectionChanged="OnLanguageSelected"
+                                      AutomationProperties.AutomationId="LanguageSelect">
+                                <ComboBoxItem Content="Deutsch" Tag="de" />
+                                <ComboBoxItem Content="English" Tag="en" />
+                            </ComboBox>
+                        </StackPanel>
+                        <CheckBox x:Name="AutostartCheck" Content="Mit Windows starten"
+                                  Margin="0,0,0,4" Checked="OnAutostartToggled"
+                                  Unchecked="OnAutostartToggled"
+                                  AutomationProperties.AutomationId="AutostartCheck" />
+                        <TextBlock x:Name="AutostartStatus" Foreground="#9A9AA2" FontSize="11"
+                                   TextWrapping="Wrap" Margin="0,0,0,10"
+                                   AutomationProperties.AutomationId="AutostartStatus" />
+
+                        <TextBlock Text="Helligkeit" Style="{StaticResource CardTitle}" />
+                        <!-- LCD-Helligkeit wird direkt auf der Einstellungsseite gesetzt. -->
+                        <StackPanel x:Name="DisplayBrightnessCard"
+                                    AutomationProperties.AutomationId="DisplayBrightnessCard">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="LCD-Helligkeit" Foreground="#9A9AA2"
+                                           VerticalAlignment="Center" Width="120" />
+                                <Slider x:Name="Brightness" Width="180" Minimum="0" Maximum="100" Value="100"
+                                        TickFrequency="10" IsSnapToTickEnabled="True"
+                                        ValueChanged="OnBrightnessChanged" VerticalAlignment="Center"
+                                        AutomationProperties.AutomationId="DisplayBrightnessSlider" />
+                                <TextBlock x:Name="BrightnessLabel" Text="100 %" Foreground="#9A9AA2"
+                                           VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                        <!-- Debug-only: the redundant keyboard brightness slider stays inspectable. -->
+                        <StackPanel x:Name="KeyBrightnessCard" Margin="0,10,0,0"
+                                    Visibility="Collapsed"
+                                    AutomationProperties.AutomationId="DebugKeyBrightnessCard">
+                            <TextBlock Text="Tasten-Helligkeit (RGB)" Style="{StaticResource CardTitle}" />
+                            <StackPanel Orientation="Horizontal">
+                                <Slider x:Name="KeyBrightness" Width="180" Minimum="0" Maximum="100" Value="100"
+                                        TickFrequency="5" IsSnapToTickEnabled="True"
+                                        ValueChanged="OnKeyBrightnessChanged" VerticalAlignment="Center"
+                                        AutomationProperties.AutomationId="DebugKeyBrightnessSlider" />
+                                <TextBlock x:Name="KeyBrightnessLabel" Text="100 %" Width="60"
+                                           VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </StackPanel>
+                            <TextBlock Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                       Text="Skaliert die Profilfarbe; 0 % schaltet die Tastenbeleuchtung praktisch aus, ohne die Farbe zu verlieren." />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Plugin-Verwaltung und Diagnose" Style="{StaticResource CardTitle}" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Foreground="#9A9AA2" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"
+                                   Text="Plugins werden aus %APPDATA%\G19Control\plugins geladen. „Externe neu laden“ lädt sie zusammen mit den registrierten LGS-Applets neu." />
+                        <WrapPanel>
+                            <Button Content="Externe neu laden" Click="OnReloadExternal" />
+                            <Button Content="Plugin-Ordner öffnen" Click="OnOpenFolder" Tag="Plugins"
+                                    AutomationProperties.AutomationId="OpenPluginsFolderButton" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="LGS-Applet-Bridge" Style="{StaticResource CardTitle}" />
+                <Border Style="{StaticResource Card}" AutomationProperties.AutomationId="BridgeCard">
+                    <StackPanel>
+                        <TextBlock x:Name="BridgeStatusText" Text="Status: Inaktiv"
+                                   Foreground="#CFCFD6" FontSize="12" TextWrapping="Wrap"
+                                   AutomationProperties.AutomationId="BridgeStatusText" />
+                        <TextBlock Foreground="#9A9AA2" FontSize="11" TextWrapping="Wrap"
+                                   Margin="0,6,0,8"
+                                   Text="Kompatible originale LGS-Applets können über die Bridge mit G19Control sprechen. Aktivieren und Deaktivieren fragen Administratorrechte an; der normale Betrieb bleibt ohne Admin." />
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button x:Name="BridgeActivateButton" Content="Bridge aktivieren"
+                                    Click="OnBridgeActivate" Margin="0,0,8,0"
+                                    AutomationProperties.AutomationId="BridgeActivateButton" />
+                            <Button x:Name="BridgeDeactivateButton" Content="Bridge deaktivieren"
+                                    Click="OnBridgeDeactivate"
+                                    AutomationProperties.AutomationId="BridgeDeactivateButton" />
+                        </WrapPanel>
+                        <TextBlock Text="Registrierte x86-/x64-Pfade" Foreground="#9A9AA2"
+                                   FontSize="11" Margin="0,0,0,2" />
+                        <TextBox x:Name="BridgePathsText" Style="{StaticResource CopyableInfoText}"
+                                 Margin="0,0,0,6"
+                                 AutomationProperties.AutomationId="BridgePathsText" />
+                        <TextBlock x:Name="BridgeBackupStatusText" Foreground="#6E6E78"
+                                   FontSize="11" TextWrapping="Wrap"
+                                   AutomationProperties.AutomationId="BridgeBackupStatusText" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Informationen und Protokolle" Style="{StaticResource CardTitle}" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock x:Name="InfoVersionText" Foreground="#CFCFD6" FontSize="12"
+                                   TextWrapping="Wrap"
+                                   AutomationProperties.AutomationId="InfoVersionText" />
+                        <TextBox x:Name="InfoPathsText" Style="{StaticResource CopyableInfoText}"
+                                 Margin="0,6,0,8"
+                                 AutomationProperties.AutomationId="InfoPathsText" />
+                        <WrapPanel>
+                            <Button Content="Support-Info kopieren" Click="OnCopySupportInfo"
+                                    AutomationProperties.AutomationId="CopySupportInfoButton" />
+                            <Button Content="Datenordner öffnen" Click="OnOpenFolder" Tag="Data"
+                                    AutomationProperties.AutomationId="OpenDataFolderButton" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Expander x:Name="KeyDiagnosticsCard" Style="{StaticResource CardExpander}"
+                          Header="Tasten (G/M/LCD · Medientasten-Diagnose)" IsExpanded="False">
+                    <StackPanel>
+
+                        <TextBlock Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                   Margin="0,0,0,4"
+                                   Text="Medientasten drücken: „HOOK VK=…“ oder „APPCOMMAND cmd=…“ zeigt die gemeldeten Codes." />
+                        <ListBox x:Name="KeyLog" Height="120" FontFamily="Consolas" FontSize="11" />
+                    </StackPanel>
+                </Expander>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+        </Grid>
+
+        <!-- Status bar -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#232327" BorderBrush="#33333C"
+                BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,4,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <DockPanel Grid.Column="0" LastChildFill="True">
+                    <TextBlock x:Name="LcdStatusBadge" DockPanel.Dock="Left" VerticalAlignment="Center"
+                               Foreground="#9A9AA2" FontSize="11" Text="" />
+                    <TextBlock x:Name="StatusBar" Foreground="#9A9AA2" FontSize="11"
+                               TextTrimming="CharacterEllipsis" Text="Verbinde …"
+                               Margin="6,0,0,0" />
+                </DockPanel>
+                <TextBlock x:Name="LcdStats" Grid.Column="1" Foreground="#6E6E78" FontSize="11"
+                           Margin="12,0,32,0" Text=""
+                           ToolTip="Submit = Dauer des WriteFile-Aufrufs inkl. Warten auf die Bulk-Übertragung. Ein Vollbild (154112 Byte) braucht über den Overlapped-Pfad gemessen rund 13 ms." />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
