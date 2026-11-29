@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>G19Control.SamplePlugin</RootNamespace>
+    <AssemblyName>G19Control.SamplePlugin</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\G19Control.LcdSdk\G19Control.LcdSdk.csproj">
+      <!-- The SDK is loaded by the host; it must not be copied next to the plugin. -->
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>

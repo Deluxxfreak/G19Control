@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>G19Control.LgsIpc</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\G19Control.Core\G19Control.Core.csproj" />
+    <ProjectReference Include="..\G19Control.LgsShim\G19Control.LgsShim.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,2350 @@
+# German source string <TAB> English translation.
+# Lines starting with # are comments, lines starting with ~ are substring rules for
+# composite status strings. "\n" is an escaped newline. Keys are matched exactly.
+# German UI text lives in XAML/code; this file is the only English UI dictionary.
+# Kept in German so the source strings stay the single source of truth.
+# A tab separates key and value because German strings contain '=' themselves
+# (e.g. "M1 = zurück" or "HOOK VK=…").
+
+# --- Container ---
+Profile-Container v1	Profile Container v1
+Diagnose	Diagnostics
+Host-Diagnosehistorie	Host diagnostics history
+%APPDATA%\G19Control\diagnostics.json – rein hostseitig. Slot-Relokalisierungen ändern weder Validierung noch Auswahl.	%APPDATA%\G19Control\diagnostics.json – host-side only. Slot relocation affects neither validation nor selection.
+Aktualisieren	Refresh
+Letzte Ereignisse	Recent events
+Datei / Import	File / Import
+Container-Abbild aus Datei	Container image from file
+Abbild öffnen…	Open image…
+Noch kein Abbild geöffnet.	No image opened yet.
+Der Import schreibt nie profiles.json oder macros.json. Es werden nur Medien extrahiert.	Import never writes profiles.json or macros.json. Only media is extracted.
+Import in Modelle prüfen	Validate import against models
+Medien nach %APPDATA%\G19Control\resources übernehmen	Copy media to %APPDATA%\G19Control\resources
+Sicherheitsgrenze: Dieser Dialog greift nicht auf die G19 zu und löst keinen Sync aus. Ein Schreiben auf den Onboard-Speicher bleibt bewusst gesperrt.	Safety boundary: this dialog never accesses the G19 and does not trigger sync. Writing to onboard memory remains deliberately disabled.
+Export	Export
+Export aus den aktuellen Host-Modellen	Export from current host models
+Videos einbetten (Standard: extern)	Embed videos (default: external)
+Ressourcen mit Brotli komprimieren, wenn es spart	Compress resources with Brotli when it saves space
+Abbild speichern…	Save image…
+PNG-Dateien werden auf 320 × 240 abgeleitet und eingebettet; GIFs werden als Animation übernommen. Originaldateien, Layouts, profiles.json und macros.json bleiben unverändert.	PNG files are derived to 320 × 240 and embedded; GIFs are kept as animations. Original files, layouts, profiles.json and macros.json remain unchanged.
+Bereit. Kein Gerätezugriff in diesem Dialog.	Ready. No device access in this dialog.
+Container-Abbild öffnen	Open container image
+Container-Abbild speichern	Save container image
+
+# --- Layer manager ---
+Globale Layer	Global layers
+Löschen	Delete
+Abläufe (Blöcke)	Flows (blocks)
+Öffnet den Block-Editor der zentralen State Engine.	Opens the block editor of the central state engine.
+Definition	Definition
+Name	Name
+Quelle	Source
+Quellname / Plugin-ID	Source name / plugin ID
+Bild oder animiertes GIF auswählen	Select an image or animated GIF
+Text (nur für Text-Layer)	Text (text layers only)
+Darf angezeigt werden, wenn	May be shown when
+z. B. time:09:00-17:00 && process:game.exe; leer = immer	e.g. time:09:00-17:00 && process:game.exe; empty = always
+Bedingung gilt zusätzlich zu Ereignisregeln. Leer = keine Einschränkung.	Condition applies in addition to event rules. Empty = no restriction.
+aktiv	active
+standardmäßig sichtbar	visible by default
+Background-Layer	Background layer
+Position und Größe	Position and size
+Breite	Width
+Höhe	Height
+Bildausschnitt in der Quelle (Applet/Karte)	Source crop (applet/card)
+0/0/0/0 oder Breite/Höhe 0 = vollständiges 320×240-Quellbild. Der Ausschnitt wird in die Zieldimension skaliert.	0/0/0/0 or width/height 0 = full 320×240 source image. The crop is scaled to the target dimensions.
+Background-Erkennung	Background removal
+Modus	Mode
+Key-Farbe	Key colour
+Toleranz %	Tolerance %
+Mindestfläche %	Minimum area %
+Konturfarbe	Outline colour
+Kontur %	Outline %
+Eingeschlossene schützen	Protect enclosed areas
+Automatic, ColorKey und ManualMask sind aktiv. Automatic bestätigt neue Farben über mehrere Frames, toleriert leichte Schwankungen und hält einen Key bei kurzen Fehlschlägen. ManualMask benötigt mindestens einen Transparent-Bereich in der Liste unten. Nur der erste sichtbare Background-Layer mit aktivem Modus bestimmt die Maske.	Automatic, ColorKey and ManualMask are active. Automatic confirms new colours across several frames, tolerates slight variations and keeps a key through brief misses. ManualMask needs at least one transparent area in the list below. Only the first visible background layer with an active mode determines the mask.
+Debug: RemoveBg pro Quelle	Debug: RemoveBg per source
+Übernehmen	Apply
+Einstellungen	Settings
+Helligkeit	Brightness
+Allgemein	General
+Zurücksetzen	Reset
+Nur im Debug-Build und nicht persistent. Screen-Mirror, Program Capture und Video bleiben immer ausgeschlossen.	Debug build only and not persistent. Screen mirror, program capture and video are always excluded.
+Manuelle Maskenbereiche	Manual mask areas
+Art	Type
++ Bereich	+ Area
+Entfernen	Remove
+Deckkraft (0-255)	Opacity (0-255)
+Z-Reihenfolge	Z-order
+Schriftgröße	Font size
+Hintergrund	Background
+Vordergrund	Foreground
+Speichern	Save
+Schließen	Close
+
+# --- LCD editor ---
+LCD-Editor	LCD Editor
+Layout	Layout
+Neu	New
+Karte anzeigen	Show card
+Entwurf · 320 × 240 (2×) · Ziehen verschiebt das Widget	Design · 320 × 240 (2×) · drag to move the widget
+Raster: 1 px · Auswahl anklicken, Werte rechts ändern	Grid: 1 px · click to select, edit values on the right
+LCD-Vorschau (echtes Rendering)	LCD preview (real rendering)
++ Widget	+ Widget
+Duplizieren	Duplicate
+Ebenen · Reihenfolge = unten nach oben	Layers · order = bottom to top
++ Ebene	+ Layer
+Ebene löschen	Delete layer
+Layout & Ebene	Layout & layer
+Layout-Hintergrund (leer = Standard)	Layout background (empty = default)
+Seek-Schritt der LCD-Tasten (1–60 s, Standard 10)	LCD key seek step (1–60 s, default 10)
+Media-Overlay: Position und Größe (320 × 240)	Media overlay: position and size (320 × 240)
+X (leer = automatisch)	X (empty = automatic)
+Y (leer = automatisch)	Y (empty = automatic)
+Alle vier Felder ausfüllen für eine feste Position; sonst erscheint das Overlay automatisch unten im aktiven Video-Widget.	Fill in all four fields for a fixed position; otherwise the overlay appears automatically at the bottom of the active video widget.
+Ebene (in der Liste wählen)	Layer (select from list)
+sichtbar	visible
+Ebenen-Hintergrund (leer = transparent)	Layer background (empty = transparent)
+Hintergrundbild (Pfad)	Background image (path)
+Hintergrundvideo (Pfad, stumm)	Background video (path, muted)
+Hintergrundvideo: Bilder/s (1–60, 30 = Ziel)	Background video: frames/s (1–60, 30 = target)
+Background-Erkennung auf Video erlauben	Allow background removal on video
+Sichtbar wenn (leer = immer)	Visible when (empty = always)
+z. B. lcd, !lcd, profile:Gaming, page:2, time:18:00-06:00, process:game.exe, mit && kombinierbar.	e.g. lcd, !lcd, profile:Gaming, page:2, time:18:00-06:00, process:game.exe; combine with &&.
+Widget	Widget
+Farbe #RRGGBB	Colour #RRGGBB
+Text / Präfix	Text / prefix
+Ebene des Widgets (leer = Basis)	Widget layer (empty = base)
+Verlauf (zweite Farbe, optional)	Gradient (second colour, optional)
+Quelle (Wert/Balken)	Source (value/bar)
+Format (z. B. {0:0} % oder HH:mm)	Format (e.g. {0:0} % or HH:mm)
+Fett	Bold
+Rechtsbündig	Right-aligned
+Zentriert	Centred
+Umbruch	Wrap
+Laufschrift	Marquee
+Blinken	Blink
+Laufschrift px/s	Marquee px/s
+Blinken ms	Blink ms
+Video wiederholen	Loop video
+Bild (Pfad)	Image (path)
+Video: Bilder/s (1–60, 30 = Ziel)	Video: frames/s (1–60, 30 = target)
+Ton auf Host wiedergeben	Play audio on host
+Lautstärke (0–100 %, 0 = stumm)	Volume (0–100 %, 0 = muted)
+Plugins (C#-DLL)	Plugins (C# DLL)
+Plugin-Ordner öffnen	Open plugin folder
+Layouts liegen in %APPDATA%\G19Control\lcd. Jede Datei wird eine eigene LCD-Karte.	Layouts are in %APPDATA%\G19Control\lcd. Each file becomes its own LCD card.
+Bild oder Video für das Widget	Select image or video for the widget
+Hintergrundbild der Ebene	Layer background image
+Hintergrundvideo der Ebene	Layer background video
+Layout "…" löschen?	Delete layout "…"?
+
+# --- Macro editor ---
+Makro-Editor	Macro Editor
+Makros	Macros
+Umbenennen	Rename
+Globaler Hotkey (z. B. Ctrl+Alt+1)	Global hotkey (e.g. Ctrl+Alt+1)
+Setzen	Set
+Hotkey entfernen	Remove hotkey
+Wiedergabe	Playback
+Toggle – 2. Auslösen stoppt (aus = neu starten)	Toggle – second trigger stops (off = restart)
+Wiederholung	Repeat
+Anzahl, wenn „x-mal“ gewählt ist	Count when "x times" is selected
+Folgemakro	Follow-up macro
+Kreiswarnung ignorieren	Ignore loop warning
+Wiedergabe übernehmen	Apply playback
+● Aufnehmen	● Record
+▶ Abspielen	▶ Play
+＋ Schritt	＋ Step
+nach oben	move up
+nach unten	move down
+Bereit.	Ready.
+
+# --- Main window ---
+Seite	Page
+Karte	Card
+LGS-Applets	LGS applets
+Pfad zu einer Applet-EXE. Vorher muss die passende x86-/x64-CLSID-Brücke aktiv sein; es wird keine LGS-Datei ersetzt.	Path to an applet EXE. The matching x86/x64 CLSID bridge must be active first; no LGS file is replaced.
+Liste	List
+Starten	Start
+Anzeigen	Show
+Konfigurieren	Configure
+Öffnet den Dialog des ausgewählten Applets, sofern es OnConfigure registriert hat.	Opens the selected applet's dialog if it registered OnConfigure.
+Beenden	Stop
+Vorschau des ausgewählten Applets; LGS liefert nur das fertige Bild, keine Einzelbitmaps.	Preview of the selected applet; LGS supplies only the finished image, no individual bitmaps.
+Alle vorhandenen LCD-Applets beim Start registrieren	Register all available LCD applets at startup
+Startet alle gefundenen Applet-EXEs im Hintergrund. Die normale G19Control-Anzeige bleibt aktiv, bis „Anzeigen“ geklickt wird.	Starts all found applet EXEs in the background. The normal G19Control display stays active until "Show" is clicked.
+Mehrere Applets können gleichzeitig laufen. „Anzeigen“ wählt in g19control das Anzeigeziel; die LCD-Tasten bleiben bei G19-Funktionen.	Several applets can run at once. "Show" selects the display target in g19control; the LCD keys keep their G19 functions.
+Layer	Layer
+Globale Layer definieren: Karte, Plugin, altes Applet oder Text. Der User entscheidet, was wann angezeigt wird.	Define global layers: card, plugin, old applet or text. The user decides what is shown when.
+Regeln	Rules
+Visueller Editor für die zentrale State Engine: Trigger, Bedingungen, Aktionen, Übergänge und Simulation.	Visual editor for the central state engine: triggers, conditions, actions, transitions and simulation.
+Abläufe	Flows
+Block-Editor der zentralen State Engine: Trigger → Bedingungen → Aktionen → Zustände.	Block editor of the central state engine: trigger → conditions → actions → states.
+Container	Container
+Testmuster	Test pattern
+Schwarz	Black
+Onboard-Test	Onboard test
+Neu verbinden	Reconnect
+Externe neu laden	Reload externals
+Externe neu geladen	External components reloaded
+Externe neu geladen mit Fehlern	External reload finished with errors
+Beendet alle Plugin-Instanzen und lädt die Plugin-Dateien erneut. Python-Skripte starten dadurch neu; C#-DLLs bleiben bis zum Programmneustart im Prozess.	Stops all plugin instances and reloads the plugin files. Python scripts restart; C# DLLs stay loaded until the app restarts.
+Anzeige	Display
+OSD-Quelle	OSD source
+Video (sonst Windows)	Video (otherwise Windows)
+Video + Windows (2 Zeilen)	Video + Windows (2 lines)
+Einblendung	Overlay
+Nur Debug: Quelle und Dauer hier ändern. Die LCD-Taste „Einstellungen“ zeigt die gewählte Ansicht.	Debug only: change source and duration here. The LCD "Settings" key shows the selected view.
+Bildschirm auf LCD	Screen to LCD
+Start	Start
+Bilder/s	Frames/s
+Verfahren	Method
+Ziel-Fenster neben den Bildschirm parken	Park target window just off the screen
+Verschiebt ein sichtbares Fenster knapp außerhalb des Desktops, damit es weiter zeichnet, aber nicht mehr stört. Beim Stoppen wird die Position wiederhergestellt.	Moves a visible window just outside the desktop so it keeps drawing without getting in the way. The position is restored on stop.
+aus	off
+Video auf LCD	Video on LCD
+Datei	File
+Wiederholen	Loop
+Ton auf Host	Audio on host
+Spielt die Tonspur dieser Datei über das Windows-Standardausgabegerät ab (kein Systemlautstärke-Eingriff).	Plays this file's audio track through the default Windows output device (no system volume change).
+Lautstärke	Volume
+Hintergrundbeleuchtung	Backlight
+Dieses Gerät hat keine frei wählbare RGB-Beleuchtung.	This device has no user-selectable RGB lighting.
+Setzen	Set
+Profile · M1 = zurück, M3 = weiter, M2 = Nr. springen	Profiles · M1 = back, M3 = forward, M2 = jump to number
+LED aus	LED off
+Aktion	Action
+Makro	Macro
+Wie Makro = Einstellung des Makros verwenden	Like macro = use the macro's setting
+Tasten	Keys
+Profil	Profile
+Argumente (optional)	Arguments (optional)
+Ebene	Layer
+Zuweisen	Assign
+Makro-Editor…	Macro editor…
+M-LEDs · Profilnummer in Binär	M LEDs · profile number in binary
+Kurz	Short
+Lang	Long
+Ziffer	Digit
+Zahl → LEDs	Number → LEDs
+LCD-Helligkeit	LCD brightness
+Tasten-Helligkeit (RGB)	Key brightness (RGB)
+Skaliert die Profilfarbe; 0 % schaltet die Tastenbeleuchtung praktisch aus, ohne die Farbe zu verlieren.	Scales the profile colour; 0 % practically turns off key lighting without losing the colour.
+Start & Infobereich (Debug)	Start & tray (Debug)
+Sprache	Language
+Mit Windows starten	Start with Windows
+Das Symbol im Infobereich öffnet Fenster, Makro-Editor und Beenden. Schließen des Fensters beendet das Programm.	The tray icon opens windows, macro editor and exit. Closing the window exits the program.
+Tasten (G/M/LCD · Medientasten-Diagnose)	Keys (G/M/LCD · media key diagnostics)
+Medientasten drücken: „HOOK VK=…“ oder „APPCOMMAND cmd=…“ zeigt die gemeldeten Codes.	Press media keys: "HOOK VK=…" or "APPCOMMAND cmd=…" shows the reported codes.
+Verbinde …	Connecting …
+Submit = Dauer des WriteFile-Aufrufs inkl. Warten auf die Bulk-Übertragung. Ein Vollbild (154112 Byte) braucht über den Overlapped-Pfad gemessen rund 13 ms.	Submit = duration of the WriteFile call including the wait for the bulk transfer. A full frame (154112 bytes) takes about 13 ms over the overlapped path.
+Fenster öffnen	Open window
+Makro-Editor	Macro editor
+G-Tasten · pro Profil frei belegbar	G keys · freely assignable per profile
+G-Taste	G key
+0 = alle vier   1 = M1   2 = M2   3 = M1+M2   4 = M3   5 = M1+M3\n6 = M2+M3   7 = M1+M2+M3   8 = MR   9 = M1+MR   (als Ziffer: 0 = alle vier)	0 = all four   1 = M1   2 = M2   3 = M1+M2   4 = M3   5 = M1+M3\n6 = M2+M3   7 = M1+M2+M3   8 = MR   9 = M1+MR   (as digit: 0 = all four)
+Kein laufendes Applet ausgewählt.	No running applet selected.
+Konfiguration verfügbar	Configuration available
+keine Optionen über LGS gemeldet	no options reported via LGS
+Bitte eine vorhandene Applet-EXE auswählen.	Please select an existing applet EXE.
+Bitte ein laufendes Applet auswählen.	Please select a running applet.
+Applet-Modus – kein Applet aktiv (Platzhalter)	Applet mode – no applet active (placeholder)
+Applet beendet – letztes Frame bleibt in der Vorschau	Applet stopped – last frame stays in preview
+Applet starten oder aus Liste wählen	Start an applet or select one from the list
+
+# --- Flow / rule editors ---
+Ablauf-Editor – State Machine	Flow Editor – State Machine
+Bausteine	Building blocks
+Baustein wählen, dann auf die Fläche klicken. Ziehen verschiebt, "Verbinden" verknüpft zwei Blöcke.	Select a block, then click on the canvas. Drag to move; "Connect" links two blocks.
+Verbinden	Connect
+Ordnen	Arrange
+Aus Regeln laden	Load from rules
+Eigenschaften	Properties
+Kein Block ausgewählt.	No block selected.
+Anwenden	Apply
+Neu laden	Reload
+Regel-Editor – Zentrale State Engine	Rule Editor – Central State Engine
+Regeln	Rules
++ Regel	+ Rule
+Kopie	Copy
+Regel	Rule
+Beschreibung	Description
+Priorität (klein zuerst)	Priority (lowest first)
+Laufzustand	Run state
+Aufrufender Scope	Calling scope
+Trigger (durch Komma getrennt, z. B. host.key:g1.press)	Triggers (comma-separated, e.g. host.key:g1.press)
+Name oder quelle:name. Leer = keine Auslösung.	Name or source:name. Empty = no trigger.
+regel aktiv	rule active
+beliebiger Trigger genügt	any trigger is sufficient
+Verknüpfung der Bedingungen	Condition combination
+Bedingungen	Conditions
++ Bedingung	+ Condition
+– Bedingung	– Condition
+Ergebnis negieren	Negate result
+Parameter	Parameter
+Aktionen	Actions
++ Aktion	+ Action
+– Aktion	– Action
+auf Antwort warten	wait for reply
+Timeout (ms)	Timeout (ms)
+Übergänge	Transitions
++ Übergang	+ Transition
+– Übergang	– Transition
+Zustandsname	State name
+Von	From
+Nach	To
+Nur Ereignis	Event only
+Bedingungen des Übergangs	Transition conditions
+Aktionen des Übergangs	Transition actions
+Simulation	Simulation
+Ereignis simulieren	Simulate event
+Quelle	Source
+Ereignisname	Event name
+Nutzlast	Payload
+Simulieren	Simulate
+Die Simulation wertet Bedingungen aus und protokolliert Aktionen und Übergänge, führt aber keine Aktion aus und ändert keine Zustände.	Simulation evaluates conditions and logs actions and transitions, but executes no actions and changes no states.
+Verlauf leeren	Clear history
+Aktivieren	Activate
+Pausieren	Pause
+Stoppen	Stop
+Zustände	States
+Protokoll	Log
+Änderungen wirken sofort; Speichern schreibt state-engine.json.	Changes take effect immediately; Save writes state-engine.json.
+
+# --- Status strings written from code-behind ---
+aktiv	active
+0–15 eingeben	Enter 0–15
+nur 0–15	only 0–15
+nicht verfügbar	unavailable
+Kein LCD verfügbar	No LCD available
+verbunden · LCore-SDK	connected · LCore-SDK
+LCD-Tasten aktiv	LCD keys active
+LCD nicht verfügbar – LGS läuft noch und hält das Display. Automatisches Beenden ist aktiv; klappt es nicht, läuft LGS als Administrator.	LCD unavailable – LGS is still running and holding the display. Automatic stop is active; if it fails, LGS is running as administrator.
+LCD nicht verfügbar (läuft LGS noch?)	LCD unavailable (is LGS still running?)
+Ruhezustand · Aufnahme pausiert	Standby · capture paused
+Ruhezustand · Verbindung getrennt	Standby · connection lost
+Bildschirm geändert · Aufnahme wird neu aufgebaut	Display changed · rebuilding capture
+Sitzung gesperrt · Aufnahme pausiert	Session locked · capture paused
+Sitzung zurück · Aufnahme wird neu aufgebaut	Session unlocked · rebuilding capture
+nicht verbunden	not connected
+LCD fehlt	LCD missing
+Beleuchtung ok	Lighting ok
+Beleuchtung fehlt	Lighting missing
+G-Tasten ok	G keys ok
+G-Tasten gesperrt	G keys blocked
+LGS-Shim aktiv	LGS shim active
+LCD nachträglich verbunden	LCD connected later
+LGS-Applets beendet – LCore bleibt aktiv	LGS applets stopped – LCore stays active
+LGS-Applets laufen weiter	LGS applets keep running
+LGS läuft weiter	LGS keeps running
+ungültiger Wert	invalid value
+LED aus – Animation gestoppt	LED off – animation stopped
+nur 0-15	only 0-15
+mindestens ein Profil bleibt erhalten	at least one profile is kept
+Bitte zuerst eine G-Taste wählen.	Please select a G key first.
+Kein Makro vorhanden – im Makro-Editor eins anlegen.	No macro available – create one in the macro editor.
+Wiederholung: bitte eine Zahl ab 1 angeben.	Repeat: please enter a number from 1.
+Tasten ungültig	Invalid keys
+Kein Zielprofil gewählt.	No target profile selected.
+Bitte ein Programm angeben.	Please specify a program.
+Bitte eine Ebene angeben (Name aus dem LCD-Editor).	Please specify a layer (name from the LCD editor).
+Bitte eine Karte angeben.	Please specify a card.
+Makro-Editor geschlossen.	Macro editor closed.
+Hotkey nicht möglich	Hotkey not possible
+Makro existiert nicht mehr.	Macro no longer exists.
+gesendet	sent
+gestartet	started
+Start fehlgeschlagen	Start failed
+Ebene: die aktuelle Karte ist kein Layout.	Layer: the current card is not a layout.
+Aktion fehlgeschlagen	Action failed
+Makro konnte nicht gestartet werden.	Macro could not be started.
+Makro fertig.	Macro finished.
+Makro abgebrochen	Macro aborted
+nicht möglich	not possible
+Direktes Video: Wiedergabe	Direct video: Playing
+Direktes Video: Pause	Direct video: Paused
+Seek-Modus AN	Seek mode ON
+Seek-Modus AUS	Seek mode OFF
+Direktes Video: Vor\u0020	Direct video: Forward\u0020
+Direktes Video: Zurück\u0020	Direct video: Back\u0020
+Fenster geparkt	window parked
+Fenster nicht mehr offen – Aufnahme beendet	Window no longer open – capture stopped
+Schleife	loop
+Bitte zuerst eine Videodatei wählen.	Please select a video file first.
+Audioausgabe nicht verfügbar.	Audio output unavailable.
+Video für das LCD wählen	Choose video for the LCD
+Lautstärke konnte nicht gespeichert werden:	Volume could not be saved:
+Layout ist noch nicht gespeichert - bitte im Editor speichern.	Layout is not saved yet - save it in the editor.
+Onboard-Kanal nicht verfügbar - MI_01/COL02 muss HidUsb sein.	Onboard channel unavailable - MI_01/COL02 must be HidUsb.
+kein Ziel gewählt	no target selected
+Der Block-Editor konnte nicht geöffnet werden:\n\n	The block editor could not be opened:\n\n
+Makro löschen	Delete macro
+~ löschen?	 delete?
+
+# --- LCD screens (drawn directly, not through WPF) ---
+Uhr	Clock
+Gerät	Device
+GERÄT	DEVICE
+HID-Kanal nicht verfügbar	HID channel unavailable
+Ebene ohne Namen - erwartet z. B. layer:toggle:Details	Layer without a name - expected e.g. layer:toggle:Details
+Bild?	Image?
+Video .	Video …
+Ziffern tippen – Enter = wechseln – Esc = abbrechen	Type digits – Enter = switch – Esc = cancel
+aktuell	current
+gesendet	sent
+übersprungen	skipped
+effektiv	effective
+Profil	Profile
+Backlight	Backlight
+Weiß	White
+Grün	Green
+
+# --- Phrase rules for composite status text (longest match wins) ---
+~LGS läuft weiter	LGS keeps running
+~LGS-Applets laufen weiter	LGS applets keep running
+~Onboard-Test läuft	Onboard test running
+~Tastatur nicht gefunden, suche weiter	keyboard not found, still searching
+~nicht gespeichert	not saved
+~nicht möglich	not possible
+~nicht verfügbar	unavailable
+~neu verbunden	reconnected
+~verbinde neu	reconnecting
+~Ruhezustand	Standby
+~Aufnahme pausiert	capture paused
+~Bildschirm geändert	Display changed
+~Sitzung gesperrt	Session locked
+~Sitzung zurück	Session unlocked
+~Anzeige:\u0020	Display:\u0020
+~Lautstärke\u0020	Volume\u0020
+~Makro\u0020	Macro\u0020
+~Profil\u0020	Profile\u0020
+~Profile ·\u0020	Profiles ·\u0020
+~Externe neu geladen	External components reloaded
+~Applet-Start fehlgeschlagen	Applet start failed
+~Seite\u0020	Page\u0020
+~G-Tasten\u0020	G keys\u0020
+~Beleuchtung\u0020	Lighting\u0020
+~Onboard-Test\u0020	Onboard test\u0020
+~Applet-Modus	Applet mode
+~gesendet\u0020	sent\u0020
+~übersprungen\u0020	skipped\u0020
+~gestartet	started
+~fehlgeschlagen	failed
+~gespeichert	saved
+~abgebrochen	aborted
+~läuft weiter	keeps running
+~läuft	running
+~Bitte\u0020	Please\u0020
+~Ziel\u0020	Target\u0020
+~Schleife	loop
+
+# --- Additional labels used by LCD screens and dialogs ---
+Ablauf-Editor	Flow Editor
+Farbe	Colour
+Letzte Taste	Last key
+stillstehende Karte (Frame-Skip aktiv)	Static card (frame skip active)
+Arbeitsspeicher	Memory
+Laufzeit	Uptime
+effektiv	effective
+Sektor	Sector
+BEREIT	READY
+Speichertest	Memory test
+Onboard-Muster-Test	Onboard pattern test
+MI_01/COL02 muss HidUsb sein.	MI_01/COL02 must be HidUsb.
+gibt es auf dieser Karte nicht.	does not exist on this card.
+ausgeblendet	hidden
+Bedingung	Condition
+Ebene	Layer
+
+# --- Confirmation dialogs (format templates keep values out of the dictionary) ---
+Makro „{0}“ löschen?	Delete macro "{0}"?
+Alle {0} Schritte in diesem Zweig löschen?	Delete all {0} steps in this branch?
+Layout "{0}" löschen?	Delete layout "{0}"?
+\n\nTrotzdem übernehmen? Die Kette läuft dann im Kreis, bis	\n\nApply anyway? The chain will loop until
+ du sie stoppst (Sicherheitsgrenze:\u0020	 you stop it (safety limit:\u0020
+ Glieder).	 links).
+Kreis in der Makrokette	Cycle in macro chain
+Zweig leeren	Clear branch
+Makro gelöscht.	Macro deleted.
+Zweig geleert.	Branch cleared.
+# --- Composite status fragments verified in the running UI ---
+~aktiv	active
+~Arbeit\u0020	Work\u0020
+~Ende-Signal	End signal
+~ lang)	 long)
+~wartet auf das erste Frame	is waiting for the first frame
+~wartet auf Frame	is waiting for a frame
+~ wartet ·\u0020	 waiting ·\u0020
+~LCD bei G19Control	LCD at G19Control
+~zeigt die Vorschau	shows the preview
+~Konfiguration verfügbar	Configuration available
+~keine Optionen über LGS gemeldet	no options reported via LGS
+~LGS liefert nur das fertige Bild	LGS supplies only the finished image
+Zahlen erwartet	Numbers expected
+Makro „{0}“ löschen?	Delete macro "{0}"?
+~verbunden ·\u0020	connected ·\u0020
+~effektiv	effective
+~LCD-Applet(s) beim Start registriert	LCD applet(s) registered at startup
+~Applet beim Start registriert	Applet registered at startup
+~Tasten\u0020	Keys\u0020
+~ ist nicht belegt.	 is unassigned.
+
+# --- 1.0.1: complete UI, diagnostic and console translations ---
+(kein)	(none)
+(PID {candidate.ProcessId}) konnte nicht gesetzt werden: {error}	(PID {candidate.ProcessId}) could not be set: {error}
+)} (nur diese Sitzung).	)} (this session only).
+)}; abwählen oder löschen widerruft dauerhaft.	)}; deselecting or deleting permanently revokes it.
+{copied} Medien übernommen, {kept} vorhandene Dateien behalten.	{copied} media adopted, {kept} existing files kept.
+{DateTimeOffset.Now:HH:mm:ss.fff}  Layer-Datei: {layerConfigWarning}	{DateTimeOffset.Now:HH:mm:ss.fff}  Layer file: {layerConfigWarning}
+{DateTimeOffset.Now:HH:mm:ss.fff}  State Engine: Makro "{name}" nicht gefunden	{DateTimeOffset.Now:HH:mm:ss.fff}  State Engine: macro "{name}" not found
+{failed} nicht ohne Privilegien beendbar	{failed} cannot be stopped without privileges
+{forced} davon zwangsweise, {selfContained} eigenständig (AIDA64) weiterlaufend,	{forced} of them forced, {selfContained} continuing standalone (AIDA64),
+{Path.GetFileName(directory)}/{ManifestFile}: {simple} nicht gefunden	{Path.GetFileName(directory)}/{ManifestFile}: {simple} not found
+{Path.GetFileName(directory)}/{ManifestFile}: Assembly muss eine Datei im Pluginordner sein	{Path.GetFileName(directory)}/{ManifestFile}: assembly must be a file in the plugin folder
+{Path.GetFileName(directory)}: Typ {wantedType} nicht gefunden	{Path.GetFileName(directory)}: type {wantedType} not found
+{plugin.Title}: Fehler beim Rendern: {screen.LastError}	{plugin.Title}: render error: {screen.LastError}
+{plugins.Count} Plugin(s), {errors.Count} Fehler.	{plugins.Count} plugin(s), {errors.Count} error(s).
+{rules.Count} Regel(n) aus dem Ablauf übernommen.	{rules.Count} rule(s) adopted from the flow.
+{TypeName(type)} hinzugefügt – Werte rechts eintragen und „Übernehmen“ drücken.	{TypeName(type)} added – enter values on the right and press "Apply".
+„{name}“ muss zwischen {min} und {max} liegen.	"{name}" must be between {min} and {max}.
+„{normalized}“ gehört schon zu „{clash.Name}“.	"{normalized}" already belongs to "{clash.Name}".
+„＋ Schritt“ fügt hier ein; die Farbbedingung steht oben im Schritt selbst.	"+ Step" inserts here; the colour condition is in the step itself above.
+„Maus bewegen“-Schritt einfügen, wenn die Position wichtig ist.	Insert a "Move mouse" step if the position matters.
+„Maustaste drücken“ und diesem Schritt.	"Press mouse button" and this step.
+◀ ▶ Auswahl · OK bestätigen · ZURÜCK abbrechen	◀ ▶ Select · OK confirm · BACK cancel
+· als Anzeigeziel gewählt	· selected as display target
+· Ton-Fehler:	· Audio error:
+1–8 Kanäle erlaubt.	1–8 channels allowed.
+Ablauf gespeichert (state-engine.json).	Flow saved (state-engine.json).
+Ablauf neu geladen.	Flow reloaded.
+Aktion fehlgeschlagen:	Action failed:
+Aktion zuweisen · Entfernen	Assign action · Remove
+Aktive Karte oder aktives Profil hat gewechselt	Active card or active profile changed
+Alle RemoveBg-Overrides für diese Sitzung entfernt.	All RemoveBg overrides removed for this session.
+Anfrage an Plugin-Ereignisempfänger senden und auf Antwort warten	Send a request to plugin event receivers and wait for a reply
+Applet {pid} konnte für das Beenden nicht geöffnet werden: {ex.Message}	Applet {pid} could not be opened for termination: {ex.Message}
+Applet {processId} konnte nicht geprüft werden: {ex.Message}	Applet {processId} could not be checked: {ex.Message}
+Applet {processId} konnte ohne Privilegien nicht beendet werden: {ex.Message}	Applet {processId} could not be stopped without privileges: {ex.Message}
+Applet {processId} nicht an Beendigungs-Job gebunden: {error}	Applet {processId} not bound to termination job: {error}
+Applet ist nicht mehr aktiv	Applet is no longer active
+Applet ist nicht mehr registriert	Applet is no longer registered
+Applet konnte nicht angezeigt werden: {error}	Applet could not be displayed: {error}
+Applet konnte nicht beendet werden: {ex.Message}	Applet could not be stopped: {ex.Message}
+Applet-Identität: {session.FriendlyName} (PID {entry.ProcessId},	Applet identity: {session.FriendlyName} (PID {entry.ProcessId},
+Applet-Job konnte nicht beendet werden: {jobError}	Applet job could not be stopped: {jobError}
+Applet-Job konnte nicht erstellt werden: {ex.Message}	Applet job could not be created: {ex.Message}
+Applet-Karte wählen	Select applet card
+Applet-Ordner {directory} nicht lesbar: {ex.Message}	Applet folder {directory} not readable: {ex.Message}
+Applet-Prozess {entry.ProcessId} konnte nicht überwacht werden: {ex.Message}	Applet process {entry.ProcessId} could not be monitored: {ex.Message}
+Audio-Datei fehlt.	Audio file missing.
+Aufnahme läuft. Tippen/klicken; F9 oder der Knopf beendet sie.	Recording in progress. Type/click; F9 or the button stops it.
+Aufnahme liefert kein Bild mehr.	Capture no longer yields an image.
+Aufnahme liefert kein Bild.	Capture yields no image.
+Aufnahme startet nicht:	Capture does not start:
+Aufnahme übernommen.	Capture applied.
+Aufnahme: Knopf drücken, Maus zum Ziel bewegen, 3 Sekunden warten.	Capture: press the button, move the mouse to the target, wait 3 seconds.
+Aufzeichnen und bearbeiten	Record and edit
+Aus dem Ablauf-Editor	From the flow editor
+Auswahl und Gültigkeit bleiben unverändert.	Selection and validity remain unchanged.
+Baut LCD, Beleuchtung und Tastenhandles neu auf, z. B. nach Standby oder einem Treiberwechsel.	Rebuilds LCD, lighting and key handles, e.g. after standby or a driver change.
+Bei getrennten Ereignissen steht die Haltezeit in einer Pause zwischen ↓ und ↑.	For separate events, the hold time is in a pause between ↓ and ↑.
+Bestehende Kartenaktion über den Host ausführen	Run existing card action via the host
+Bildausschnitt nicht lesbar.	Image crop not readable.
+Bildschirm nicht lesbar.	Screen not readable.
+Bildschirm oder Fenster	Screen or window
+Binäre Profilanzeige und Signal	Binary profile display and signal
+Bitte einen Fenstertitel oder Prozessnamen angeben.	Please enter a window title or process name.
+Bitte zuerst „Import in Modelle prüfen“ ausführen.	Please run "Check import in models" first.
+Bitte zuerst ein gültiges Container-Abbild öffnen.	Please open a valid container image first.
+Blöcke angeordnet.	Blocks arranged.
+Container-Abbild geladen und validiert. Kein Gerätezugriff.	Container image loaded and validated. No device access.
+Das Abbild ist kein gültiger Container v1:	The image is not a valid container v1:
+Das temporäre Prüfverzeichnis konnte nicht erstellt werden: {ex.Message}	The temporary check directory could not be created: {ex.Message}
+Das Zielverzeichnis konnte nicht erstellt werden: {ex.Message}	The target directory could not be created: {ex.Message}
+Datei nicht mehr vorhanden	File no longer present
+Datei: {dialog.FileName}	File: {dialog.FileName}
+Datenordner öffnen	Open data folder
+Der Container enthält keine extrahierbaren Medien.	The container contains no extractable media.
+Der Export konnte nicht erstellt werden: {ex.Message}	The export could not be created: {ex.Message}
+Der Import konnte nicht geprüft werden: {ex.Message}	The import could not be checked: {ex.Message}
+Der Name darf nicht leer sein.	The name must not be empty.
+Desktop Duplication liefert kein Bild.	Desktop Duplication yields no image.
+Die Auswahl kann später jederzeit in den Einstellungen geändert werden.	The selection can be changed later at any time in the settings.
+Die Bridge ermöglicht kompatiblen originalen LGS-Applets die Kommunikation mit G19Control. Dafür wird eine systemweite Windows-Registrierung angepasst. Vorhandene Einträge werden gesichert.	The bridge lets compatible original LGS applets communicate with G19Control. This adjusts a system-wide Windows registry setting. Existing entries are backed up.
+die Datei hat {bytes.Length} Bytes.	the file has {bytes.Length} bytes.
+Die Datei konnte nicht gelesen werden: {ex.Message}	The file could not be read: {ex.Message}
+Die Taste gilt für die aktuelle Tastaturbelegung.	The key applies to the current keyboard layout.
+Dieser Pfad gehört zu einer Quelldatei oder einem Layout und darf nicht überschrieben werden.	This path belongs to a source file or a layout and must not be overwritten.
+Drückt die gewählte Maustaste an der aktuellen Position. Vorher einen	Presses the selected mouse button at the current position. First
+Ebene ohne Namen – erwartet z. B. layer:toggle:Details	Layer without a name – expected e.g. layer:toggle:Details
+Ein globaler Hotkey braucht mindestens Ctrl, Alt, Shift oder Win.	A global hotkey needs at least Ctrl, Alt, Shift or Win.
+Ein Plugin hat ein Ereignis veröffentlicht	A plugin published an event
+Ein über die Engine geplanter Timer ist fällig	A timer scheduled through the engine is due
+Ein über die Engine gestartetes Makro ist fertig	A macro started through the engine has finished
+Eine Engine-Zustandsvariable wurde geändert	An engine state variable was changed
+Einschalten, dann die gewünschte Kombination drücken.	Enable it, then press the desired combination.
+Engine-Zustand vergleichen	Compare engine state
+Ereignis über die bestehende Host-Event-Bus veröffentlichen	Publish event via the existing host event bus
+Erst einen Baustein in der linken Liste wählen.	First select a block in the left list.
+Es sind keine Profile für einen Export vorhanden.	There are no profiles available for export.
+Export abgeschlossen. Originaldateien und Gerät blieben unverändert.	Export completed. Original files and the device were left unchanged.
+Farbe {color} bei {x},{y} aufgenommen – noch „Übernehmen“ drücken.	Colour {color} sampled at {x},{y} – still press "Apply".
+Farbe konnte nicht gelesen werden.	Colour could not be read.
+Fehler:	Error:
+Fenster ist minimiert und zeichnet sich nicht selbst neu.	The window is minimised and does not repaint itself.
+Fenster minimiert · Programm zeichnet nicht neu, letztes Bild bleibt	Window minimised · program is not repainting, last image remains
+Fenster nicht lesbar (minimiert oder geschlossen).	Window not readable (minimised or closed).
+Fenster nicht lesbar (minimiert, geschlossen oder geschützt).	Window not readable (minimised, closed or protected).
+Fenster nicht mehr offen · Aufnahme beendet	Window no longer open · capture stopped
+Fenster zeichnet sich gerade nicht neu.	The window is not repainting right now.
+G- oder LCD-Taste des Hosts	G key or LCD key of the host
+g19bridge konnte nicht gestartet werden.	g19bridge could not be started.
+g19bridge lieferte kein Ergebnis.	g19bridge returned no result.
+G19Control-Appletregister nicht lesbar: {ex.Message}	G19Control applet registry not readable: {ex.Message}
+G1–G12 · profilabhängig	G1–G12 · profile-dependent
+Geladene Plugin-Seiten als LCD-Karten. Python-Plugins brauchen CPython 3.14, g19_lcd und Pillow; pr0gramm.py nutzt optional Playwright und greift auf pr0gramm.com zu.	Loaded plugin pages as LCD cards. Python plugins need CPython 3.14, g19_lcd and Pillow; pr0gramm.py optionally uses Playwright and accesses pr0gramm.com.
+Geprüft: {result.Profiles?.Profiles.Count ?? 0} Profile,	Checked: {result.Profiles?.Profiles.Count ?? 0} profiles,
+Geräte- und Treibereinstellungen	Device and driver settings
+Geräte-ID: {UuidUtil.ToCanonical(header.DeviceId)}	Device ID: {UuidUtil.ToCanonical(header.DeviceId)}
+gesendet:	sent:
+GIF nicht lesbar: {path}	GIF not readable: {path}
+gültig	valid
+Host: Gerät meldet Verbindungsverlust	Host: device reports connection loss
+Host-LCD verfügbar: {lcd.Info}, {capabilities.Display.Width}x{capabilities.Display.Height}	Host LCD available: {lcd.Info}, {capabilities.Display.Width}x{capabilities.Display.Height}
+Hotkey ungültig:	Hotkey invalid:
+Import geprüft. Extracted media liegen nur im temporären Verzeichnis.	Import checked. Extracted media are only in the temporary directory.
+Informationen und Protokolle	Information and logs
+Jede registrierte Applet-Identität erscheint als eigene Karte. Über „Externe neu laden“ werden Applets und Plugins gemeinsam neu gestartet.	Each registered applet identity appears as its own card. "Reload external" restarts applets and plugins together.
+Karte {index + 1}/{_screens.Count}: {_screens[index].Title}	Card {index + 1}/{_screens.Count}: {_screens[index].Title}
+Karte „{target}“ gibt es nicht.	Card "{target}" does not exist.
+Kein Warnschwellwert erreicht. Die Diagnose beeinflusst weder Gültigkeit noch Slot-Auswahl.	No warning threshold reached. Diagnostics affect neither validity nor slot selection.
+Keine Einschränkung	No restriction
+Keine Kartenebene verfügbar	No card layer available
+Keine Regel ausgewählt.	No rule selected.
+Kompatible originale LGS-Applets können über die Bridge mit G19Control sprechen. Aktivieren und Deaktivieren fragen Administratorrechte an; der normale Betrieb bleibt ohne Admin.	Compatible original LGS applets can talk to G19Control via the bridge. Enabling and disabling request administrator rights; normal operation remains non-admin.
+Konfiguration an Applet gesendet: PID {processId}, Schlüssel {sessionKey}	Configuration sent to applet: PID {processId}, key {sessionKey}
+Konfiguration an Applet gesendet: PID {route.ProcessId}, Schlüssel {route.Key}	Configuration sent to applet: PID {route.ProcessId}, key {route.Key}
+Konfiguration fehlgeschlagen: kein aktives Applet	Configuration failed: no active applet
+Konfiguration fehlgeschlagen: PID {processId}, Schlüssel {sessionKey}	Configuration failed: PID {processId}, key {sessionKey}
+Konfigurationsanforderung wurde vom Applet nicht angenommen	Configuration request was not accepted by the applet
+Konfigurationsoverlay konnte nicht gezeichnet werden: {error}	Configuration overlay could not be drawn: {error}
+Kreis nicht übernommen.	Loop not applied.
+kürzeste Verzögerung {gif.ShortestDelay} ms	shortest delay {gif.ShortestDelay} ms
+Lädt alle Plugins neu und startet alle bekannten LGS-Applet-EXEs erneut. Registrierungen erscheinen als eigene LCD-Karten.	Reloads all plugins and restarts all known LGS applet EXEs. Registrations appear as separate LCD cards.
+Lässt die gewählte Maustaste wieder los. Die Haltezeit steht in einer Pause zwischen	Releases the selected mouse button. The hold time is in a pause between
+Layer, Regeln und Abläufe	Layers, rules and flows
+Layout gelöscht.	Layout deleted.
+Layout ist noch nicht gespeichert – bitte im Editor speichern.	Layout is not saved yet – please save it in the editor.
+Layouts sind appweit und werden deshalb jedem Profil zugeordnet; Medien werden nur gelesen.	Layouts are application-wide and are therefore assigned to every profile; media is read only.
+LCD antwortet nicht mehr	LCD is no longer responding
+LCD gehört derzeit nicht den LGS-Applets	LCD currently does not belong to the LGS applets
+LCD nicht verfügbar · LGS läuft noch und hält das Display. Automatisches Beenden ist aktiv; klappt es nicht, läuft LGS als Administrator.	LCD unavailable · LGS is still running and holds the display. Automatic stopping is enabled; if that fails, run LGS as administrator.
+LCD, Steuerung und Einstellungen teilen sich dieselben Daten und denselben Gerätezugriff.	LCD, controls and settings share the same data and device access.
+LCD-Editor und Layouts	LCD editor and layouts
+LCD-Fehler: {error}	LCD error: {error}
+LCD-Menü: Applet-Wechsel angefordert	LCD menu: applet switch requested
+LCD-Menü-Wechsel fehlgeschlagen: {error}	LCD menu switch failed: {error}
+LCD-Menü-Wechsel: {nextName ??	LCD menu switch: {nextName ??
+LCD-Menü-Wechsel: G19Control · System	LCD menu switch: G19Control · System
+LCD-Vorschau und Anzeige	LCD preview and display
+Leerzeichen im Pfad sind kein Problem.	Spaces in the path are not a problem.
+Letzte {summary.WindowOperations} Vorgänge: {summary.RecentRelocations} Relokalisierungen (Schwelle {summary.Threshold}).	Last {summary.WindowOperations} operations: {summary.RecentRelocations} relocations (threshold {summary.Threshold}).
+LGS und Applets beendet ({count} Prozess(e)) · LCD wird übernommen	LGS and applets stopped ({count} process(es)) · LCD is taken over
+LGS-Applet-Anzeige ist auf diesem Gerät nicht verfügbar.	LGS applet display is not available on this device.
+LGS-Applet-Katalog nicht lesbar: {ex.Message}	LGS applet catalogue not readable: {ex.Message}
+LGS-Applet-Kompatibilität	LGS applet compatibility
+LGS-Konfiguration an Applet gesendet	LGS configuration sent to applet
+LGS-Konfigurationsoverlay geöffnet (Einstellungstaste)	LGS configuration overlay opened (settings key)
+Links ein Makro wählen, dann „＋ Schritt“ drücken.	Select a macro on the left, then press "+ Step".
+Lokale Zeit HH:mm, auch über Mitternacht	Local time HH:mm, including across midnight
+Löschen fehlgeschlagen:	Deletion failed:
+Makro "{name}" nicht gefunden	Macro "{name}" not found
+Makro {action.Value} existiert nicht mehr.	Macro {action.Value} no longer exists.
+Makro heißt jetzt „{macro.Name}“.	Macro is now named "{macro.Name}".
+Makro-Editor öffnen	Open macro editor
+Makros werden im eigenen Editor aufgezeichnet oder bearbeitet und anschließend einer G-Taste zugeordnet.	Macros are recorded or edited in their own editor and then assigned to a G key.
+Maustaste drücken	Press mouse button
+Medienübernahme abgeschlossen. Kein Gerätezugriff.	Media adoption completed. No device access.
+Medienübernahme mit Fehlern abgeschlossen. Kein Gerätezugriff.	Media adoption completed with errors. No device access.
+mindestens Ctrl, Alt, Shift oder Win nötig	at least Ctrl, Alt, Shift or Win required
+Möchtest du die Logitech-Gaming-Software-Applets über die G19Control-Bridge ausführen?	Do you want to run the Logitech Gaming Software applets via the G19Control bridge?
+Monitor oder Zielfenster auswählen	Select monitor or target window
+ms · 0 = so kurz wie möglich	ms · 0 = as short as possible
+Nachricht im Engine-Protokoll hinterlegen	Put message in the engine log
+Name übernommen.	Name applied.
+Neu · Löschen · LED aus	New · Delete · LED off
+Neue Regel	New rule
+Neues Layout – Namen vergeben und speichern.	New layout – assign a name and save it.
+noch kein Makro angelegt	no macro created yet
+Noch kein Makro oder Schritt ausgewählt.	No macro or step selected yet.
+noch keine Plugins geladen	no plugins loaded yet
+Nur ausführen, wenn ein LCD angeschlossen ist	Only run when an LCD is connected
+Nur das LCD-Interface MI_00 wird für die direkte Anzeige genutzt; MI_01 bleibt bei HidUsb für Beleuchtung und Tasten.	Only the LCD interface MI_00 is used for direct display; MI_01 stays with HidUsb for lighting and keys.
+Nur Modifikatortasten (z. B. „Win“ allein) und Klicks im Editor ergeben keinen	Modifier keys alone (e.g. "Win") and clicks in the editor do not produce a
+Oben in der Liste prüfen und bei Bedarf kürzen.	Check at the top of the list and shorten if needed.
+Onboard-Test läuft · Karte {tester.Page} · Sektor {tester.Sector}	Onboard test running · card {tester.Page} · sector {tester.Sector}
+Onboard-Test PASS · Karte {state.Page}	Onboard test PASS · card {state.Page}
+Ordner konnte nicht geöffnet werden:	Folder could not be opened:
+Ordner konnte nicht geöffnet werden: {ex.Message}	Folder could not be opened: {ex.Message}
+Plugin-Fehler	Plugin error
+Plugin-Layer "{adopted.Name}" aus Installation übernommen – im Layer-Dialog änderbar.	Plugin layer "{adopted.Name}" adopted from installation – can be changed in the layer dialog.
+Plugins werden aus %APPDATA%\G19Control\plugins geladen. „Externe neu laden“ lädt sie zusammen mit den registrierten LGS-Applets neu.	Plugins are loaded from %APPDATA%\G19Control\plugins. "Reload external" reloads them together with the registered LGS applets.
+Plugin-Verwaltung und Diagnose	Plugin management and diagnostics
+Position {x},{y} übernommen – noch „Übernehmen“ drücken.	Position {x},{y} applied – still press "Apply".
+Pro Plugin ist ein Eingabeempfänger erlaubt.	One input receiver is allowed per plugin.
+Profil 1/1 · Vorschau	Profile 1/1 · Preview
+Profil zurück	Profile back
+Profil, Karte oder Kartenindex vergleichen	Compare profile, card or card index
+profiles.json und macros.json wurden nicht verändert.	profiles.json and macros.json were not changed.
+profiles.json, macros.json und Layout-Dateien bleiben unverändert.	profiles.json, macros.json and layout files remain unchanged.
+Prozess wurde nicht gestartet.	Process was not started.
+Puls- und Ziffernzeiten stehen im Feld „M-LEDs“.	Pulse and digit times are in the "M-LEDs" field.
+Python-Fehler	Python error
+Quelle {width}×{height}	Source {width}×{height}
+Reconnect: LCD nachträglich verbunden	Reconnect: LCD connected later
+Regel „{_current.Name}“: {state}.	Rule "{_current.Name}": {state}.
+Regel angelegt.	Rule created.
+Regel entfernt.	Rule removed.
+Regel gültig.	Rule valid.
+Regel kopiert.	Rule copied.
+Region: Breite/Höhe 1 = ein Pixel, größer = Durchschnitt.	Region: width/height 1 = one pixel, larger = average.
+Reihenfolge geändert.	Order changed.
+RemoveBg für {key}: {(removeBg.Value ?	RemoveBg for {key}: {(removeBg.Value ?
+RemoveBg-Override für {key} entfernt.	RemoveBg override for {key} removed.
+Repaint für {selected.Shim.Applet?.FriendlyName ??	Repaint for {selected.Shim.Applet?.FriendlyName ??
+Schlüssel {entry.Key})	Key {entry.Key})
+Schritt gelöscht.	Step deleted.
+Schritt hinzugefügt.	Step added.
+Schritt löschen	Delete step
+Schritt übernommen.	Step applied.
+Schritt. Nimm eine normale Buchstabentaste oder einen Mausklick auf.	Step. Press a normal letter key or take a mouse click.
+Simuliert: {source}:{name} – Ergebnis im Protokoll.	Simulated: {source}:{name} – result in the log.
+Speicher nicht verfügbar.	Storage unavailable.
+Speichern fehlgeschlagen:	Save failed:
+Speichern fehlgeschlagen: {error}	Save failed: {error}
+Startet über die Shell, also auch Dokumente und URLs.	Starts via the shell, so documents and URLs work too.
+Tastatur meldet sich nicht mehr	Keyboard is no longer responding
+Tastatur wurde getrennt	Keyboard was disconnected
+Taste drücken	Press key
+Taste ungültig:	Key invalid:
+Tasten ungültig:	Keys invalid:
+Teil des Fenstertitels oder Prozessname, Groß-/Kleinschreibung egal.	Part of the window title or process name, case-insensitive.
+Text eines globalen Layers aktualisieren und einblenden	Update and show text of a global layer
+Typ auf „{TypeName(item.Type)}“ geändert.	Type changed to "{TypeName(item.Type)}".
+übernommen · {_profiles.Led.ShortPulseMs}/{_profiles.Led.LongPulseMs}/	applied · {_profiles.Led.ShortPulseMs}/{_profiles.Led.LongPulseMs}/
+unbekannter Fehler	unknown error
+ungültig	invalid
+ungültige Kombination	invalid combination
+Verbinde von „{block.Label}“ – Zielblock wählen.	Connect from "{block.Label}" – select the target block.
+Verbindung und externe Quellen	Connection and external sources
+Video liefert kein Bild.	Video yields no image.
+Video nicht erneut lesbar.	Video cannot be read again.
+Video nicht lesbar.	Video not readable.
+Vordergrund für {entry.Shim.Applet?.FriendlyName ??	Foreground for {entry.Shim.Applet?.FriendlyName ??
+Vordergrund konnte nicht gesetzt werden	Foreground could not be set
+Vorgänge gesamt: {summary.TotalOperations} · Relokalisierungen gesamt: {summary.TotalRelocations}	Operations total: {summary.TotalOperations} · relocations total: {summary.TotalRelocations}
+Vorhandenes Makro über den bestehenden Makroplayer starten	Start existing macro via the existing macro player
+Warte auf Fenster	Wait for window
+wie Makro	as macro
+Winkel = Farbton, Abstand = Sättigung, Regler = Helligkeit	Angle = hue, distance = saturation, slider = brightness
+WM_CLOSE an Applet {processId} nicht vorbereitet: {ex.Message}	WM_CLOSE for applet {processId} could not be prepared: {ex.Message}
+WM_CLOSE an Applet {processId} nicht zustellbar: {error}	WM_CLOSE for applet {processId} could not be delivered: {error}
+Z. B. „Ctrl+Alt+F5“, „A“ oder „Strg+Umschalt+Pos1“.	E.g. "Ctrl+Alt+F5", "A" or "Ctrl+Shift+Home".
+Zeilen in der Liste; dort auswählen und „＋ Schritt“ drücken.	lines in the list; select there and press "+ Step".
+Ziel	Target
+Zum Duplizieren einen Schritt auswählen.	Select a step to duplicate.
+Zum Verschieben einen Schritt auswählen.	Select a step to move.
+zurück	back
+Zustand geändert	State changed
+Zustand ist	State is
+
+# --- 1.0.1: diagnostics, console, self-tests and plugin translations ---
+Unbekannter Registry-View:\u0020	Unknown registry view:\u0020
+Registry-Schlüssel konnte nicht geöffnet werden: HKLM\\	Registry key could not be opened: HKLM\\
+Aktiv (ohne gespeicherte Sicherung)	Active (no saved backup)
+Aktiv – Registrierung weicht vom gespeicherten Zustand ab	Active – registry differs from the saved state
+Inaktiv – Registrierung weicht vom gespeicherten Zustand ab	Inactive – registry differs from the saved state
+Inaktiv	Inactive
+Die Bridge ist bereits aktiv, aber ohne Sicherung. Eine spätere Deaktivierung wäre nicht möglich.	The bridge is already active, but without a backup. It would not be possible to disable it later.
+Die Bridge ist bereits aktiv.	The bridge is already active.
+Die Registrierung weicht vom gespeicherten Zustand ab. Fremde Werte werden nicht überschrieben.	The registry differs from the saved state. Foreign values will not be overwritten.
+Fremder Registry-Wert in {view}: {snapshot[view]}. Es wird nichts überschrieben.	Foreign registry value in {view}: {snapshot[view]}. Nothing will be overwritten.
+Sicherung vorhandener Registry-Werte angelegt:\u0020	Backup of existing registry values created:\u0020
+Gespeichert ist aktiv, die Registrierung ist aber inaktiv. Bitte zuerst deaktivieren.	Saved state is active, but the registry is inactive. Please disable first.
+{view}-Wert wurde zwischenzeitlich geändert. Fremde Werte werden nicht überschrieben.	The {view} value was changed in the meantime. Foreign values will not be overwritten.
+Brücken-DLL fehlt:\u0020	Bridge DLL missing:\u0020
+{view}-Registrierung gesetzt und geprüft: {target}	{view} registry set and verified: {target}
+Die Registrierung konnte nicht vollständig verifiziert werden.	The registry could not be fully verified.
+Bridge aktiviert und beide Registry-Views verifiziert.	Bridge activated and both registry views verified.
+Die Bridge ist aktiv, aber es existiert keine Sicherung. Deaktivierung verweigert.	The bridge is active, but no backup exists. Deactivation refused.
+Die Bridge ist bereits inaktiv; es gab keine Registry-Änderung.	The bridge is already inactive; no registry change was made.
+Die Bridge ist bereits inaktiv.	The bridge is already inactive.
+{view}-Wert wurde nach dem Wiederherstellen nicht bestätigt.	The {view} value was not confirmed after restoration.
+Nach der Deaktivierung ist weiterhin eine Brücke registriert.	A bridge is still registered after deactivation.
+Bridge deaktiviert; beide Originalwerte wiederhergestellt und verifiziert.	Bridge deactivated; both original values restored and verified.
+: Wert nach Rücksetzung abweichend	: value differs after reset
+ Beide Registry-Views wurden auf den Ausgangszustand zurückgesetzt.	 Both registry views were reset to their original state.
+ Rücksetzung unvollständig:\u0020	 Reset incomplete:\u0020
+{view}-Wert wurde nach dem Schreiben nicht bestätigt.	The {view} value was not confirmed after writing.
+Unbekannter Befehl:\u0020	Unknown command:\u0020
+Elevation nicht möglich: Prozesspfad unbekannt.	Elevation not possible: process path unknown.
+Administratorrechte wurden nicht gewährt:\u0020	Administrator privileges were not granted:\u0020
+G19Control 1.0 – LGS-Migrationsbericht	G19Control 1.0 – LGS migration report
+LGS installiert:\u0020	LGS installed:\u0020
+ja	yes
+nein	no
+nicht ermittelbar	unknown
+LGS-Einstellungen:\u0020	LGS settings:\u0020
+Applets gefunden:\u0020	Applets found:\u0020
+Applets erfolgreich gesichert:\u0020	Applets successfully backed up:\u0020
+Applets nicht unterstützt/fehlerhaft:\u0020	Applets unsupported/faulty:\u0020
+  {applet.Id} | {applet.FriendlyName} | gesichert={applet.BackedUp}	  {applet.Id} | {applet.FriendlyName} | backed_up={applet.BackedUp}
+ | registriert={applet.Registered} | statisch_geprüft={applet.StaticProbeOk}	 | registered={applet.Registered} | static_checked={applet.StaticProbeOk}
+Hinweis: Die tatsächliche Ausführbarkeit wird erst beim Start durch den	Note: Actual executability is only determined at startup by the
+G19Control-LGS-Shim mit angeschlossener Hardware festgestellt. Dieser Bericht	G19Control LGS shim with the hardware connected. This report
+behauptet keine erfolgreiche Ausführung, sondern nur Sicherung und Registrierung.	does not claim successful execution, only backup and registration.
+LGS-Migration	LGS migration
+LGS-Einstellungen konnten nicht gesichert werden:\u0020	LGS settings could not be backed up:\u0020
+LGS-Einstellungsdatei nicht gefunden:\u0020	LGS settings file not found:\u0020
+Applet-Datei fehlt:\u0020	Applet file missing:\u0020
+Abhängigkeit nicht gefunden:\u0020	Dependency not found:\u0020
+Abhängigkeit nicht gefunden	Dependency not found
+Sicherung fehlgeschlagen:\u0020	Backup failed:\u0020
+LGS-Migration: {report.AppletsFound} gefunden,\u0020	LGS migration: {report.AppletsFound} found,\u0020
+{report.AppletsBackedUp} gesichert, {report.AppletsRegistered} registriert,\u0020	{report.AppletsBackedUp} backed up, {report.AppletsRegistered} registered,\u0020
+{report.AppletsUnsupported} nicht übernommen.	{report.AppletsUnsupported} not carried over.
+Migrationsbericht:\u0020	Migration report:\u0020
+Keine ausführbare Datei vorhanden	No executable file present
+Unbekannte PE-Architektur:\u0020	Unknown PE architecture:\u0020
+Deklarierte Abhängigkeit fehlt:\u0020	Declared dependency missing:\u0020
+PE-Prüfung fehlgeschlagen:\u0020	PE check failed:\u0020
+Registrierung ohne gesicherte EXE nicht möglich	Registration without a backed-up EXE not possible
+Applet-Register konnte nicht verifiziert werden	Applet registry could not be verified
+Applet-Register nicht schreibbar:\u0020	Applet registry not writable:\u0020
+Migrationsbericht nicht schreibbar:\u0020	Migration report not writable:\u0020
+Die Bridge ermöglicht kompatiblen originalen LGS-Applets die Kommunikation mit G19Control.	The bridge allows compatible original LGS applets to communicate with G19Control.
+Dafür wird eine systemweite Windows-Registrierung angepasst. Vorhandene Einträge werden gesichert.	To do this, a system-wide Windows registry change is made. Existing entries will be backed up.
+[x] LGS-Applet-Bridge aktivieren	[x] Enable LGS applet bridge
+Keine interaktive Eingabe möglich – die Bridge bleibt deaktiviert.	No interactive input possible – the bridge remains disabled.
+Auswahl bestätigen mit Enter (oder 'n' für Nein):\u0020	Confirm selection with Enter (or 'n' for No):\u0020
+Treiberstatus nicht lesbar:\u0020	Driver status unreadable:\u0020
+Kein G19-USB-Interface (VID_046D&PID_C229) gefunden.	No G19 USB interface (VID_046D&PID_C229) found.
+MI_00 ist bereits an libusbK gebunden; keine Treiberänderung nötig.	MI_00 is already bound to libusbK; no driver change needed.
+Keine ersetzbare MI_00-Bindung gefunden; Treiber bleibt unverändert.	No replaceable MI_00 binding found; driver remains unchanged.
+--zadig und --no-zadig schließen sich gegenseitig aus.	--zadig and --no-zadig are mutually exclusive.
+Trockenlauf: Treiberpfad geprüft; keine Änderung ausgeführt.	Dry run: driver path checked; no change performed.
+ Zadig-Fallback würde bereitgestellt.	 Zadig fallback would be provided.
+Zadig-Fallback ist mit --no-zadig deaktiviert.	Zadig fallback is disabled with --no-zadig.
+ Zadig-Fallback ist mit --no-zadig deaktiviert.	 Zadig fallback is disabled with --no-zadig.
+Stiller Treiberpfad nicht erfolgreich:\u0020	Silent driver path unsuccessful:\u0020
+Mitgeliefertes Zadig wird als Fallback vorbereitet.	Bundled Zadig is being prepared as a fallback.
+libusbK-Treiberpaket fehlt. expected: payload/Drivers/libusbK/*.inf	libusbK driver package missing. expected: payload/Drivers/libusbK/*.inf
+INF enthält keine Hardware-ID für VID_046D&PID_C229&MI_00.	INF contains no hardware ID for VID_046D&PID_C229&MI_00.
+INF enthält MI_01. Installation abgebrochen, um das HID-Interface zu schützen.	INF contains MI_01. Installation aborted to protect the HID interface.
+INF meldet nicht libusbK als Anbieter.	INF does not report libusbK as the provider.
+\" /install würde ausgeführt.	\" /install would be executed.
+pnputil meldete Exit=	pnputil reported Exit=
+MI_01 wurde verändert – Installation als fehlgeschlagen gemeldet.	MI_01 was changed – installation reported as failed.
+Verifikation nach {method} fehlgeschlagen: MI_00 verwendet weiterhin nicht libusbK.	Verification after {method} failed: MI_00 still does not use libusbK.
+Treiber verifiziert nach {method}: MI_00 = libusbK, MI_01 unverändert.	Driver verified after {method}: MI_00 = libusbK, MI_01 unchanged.
+Kein gespeicherter Treiberzustand:\u0020	No saved driver state:\u0020
+Vorheriger INF {binding.InfPath} nicht gesichert – manuelle Wiederherstellung nötig.	Previous INF {binding.InfPath} not backed up – manual restoration required.
+MI_01 wurde während der Wiederherstellung nicht verändert.	MI_01 was not changed during restoration.
+pnputil konnte nicht gestartet werden.	pnputil could not be started.
+FEHLER	ERROR
+Protokoll konnte nicht geschrieben werden:\u0020	Log could not be written:\u0020
+Prüfsumme abweichend: {source}	Checksum mismatch: {source}
+unbekannt	unknown
+unverändert	unchanged
+Installationsquelle:\u0020	Installation source:\u0020
+Ziel:\u0020	Target:\u0020
+Zadig konnte nicht bereitgestellt werden; Installation abgebrochen.	Zadig could not be provided; installation aborted.
+aktiviert	enabled
+deaktiviert	disabled
+Installationszustand:\u0020	Installation state:\u0020
+LGS-Applet-Bridge wird vor der Deinstallation deaktiviert.	LGS applet bridge is disabled before uninstallation.
+Bridge konnte nicht deaktiviert werden. Bitte g19bridge.exe disable mit Admin ausführen.	Bridge could not be disabled. Please run g19bridge.exe disable as administrator.
+{pair.Key} nicht prüfbar: {ex.Message}	{pair.Key} not verifiable: {ex.Message}
+{pair.Key} wurde geändert und bleibt erhalten.	{pair.Key} was changed and is kept.
+{pair.Key} konnte nicht entfernt werden: {ex.Message}	{pair.Key} could not be removed: {ex.Message}
+und libusbK wurden nicht angefasst.	and libusbK were not touched.
+Unbekannte Bridge-Option:\u0020	Unknown bridge option:\u0020
+LGS-Applet-Bridge: --no-bridge, keine Registry-Änderung.	LGS applet bridge: --no-bridge, no registry change.
+LGS-Applet-Bridge: gespeicherte Auswahl von {decision.Source}\u0020	LGS applet bridge: saved selection from {decision.Source}\u0020
+)}) wird übernommen.	)}) is applied.
+LGS-Applet-Bridge bereits aktiv – keine erneute Abfrage.	LGS applet bridge already active – no prompt again.
+LGS-Applet-Bridge: bestehende Installation, keine erneute Abfrage.	LGS applet bridge: existing installation, no prompt again.
+LGS-Applet-Bridge wird aktiviert.	LGS applet bridge is being activated.
+LGS-Applet-Bridge abgelehnt – keine Registry-Änderung.	LGS applet bridge declined – no registry change.
+Bridge-Hilfsprogramm fehlt:\u0020	Bridge helper missing:\u0020
+Trockenlauf: Bridge würde {(request == true ?\u0020	Dry run: bridge would be {(request == true ?\u0020
+g19bridge lieferte kein auswertbares Ergebnis (Exit\u0020	g19bridge did not return a usable result (exit\u0020
+Payload unvollständig:\u0020	Payload incomplete:\u0020
+Payload unvollständig, fehlen:	Payload incomplete, missing:
+Payload unvollständig: Tools/Zadig (zadig.ini, Preset, Lizenz) fehlt.	Payload incomplete: Tools/Zadig (zadig.ini, preset, license) missing.
+Zadig im Payload hat eine unerwartete Prüfsumme:\u0020	Zadig in payload has an unexpected checksum:\u0020
+Zadig im Payload geprüft: 2.9.788, SHA256\u0020	Zadig in payload verified: 2.9.788, SHA256\u0020
+Payload geprüft: Core + 3 Beispielplugins	Payload verified: Core + 3 sample plugins
+Registry-Schlüssel nicht geöffnet.	Registry key not opened.
+Add/Remove-Eintrag geschrieben: HKLM\\	Add/Remove entry written: HKLM\\
+Add/Remove-Eintrag nicht geschrieben:\u0020	Add/Remove entry not written:\u0020
+Uninstall-Eintrag nicht entfernbar:\u0020	Uninstall entry cannot be removed:\u0020
+Startmenü-Verknüpfung:\u0020	Start menu shortcut:\u0020
+Startmenü-Verknüpfung nicht erstellt:\u0020	Start menu shortcut not created:\u0020
+Verknüpfung nicht entfernbar:\u0020	Shortcut cannot be removed:\u0020
+Keine LGS-Installation gefunden	No LGS installation found
+autostartable	autostartable
+Kein appPath in den LGS-Metadaten	No appPath in the LGS metadata
+Applet ist nicht autostartfähig	Applet is not autostart-capable
+LGS installiert: {(lgs.Installed ?\u0020	LGS installed: {(lgs.Installed ?\u0020
+Einstellungen: {lgs.SettingsPath}	Settings: {lgs.SettingsPath}
+} · aktiv={applet.Enabled}	} · active={applet.Enabled}
+ · autostart={applet.Autostartable} · Quelle={applet.Source}	 · autostart={applet.Autostartable} · source={applet.Source}
+    Abhängigkeit:\u0020	    Dependency:\u0020
+    Registrierung:\u0020	    Registry:\u0020
+Kein Migrationsbericht:\u0020	No migration report:\u0020
+Treiberzustand gesichert.	Driver state saved.
+Keine Aktion angegeben. --status, --install, --restore oder --capture verwenden.	No action specified. Use --status, --install, --restore or --capture.
+Alle 11 Szenarien bestanden.	All 11 scenarios passed.
+{_failures} Prüfung(en) fehlgeschlagen.	{_failures} check(s) failed.
+S1 LGS nicht installiert	S1 LGS not installed
+S1 keine Applets	S1 no applets
+S1 Bericht vorhanden	S1 report present
+S2 keine Applets	S2 no applets
+S3 drei Applets gefunden	S3 three applets found
+S3 drei gesichert	S3 three backed up
+S3 drei registriert	S3 three registered
+S3 keine Fehler	S3 no errors
+S3 Originaldateien vorhanden	S3 original files present
+S4 zwei Identitäten gefunden	S4 two identities found
+S4 Identität performance erhalten	S4 identity performance preserved
+S4 Identität time erhalten	S4 identity time preserved
+S5 beide gesichert	S5 both backed up
+S5 Abhängigkeit dokumentiert	S5 dependency documented
+S5 nicht übernommen gezählt	S5 counted as not carried over
+S6 fehlgeschlagene Sicherung nicht registriert	S6 failed backup not registered
+S6 erfolgreiches Applet registriert	S6 successful applet registered
+S6 Problem im Bericht	S6 issue in report
+Bereits registriert	Already registered
+S7 vorhandene Registrierung erhalten	S7 existing registration preserved
+S7 neue Registrierung hinzugefügt	S7 new registration added
+S7 keine Identität zusammengeführt	S7 no identity merged
+Simulierter Schreibfehler	Simulated write error
+S8 Bridge aktiviert	S8 bridge activated
+S8 Sicherung angelegt	S8 backup created
+S9 Deaktivierung erfolgreich	S9 deactivation successful
+S9 Sicherung bleibt erhalten	S9 backup preserved
+S10 Fremdwert abgelehnt	S10 foreign value rejected
+S10 Fremdwert nicht überschrieben	S10 foreign value not overwritten
+S10 keine halbe Installation	S10 no half installation
+S11 Fehler gemeldet	S11 error reported
+zurückgesetzt	reset
+S11 x86 zurückgesetzt	S11 x86 reset
+S11 x64 Original erhalten	S11 x64 original preserved
+S11 kein aktiver Zustand	S11 no active state
+\r\n        # G19Control 1.0: vorbereitete Zadig-Oberfläche für VID_046D&PID_C229&MI_00.\r\n        # Zadig ist GUI-only. Der Klick auf\u0020	\r\n        # G19Control 1.0: prepared Zadig interface for VID_046D&PID_C229&MI_00.\r\n        # Zadig is GUI-only. Clicking\u0020
+ bleibt bewusst erforderlich.\r\n        [general]\r\n        advanced_mode=true\r\n        exit_on_success=true\r\n\r\n        [device]\r\n        list_all=true\r\n        include_hubs=false\r\n\r\n        [driver]\r\n        default_driver=2\r\n        extract_only=false\r\n        default_dir=C:\ProgramData\G19Control\Zadig\r\n\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020	 remains deliberately required.\r\n        [general]\r\n        advanced_mode=true\r\n        exit_on_success=true\r\n\r\n        [device]\r\n        list_all=true\r\n        include_hubs=false\r\n\r\n        [driver]\r\n        default_driver=2\r\n        extract_only=false\r\n        default_dir=C:\ProgramData\G19Control\Zadig\r\n\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020
+Zadig wurde mit --no-zadig deaktiviert.	Zadig was disabled with --no-zadig.
+Zadig nicht gefunden. Erwartet: payload/Tools/Zadig/zadig.exe	Zadig not found. Expected: payload/Tools/Zadig/zadig.exe
+Zadig nicht lesbar: {source}: {ex.Message}	Zadig unreadable: {source}: {ex.Message}
+Mitgeliefertes Zadig hat eine unerwartete Prüfsumme: {sourceHash}	Bundled Zadig has an unexpected checksum: {sourceHash}
+Zadig gefunden: {source} · SHA256={sourceHash}	Zadig found: {source} · SHA256={sourceHash}
+ · geprüfte Version 2.9.788	 · verified version 2.9.788
+Trockenlauf: Zadig würde nach\u0020	Dry run: Zadig would be copied to\u0020
+ bereitgestellt.	 for use.
+Zadig konnte nicht bereitgestellt werden:\u0020	Zadig could not be provided:\u0020
+Zadig-Bereitstellung fehlgeschlagen:\u0020	Zadig provisioning failed:\u0020
+Zadig bereitgestellt:\u0020	Zadig provided:\u0020
+Zadig-GUI wird geöffnet. Bitte VID 046D / PID C229 / MI 00 auswählen,	Zadig GUI is opening. Please select VID 046D / PID C229 / MI 00,
+Treiber libusbK prüfen und 'Install Driver' klicken. Danach schließt Zadig sich.	check the libusbK driver and click 'Install Driver'. Zadig will then close.
+Zadig konnte nicht gestartet werden.	Zadig could not be started.
+Zadig wurde nach {seconds} s nicht beendet. Bitte den Vorgang in der GUI abschließen	Zadig did not exit after {seconds} s. Please complete the process in the GUI
+und 'g19install driver --install --zadig' erneut ausführen. Treiber nicht verifiziert.	and run 'g19install driver --install --zadig' again. Driver not verified.
+Zadig beendet (Exit=	Zadig exited (exit=
+Zadig-Start fehlgeschlagen:\u0020	Zadig start failed:\u0020
+Zadig-Konfiguration {name} nicht kopiert: {error}	Zadig configuration {name} not copied: {error}
+Zadig-Begleitdatei {name} fehlt in der Installationsquelle.	Zadig companion file {name} missing from the installation source.
+profile:	profile:
+Makro {Value}	Macro {Value}
+Tasten {Value}	Keys {Value}
+Profil vor	Profile previous
+Profil {Value}	Profile {Value}
+Start\u0020	Start\u0020
+Ebene zeigen: {name}	Show layer: {name}
+Ebene verstecken: {name}	Hide layer: {name}
+Ebene umschalten: {name}	Toggle layer: {name}
+Ebene: {Value}	Layer: {Value}
+Seite zurück	Page back
+8–192 kHz erlaubt.	8–192 kHz allowed.
+Audioausgabe nicht verfügbar (MMSYSERR {opened}).	Audio output unavailable (MMSYSERR {opened}).
+PCM-Audio-Thread konnte nicht beendet werden.	PCM audio thread could not be stopped.
+PCM-Puffer konnte nicht vorbereitet werden (MMSYSERR {prepared}).	PCM buffer could not be prepared (MMSYSERR {prepared}).
+PCM-Puffer fehlgeschlagen (MMSYSERR {written}).	PCM buffer failed (MMSYSERR {written}).
+Die Kapazität muss positiv sein.	Capacity must be positive.
+Bildschirm hat sich geändert, Aufnahme wird neu aufgebaut.	Screen has changed, rebuilding capture.
+Desktop Duplication lieferte kein Bild.	Desktop Duplication did not return an image.
+Frame nicht lesbar:\u0020	Frame unreadable:\u0020
+Staging-Textur nicht erstellt	Staging texture not created
+Staging-Textur nicht lesbar	Staging texture unreadable
+Keine Grafikkarte für Desktop Duplication gefunden.	No graphics card found for Desktop Duplication.
+Kein Bildschirm an der Grafikkarte gefunden.	No monitor found on the graphics card.
+Zugriff verweigert - läuft das Spiel als Administrator?	Access denied - is the game running as administrator?
+Grafikkarte unterstützt Desktop Duplication nicht.	Graphics card does not support Desktop Duplication.
+Desktop Duplication nicht verfügbar (HRESULT 0x{duplicated:X8}).	Desktop Duplication unavailable (HRESULT 0x{duplicated:X8}).
+Bildschirmgröße nicht lesbar.	Screen size unreadable.
+Direct3D-Gerät nicht erstellt (HRESULT 0x{created:X8}).	Direct3D device not created (HRESULT 0x{created:X8}).
+ (primär)	 (primary)
+Applet-Name leer	Applet name empty
+Gerät hat kein nutzbares Display	Device has no usable display
+Gerät hat kein Farbdisplay	Device has no color display
+Monochrom-Display wird von diesem Gerät nicht unterstützt	Monochrome display is not supported by this device
+Kein aktives Applet	No active applet
+Bitmap zu klein: {bitmap.Length} < {required}	Bitmap too small: {bitmap.Length} < {required}
+Simulierter Textfehler	Simulated text error
+Simulierter Übertragungsfehler	Simulated transfer error
+Unbekannte SDK-Tastenmaske 0x{sdkMask:X6}	Unknown SDK key mask 0x{sdkMask:X6}
+Keine frei wählbare RGB-Beleuchtung	No freely selectable RGB lighting
+M-LED nicht vorhanden	M-LED not present
+Kein geöffnetes LCD im Host vorhanden	No open LCD in host
+Monochrome Ausgabe ist noch nicht implementiert	Monochrome output is not yet implemented
+Gerät hat kein Monochrom-Display	Device has no monochrome display
+Zeilenindex außerhalb des LCD-Bereichs	Row index outside the LCD area
+Display-Schreiben ist im Host nicht freigegeben	Display writing is not enabled in the host
+Kein Hintergrund übergeben	No background provided
+LCD-Übertragung fehlgeschlagen: {ex.Message}	LCD transfer failed: {ex.Message}
+Applet-Frame auf LCD geschrieben · Generation {generation}	Applet frame written to LCD · generation {generation}
+Applet-Frame auf LCD geschrieben (Repaint) · Generation {generation}	Applet frame written to LCD (repaint) · generation {generation}
+Keine Beleuchtung im Host vorhanden	No lighting in host
+Beleuchtung konnte nicht gesetzt werden	Lighting could not be set
+M-LED konnte nicht gesetzt werden	M-LED could not be set
+M-LED konnte nicht gelöscht werden	M-LED could not be cleared
+ABBRECHEN	CANCEL
+LCD-Übertragung fehlgeschlagen: kein geöffnetes LCD	LCD transfer failed: no open LCD
+Hardwaretaste 0x01 auf C229 MI_00; keine SDK-Maske	Hardware key 0x01 on C229 MI_00; no SDK mask
+G19 LCD- und Makro-Interface (C229)	G19 LCD and macro interface (C229)
+G19s wird in Fremdquellen mit derselben ID geführt, wurde hier nicht separat getestet.	G19s is listed in third-party sources with the same ID; not tested separately here.
+Nur als Teil des Composite dokumentiert; keine eigenen LCD-/Beleuchtungsfunktionen belegt.	Documented only as part of the composite; no separate LCD/lighting functions established.
+Erkannt, aber keine nutzbaren Funktionen für G19Control.	Recognized, but no usable functions for G19Control.
+G29 Driving Force (C24F), kein LCD-Gerät	G29 Driving Force (C24F), not an LCD device
+13-Byte-HID-Report aus LCore-Statikanalyse; nicht am Gerät geprüft, kein LCD.	13-byte HID report from static analysis of LCore; not verified on the device, no LCD.
+G15 – nur Fremdquellen, keine eigenen IDs oder Messungen	G15 – third-party sources only, no own IDs or measurements
+G510 – nur Fremdquellen, keine eigenen IDs oder Messungen	G510 – third-party sources only, no own IDs or measurements
+G13 – nur Fremdquellen, keine eigenen IDs oder Messungen	G13 – third-party sources only, no own IDs or measurements
+G19s – Fremdquellen nennen dieselbe ID wie G19, nicht separat geprüft	G19s – third-party sources list the same ID as G19, not tested separately
+Nicht in der Profilregistry	Not in the profile registry
+Keine Fähigkeiten freigeschaltet.	No capabilities enabled.
+Reader already started.	Reader already started.
+RestartLCore	RestartLCore
+{name} reagiert nicht	{name} is not responding
+Feature 0x06 lieferte für Seite {page} {report?.Length ?? 0} Bytes	Feature 0x06 for page {page} returned {report?.Length ?? 0} bytes
+Ungültige Seite {page}	Invalid page {page}
+Eine Seite braucht genau {PageSize} Bytes, erhalten {data.Length}	A page needs exactly {PageSize} bytes, received {data.Length}
+Schreiben von Seite {page} fehlgeschlagen (Win32 {Marshal.GetLastWin32Error()})	Writing page {page} failed (Win32 {Marshal.GetLastWin32Error()})
+Ungültige Hälfte {half}	Invalid half {half}
+{label} fehlgeschlagen (Win32 {Marshal.GetLastWin32Error()})	{label} failed (Win32 {Marshal.GetLastWin32Error()})
+HID-Collection ist nicht geöffnet.	HID collection is not open.
+Ein Test läuft bereits.	A test is already running.
+Warten	Waiting
+{r.Name}: {r.Phase} {r.Detail}	{r.Name}: {r.Phase} {r.Detail}
+Fertig	Done
+Erase-Fehler	Erase error
+Erase Sektor {Sector} fehlgeschlagen	Erase sector {Sector} failed
+Pointer-Fehler	Pointer error
+Erase-Prüfung	Erase verification
+Seite {erasedPage} statt {Page}, erstes abweichendes Byte {first}	Page {erasedPage} instead of {Page}, first differing byte {first}
+Write-Fehler	Write error
+Write Seite {Page} fehlgeschlagen	Write page {Page} failed
+Commit-Fehler	Commit error
+Commit Seite {Page} fehlgeschlagen	Commit page {Page} failed
+Read-Fehler	Read error
+Seitenfehler	Page error
+Gelesen: Seite {readPage}, erwartet {Page}	Read: page {readPage}, expected {Page}
+Pointer Seite {Page} fehlgeschlagen	Pointer page {Page} failed
+Kanal nicht verfügbar	Channel unavailable
+Kein WinUSB-Interface fuer C229 MI_01 gefunden.	No WinUSB interface found for C229 MI_01.
+WinUSB-Interface nicht oeffenbar (Win32 {Marshal.GetLastWin32Error()}).	WinUSB interface could not be opened (Win32 {Marshal.GetLastWin32Error()}).
+WinUsb_Initialize fehlgeschlagen (Win32 {Marshal.GetLastWin32Error()}).	WinUsb_Initialize failed (Win32 {Marshal.GetLastWin32Error()}).
+Interrupt-IN 0x83 fehlt am WinUSB-Interface.	Interrupt-IN 0x83 missing from the WinUSB interface.
+WinUSB 0x83 Read fehlgeschlagen (Win32 {win32Error}).	WinUSB 0x83 read failed (Win32 {win32Error}).
+Regel ohne Ereignis oder Ziel ignoriert.	Rule without event or target ignored.
+Regel '{Event}': Aktion oder Bereich unbekannt.	Rule '{Event}': action or scope unknown.
+{(condition ?\u0020	{(condition ?\u0020
+)} {name}{(string.IsNullOrEmpty(detail) ?\u0020	)} {name}{(string.IsNullOrEmpty(detail) ?\u0020
+ + detail)}	 + detail)}
+Event-Bus	Event bus
+test receiver	test receiver
+drei Empfänger registriert	three receivers registered
+Zustellung an alle Empfänger	Delivered to all receivers
+{Volatile.Read(ref firstCount)}/{Volatile.Read(ref secondCount)}	{Volatile.Read(ref firstCount)}/{Volatile.Read(ref secondCount)}
+Abmeldung wirkt	Unregistration takes effect
+Regeln und JSON	Rules and JSON
+fehlende Datei ist harmlos	missing file is harmless
+Regeln gelesen	Rules read
+{rules.Count} Regeln, {errors.Count} Fehler	{rules.Count} rules, {errors.Count} errors
+Regelanzahl	Rule count
+globale Regel matcht	global rule matches
+media	media
+Kartenregel behält Kartenbezug	Card rule retains card context
+Show erzeugt sichtbaren Layer	Show creates a visible layer
+Toggle blendet aus	Toggle hides
+Aktualisiert	Updated
+Update setzt Text und Sichtbarkeit	Update sets text and visibility
+Hinweis	Note
+Z-Reihenfolge stabil	Z-order stable
+HideAll lässt keine Renderlast	HideAll leaves no rendering load
+Job-Object für LGS-Applets konnte nicht erstellt werden.	Job object for LGS applets could not be created.
+Kill-on-close konnte für das Applet-Job nicht gesetzt werden.	Kill-on-close could not be set for the applet job.
+libusbK.dll konnte nicht geladen werden (Win32-Fehler {error}).	libusbK.dll could not be loaded (Win32 error {error}).
+libusbK.dll exportiert {name} nicht (Win32-Fehler {error}).	libusbK.dll does not export {name} (Win32 error {error}).
+AppContainer-Profil {Name} konnte nicht erstellt werden.	AppContainer profile {Name} could not be created.
+AppContainer-Profil {Name} konnte nicht gelöscht werden.	AppContainer profile {Name} could not be deleted.
+AppContainer-Name muss 1–64 Zeichen lang sein.	AppContainer name must be 1–64 characters long.
+AppContainer-Name enthält unzulässige Zeichen.	AppContainer name contains invalid characters.
+Plugin-Job-Object konnte nicht erstellt werden.	Plugin job object could not be created.
+Plugin-Job-Limits konnten nicht gesetzt werden.	Plugin job limits could not be set.
+Plugin-CPU-Limit konnte nicht gesetzt werden.	Plugin CPU limit could not be set.
+Worker konnte vor dem Resume nicht dem Job-Object zugewiesen werden.	Worker could not be assigned to the job object before resume.
+Job-Zugehörigkeit nicht prüfbar.	Job membership cannot be checked.
+Plugin-Job konnte nicht beendet werden.	Plugin job could not be terminated.
+Worker-Thread konnte nicht fortgesetzt werden.	Worker thread could not be resumed.
+Worker-Executable fehlt.	Worker executable missing.
+Argumente dürfen keine Anführungszeichen enthalten.	Arguments must not contain quotation marks.
+Größe der Proc-Thread-Attribute konnte nicht ermittelt werden.	Size of proc thread attributes could not be determined.
+Proc-Thread-Attribute konnten nicht initialisiert werden.	Proc thread attributes could not be initialized.
+AppContainer-SID konnte nicht an den Start übergeben werden.	AppContainer SID could not be passed to the start operation.
+Worker konnte nicht gestartet werden (Win32={error}).	Worker could not be started (Win32={error}).
+Host-Benutzer-SID nicht verfügbar.	Host user SID unavailable.
+Pipe-SDDL konnte nicht erstellt werden.	Pipe SDDL could not be created.
+Sandbox-Pipe konnte nicht erstellt werden.	Sandbox pipe could not be created.
+Frame zu klein: {bgra.Length} < {required}	Frame too small: {bgra.Length} < {required}
+{Path.GetFileName(file)}: PluginId oder LayerName fehlt	{Path.GetFileName(file)}: PluginId or LayerName missing
+LGPBTDD is only a fallback; libusbK is the standard transport.	LGPBTDD is only a fallback; libusbK is the standard transport.
+Layout ist leer.	Layout is empty.
+Windows-Lautstärke	Windows volume
+Kein Programm angegeben	No program specified
+Programmdatei existiert nicht	Program file does not exist
+Ungültiger Programmpfad	Invalid program path
+Taste: –	Key: –
+Taste: {Keys}	Key: {Keys}
+Taste ↓: –	Key ↓: –
+Taste ↓: {Keys}	Key ↓: {Keys}
+Taste ↑: –	Key ↑: –
+Taste ↑: {Keys}	Key ↑: {Keys}
+Maus → {X},{Y}	Mouse → {X},{Y}
+Klick {ButtonName(Button)}	Click {ButtonName(Button)}
+Maus ↓ {ButtonName(Button)}	Mouse ↓ {ButtonName(Button)}
+Maus ↑ {ButtonName(Button)}	Mouse ↑ {ButtonName(Button)}
+Start: {Target}	Start: {Target}
+Warte Fenster: {Match} (max. {TimeoutText(TimeoutMs)})	Wait for window: {Match} (max. {TimeoutText(TimeoutMs)})
+Makro {Macros.Count + 1}	Macro {Macros.Count + 1}
+Kreis in der Makrokette:\u0020	Cycle in the macro chain:\u0020
+. Kreiswarnung im Makro-Editor ignorieren, um die Kette zu erlauben.	. Ignore the loop warning in the macro editor to allow the chain.
+Makro „{runMacro.Name}“ läuft …	Macro "{runMacro.Name}" is running …
+Makro „{runMacro.Name}“ gestoppt.	Macro "{runMacro.Name}" stopped.
+Das alte Makro stoppt noch – bitte erneut auslösen.	The old macro is still stopping – please trigger it again.
+Makrokette nach {MacroPlaybackRules.MaxChainLinks} Gliedern gestoppt (Kreis?).	Macro chain stopped after {MacroPlaybackRules.MaxChainLinks} links (loop?).
+Folgemakro „{current.NextMacroId}“ existiert nicht mehr.	Follow-up macro "{current.NextMacroId}" no longer exists.
+Zu viele verschachtelte Bedingungen.	Too many nested conditions.
+unbekannter Schritt {step.Type}	unknown step {step.Type}
+ungültige Taste	invalid key
+Start fehlgeschlagen: {targetError}	Start failed: {targetError}
+Start fehlgeschlagen: {ex.Message}	Start failed: {ex.Message}
+Fenster „{step.Match}“ nicht erschienen.	Window "{step.Match}" did not appear.
+Farbe fehlt oder ist ungültig (RRGGBB).	Color missing or invalid (RRGGBB).
+Farbe {target} blieb sichtbar.	Color {target} remained visible.
+Farbe {target} nicht gefunden.	Color {target} not found.
+--- Aufnahme gestartet (injiziert={(IncludeInjected ?\u0020	--- Recording started (injected={(IncludeInjected ?\u0020
+Recorder-Thread startet nicht.	Recorder thread failed to start.
+Aufnahme	Recording
+--- Aufnahme beendet: {events} Ereignisse, {macro.Steps.Count} Schritte ---	--- Recording finished: {events} events, {macro.Steps.Count} steps ---
+Tastatur-/Maus-Hook konnte nicht installiert werden (Fehler\u0020	Keyboard/mouse hook could not be installed (error\u0020
+Maus {message:X4} {(isDown ?\u0020	Mouse {message:X4} {(isDown ?\u0020
+Makros konnten nicht gelesen werden ({ex.Message}); Datei wurde gesichert.	Macros could not be read ({ex.Message}); file was backed up.
+Rücktaste	Backspace
+Leertaste	Space bar
+Leer	Space
+keine Taste angegeben	no key specified
+mehr als eine Taste („{part}“)	more than one key ("{part}")
+unbekannte Taste „{part}“	unknown key "{part}"
+nur Modifikatoren, keine Taste	modifiers only, no key
+Ungueltiger Plugin-Bezeichner.	Invalid plugin identifier.
+Ungueltiger Speicher-Schluessel.	Invalid storage key.
+Nachricht zu groß.	Message too large.
+Ungültige Python-Nachrichtenlänge: {length}	Invalid Python message length: {length}
+Python-Nachricht unvollständig.	Python message incomplete.
+Python-Skript fehlt: {scriptPath}	Python script missing: {scriptPath}
+Python-Skript fehlt: {script}	Python script missing: {script}
+Python-Prozess konnte nicht gestartet werden.	Python process could not be started.
+Python gestartet	Python started
+Host-Ereignis an Python:\u0020	Host event to Python:\u0020
+Ungültiger Python-Frame: {payload.Length} Bytes	Invalid Python frame: {payload.Length} bytes
+Python-Prozess hat den Frame-Strom beendet.	Python process ended the frame stream.
+Audio-Steuerung: id fehlt.	Audio control: id missing.
+Audio-Steuerung: unbekannte id {id.Value}.	Audio control: unknown id {id.Value}.
+publish_event: Name fehlt.	publish_event: name missing.
+PCM-Audio wird vom Host nicht angeboten.	PCM audio is not offered by the host.
+Kein Speicher für dieses Plugin.	No storage for this plugin.
+Speicherantwort an Python:\u0020	Storage response to Python:\u0020
+play_audio: Pfad fehlt.	play_audio: path missing.
+Audio fehlt: {fullPath}	Audio missing: {fullPath}
+Python nicht gefunden. G19_PYTHON oder \"python\" im Manifest setzen.	Python not found. Set G19_PYTHON or \"python\" in the manifest.
+Kein Medienpfad angegeben.	No media path specified.
+UNC- und Gerätepfade sind nicht erlaubt.	UNC and device paths are not allowed.
+Platzhalter im Medienpfad sind nicht erlaubt.	Placeholders in the media path are not allowed.
+Medienpfad ist nicht absolut.	Media path is not absolute.
+Alternative Datenströme sind nicht erlaubt.	Alternate data streams are not allowed.
+Gerätenamen sind nicht erlaubt.	Device names are not allowed.
+Medienpfad liegt außerhalb der freigegebenen Verzeichnisse.	Media path is outside the allowed directories.
+Reparse Points sind nicht erlaubt.	Reparse points are not allowed.
+Der tatsächlich geöffnete Pfad liegt außerhalb der freigegebenen Verzeichnisse.	The path actually opened is outside the allowed directories.
+Finalpfad konnte nicht ermittelt werden.	Final path could not be determined.
+Plugin-ID fehlt.	Plugin ID missing.
+Interpreterpfad hat kein Verzeichnis.	Interpreter path has no directory.
+Diagnosehistorie konnte nicht gelesen werden ({ex.Message}); Zähler wurden zurückgesetzt.	Diagnostic history could not be read ({ex.Message}); counters were reset.
+Keine Diagnosehistorie vorhanden	No diagnostic history available
+Ungültiger Diagnosepfad	Invalid diagnostic path
+Diagnosehistorie konnte nicht gespeichert werden:\u0020	Diagnostic history could not be saved:\u0020
+Warnung: {recent} Slot-Relokalisierungen in den letzten {window} Schreib-/Lesevorgängen\u0020	Warning: {recent} slot relocations in the last {window} write/read operations\u0020
+(Schwelle {threshold}). Bitte Onboard-Speicher und Übertragung prüfen;\u0020	(threshold {threshold}). Please check onboard memory and transfer;\u0020
+Gültigkeit und Slot-Auswahl bleiben unverändert.	Validity and slot selection remain unchanged.
+SlotRelocationDetected: logischer Slot {item.SlotIndex} auf physischer Startseite\u0020	SlotRelocationDetected: logical slot {item.SlotIndex} on physical start page\u0020
+{item.PhysicalStartPage} (Generation {item.Generation}).	{item.PhysicalStartPage} (generation {item.Generation}).
+Button	Button
+Keine PNG-Signatur	No PNG signature
+PNG-Ableitung fehlgeschlagen:\u0020	PNG derivation failed:\u0020
+Ungültige PNG-Chunk-Länge	Invalid PNG chunk length
+PNG-CRC ungültig	PNG CRC invalid
+Ungültiger IHDR	Invalid IHDR
+Ungültige PNG-Größe	Invalid PNG size
+PNG-Format wird nicht unterstützt (nur 8 Bit, nicht interlaced)	PNG format not supported (8-bit only, non-interlaced)
+Indizierte PNGs werden nicht unterstützt	Indexed PNGs are not supported
+PNG-Daten ungültig:\u0020	PNG data invalid:\u0020
+PNG-Daten unvollständig	PNG data incomplete
+Unbekannter PNG-Filter\u0020	Unknown PNG filter\u0020
+Too many profiles	Too many profiles
+Two relocations stay below the threshold	Two relocations stay below the threshold
+Three relocations trigger the default warning	Three relocations trigger the default warning
+Warning keeps validation neutral	Warning keeps validation neutral
+Warning states the configured window	Warning states the configured window
+Old relocations leave the sliding window	Old relocations leave the sliding window
+Total counters survive window expiry	Total counters survive window expiry
+Configured threshold warns earlier	Configured threshold warns earlier
+History saves atomically	History saves atomically
+History reloads with thresholds	History reloads with thresholds
+Reloaded history still warns	Reloaded history still warns
+One operation counts once	One operation counts once
+Three events in one operation warn	Three events in one operation warn
+Corrupt history yields a warning	Corrupt history yields a warning
+Corrupt history is moved aside	Corrupt history is moved aside
+Corrupt history yields a clean state	Corrupt history yields a clean state
+RecordAndSave persists without error	RecordAndSave persists without error
+RecordAndSave warns across restarts	RecordAndSave warns across restarts
+Relocated sync succeeds	Relocated sync succeeds
+Sync result carries relocation diagnostics	Sync result carries relocation diagnostics
+Sync result carries its outcome	Sync result carries its outcome
+Relocation does not change selection	Relocation does not change selection
+Sync diagnostics persist	Sync diagnostics persist
+Sync diagnostics end to end	Sync diagnostics end to end
+Ungültige Seite	Invalid page
+Ungültige Hälfte	Invalid half
+Das vollständige Abbild überschritt 64 KiB. Eingebettete Medien bleiben\u0020	The full image exceeded 64 KiB. Embedded media remain\u0020
+deshalb extern; Profile, Makros und Layouts sind vollständig enthalten.	external; profiles, macros and layouts are fully included.
+Die Container-UUID muss genau 16 Bytes haben.	The container UUID must be exactly 16 bytes.
+Die Geräte-ID muss genau 16 Bytes haben.	The device ID must be exactly 16 bytes.
+Die Generation muss größer als null sein.	The generation must be greater than zero.
+Ein Profil ohne ID wird übersprungen.	A profile without an ID is skipped.
+Für Profil „{profile.Id}“ sind keine Layouts vorhanden; Medien bleiben extern.	No layouts exist for profile "{profile.Id}"; media remain external.
+Es sind keine Profile für den Export vorhanden.	There are no profiles to export.
+Kein aktives Profil gefunden; das erste Profil wird als ACTIVE markiert.	No active profile found; the first profile is marked as ACTIVE.
+Die Containergröße konnte nicht bestimmt werden.	The container size could not be determined.
+Der Export benötigt {size} Bytes und überschreitet die 64 KiB des Onboard-Speichers.\u0020	The export requires {size} bytes and exceeds the 64 KiB of onboard memory.\u0020
+Medien sollten extern bleiben oder verkleinert werden.	Media should remain external or be reduced in size.
+Der A/B-Container konnte nicht gebaut werden.	The A/B container could not be built.
+Der Single-Container konnte nicht gebaut werden.	The single container could not be built.
+Profil „{profile.Id}“ verweist auf das fehlende Makro „{id}“.	Profile "{profile.Id}" references the missing macro "{id}".
+Profil „{profileId}“, Layout „{pair.Key}“, Widget	Profile "{profileId}", layout "{pair.Key}", widget
+Profil „{profileId}“, Layout „{pair.Key}“, Ebene „{layer.Name}“	Profile "{profileId}", layout "{pair.Key}", layer "{layer.Name}"
+{location}: Mediendatei „{path}“ wurde nicht gefunden; der Pfad bleibt extern.	{location}: media file "{path}" was not found; the path remains external.
+{location}: Mediendatei „{path}“ konnte nicht gelesen werden: {ex.Message}	{location}: media file "{path}" could not be read: {ex.Message}
+{location}: „{path}“ konnte nicht abgeleitet werden: {error}	{location}: "{path}" could not be derived: {error}
+{location}: Bildformat von „{path}“ wird ohne Bildbibliothek nicht abgeleitet; die Datei bleibt extern.	{location}: image format of "{path}" is not derived without an image library; the file remains external.
+{location}: „{path}“ ist keine GIF-Animation; die Datei bleibt extern.	{location}: "{path}" is not a GIF animation; the file remains external.
+FAIL PNG filter\u0020	FAIL PNG filter\u0020
+ –\u0020	 –\u0020
+PNG derivation supports filters 0-4 and keeps the source	PNG derivation supports filters 0-4 and keeps the source
+PNG derivation rejects malformed input	PNG derivation rejects malformed input
+Export succeeds	Export succeeds
+Export creates a 64 KiB image	Export creates a 64 KiB image
+Original media stays untouched	Original media stays untouched
+Exported image is a 320x240 PNG	Exported image is a 320x240 PNG
+Identical media are deduplicated	Identical media are deduplicated
+embedded derived:\u0020	embedded derived:\u0020
+Videos stay external by default	Videos stay external by default
+Unsupported and missing media are warnings	Unsupported and missing media are warnings
+nicht gefunden	not found
+nicht abgeleitet	not derived
+Export is reproducible	Export is reproducible
+Export run	Export run
+Exported image loads	Exported image loads
+Exported mode matches the result	Exported mode matches the result
+Exported container keeps one active profile	Exported container keeps one active profile
+Embedded resources are present	Embedded resources are present
+Super-JSON maps both paths to one resource	Super-JSON maps both paths to one resource
+Super-JSON maps animations	Super-JSON maps animations
+Super-JSON leaves external media out	Super-JSON leaves external media out
+Round-trip import succeeds	Round-trip import succeeds
+Round-trip extracts embedded media	Round-trip extracts embedded media
+Round-trip keeps host profile ids	Round-trip keeps host profile ids
+Round-trip rewrites both widget paths	Round-trip rewrites both widget paths
+Round-trip rewrites layer background	Round-trip rewrites layer background
+Round-trip leaves external paths alone	Round-trip leaves external paths alone
+Round-trip shares the resource across profiles	Round-trip shares the resource across profiles
+Empty export is rejected	Empty export is rejected
+Bad container UUID is rejected	Bad container UUID is rejected
+Export error handling	Export error handling
+Der Container enthält keine Profile.	The container contains no profiles.
+Der Container markiert {activeCount} Profile als ACTIVE; erwartet genau eins.	The container marks {activeCount} profiles as ACTIVE; exactly one is expected.
+Ressource {pair.Value} (Referenz „{pair.Key}“) ist nicht im Container enthalten.	Resource {pair.Value} (reference "{pair.Key}") is not contained in the container.
+Ungültige Ressourcen-UUID „{pair.Value}“ bei Referenz „{pair.Key}“.	Invalid resource UUID "{pair.Value}" for reference "{pair.Key}".
+Ressource {UuidUtil.ToCanonical(resource.Entry.ResourceId)} konnte nicht extrahiert werden: {ex.Message}	Resource {UuidUtil.ToCanonical(resource.Entry.ResourceId)} could not be extracted: {ex.Message}
+Profil-UUID {canonicalUuid} hat keine bekannte Host-ID; „P{number}“ wird vergeben.	Profile UUID {canonicalUuid} has no known host ID; "P{number}" is assigned.
+profileSettingsVersion	profileSettingsVersion
+Super-JSON stammt aus Profilsettings-Version {version}; diese App kennt {ProfileSettings.CurrentVersion}.	Super-JSON comes from profile settings version {version}; this app knows {ProfileSettings.CurrentVersion}.
+Import fixture loads	Import fixture loads
+Import succeeds	Import succeeds
+Import keeps host profile ids	Import keeps host profile ids
+no profiles	no profiles
+Import selects the active profile	Import selects the active profile
+Import restores profile settings	Import restores profile settings
+Import remaps duplicate macro ids	Import remaps duplicate macro ids
+Import remaps macro actions	Import remaps macro actions
+Import follows macro chains	Import follows macro chains
+Import merges macros without id clashes	Import merges macros without id clashes
+Import extracts both resources	Import extracts both resources
+Import detects media extensions	Import detects media extensions
+Import writes exact resource bytes	Import writes exact resource bytes
+Import resolves layout references	Import resolves layout references
+Import leaves unrelated paths alone	Import leaves unrelated paths alone
+Re-import is idempotent	Re-import is idempotent
+Fehlt	Missing
+Missing resource import succeeds	Missing resource import succeeds
+Missing resource is reported	Missing resource is reported
+Missing resource handling	Missing resource handling
+Empty container import is rejected	Empty container import is rejected
+Empty container import	Empty container import
+Das Zielabbild hat {_target.Length} Bytes statt {ContainerConstants.TotalSize}.	The target image has {_target.Length} bytes instead of {ContainerConstants.TotalSize}.
+Onboard-Speicher konnte nicht gelesen werden:\u0020	Onboard memory could not be read:\u0020
+Vollständiger Read-back des aktuellen Speichers (64 KiB).	Full read-back of current memory (64 KiB).
+Auf dem Gerät ist bereits ein gültiger Container vorhanden;\u0020	A valid container is already present on the device;\u0020
+die Erstinbetriebnahme wurde abgebrochen. Nutze den normalen Sync.	initial setup was aborted. Use the normal sync.
+Das Zielabbild ist kein gültiger Container:\u0020	The target image is not a valid container:\u0020
+Das Zielabbild ist nicht vollständig gültig:\u0020	The target image is not fully valid:\u0020
+Bytegenaue Host-Sicherung:\u0020	Byte-exact host backup:\u0020
+Slot B vollständig geschrieben, committet, zurückgelesen und validiert.	Slot B fully written, committed, read back and validated.
+Seite 0 für die Dauer der Erstinbetriebnahme invalidiert (0xFF).	Page 0 invalidated for the duration of initial setup (0xFF).
+Slot A vollständig geschrieben, committet und zurückgelesen.	Slot A fully written, committed and read back.
+Single-Container vollständig geschrieben und committet.	Single container fully written and committed.
+Unbekannter Containermodus {targetHeader.Mode}.	Unknown container mode {targetHeader.Mode}.
+Finaler Read-back fehlgeschlagen:\u0020	Final read-back failed:\u0020
+Finale Validierung fehlgeschlagen:\u0020	Final validation failed:\u0020
+Finaler Container hat Generation {finalHeader.Generation} und Modus\u0020	Final container has generation {finalHeader.Generation} and mode\u0020
+Finaler Read-back, Byte-Vergleich und Loader-Auswahl: OK.	Final read-back, byte comparison and loader selection: OK.
+Erstinbetriebnahme erfolgreich abgeschlossen.	Initial setup completed successfully.
+Rollback auf die bytegenaue Sicherung und Read-back: OK	Rollback to the byte-exact backup and read-back: OK
+Erstinbetriebnahme fehlgeschlagen; der Onboard-Zustand wurde\u0020	Initial setup failed; the onboard state was\u0020
+Rollback fehlgeschlagen:\u0020	Rollback failed:\u0020
+; der Gerätezustand ist nicht mehr garantiert gültig.	; the device state is no longer guaranteed to be valid.
+Erase Hälfte {half} (Seiten {half * SlotPages}–{(half + 1) * SlotPages - 1}).	Erase half {half} (pages {half * SlotPages}–{(half + 1) * SlotPages - 1}).
+Erase Hälfte {half} fehlgeschlagen: {error}	Erase half {half} failed: {error}
+Commit 04 03 00 00 ausgeführt.	Commit 04 03 00 00 executed.
+Commit fehlgeschlagen:\u0020	Commit failed:\u0020
+Schreiben von Seite {page} fehlgeschlagen: {error}	Writing page {page} failed: {error}
+Schreiben der Header-Seite {startPage} fehlgeschlagen: {error}	Writing header page {startPage} failed: {error}
+Header-Seite {startPage} als Commit-Punkt zuletzt geschrieben.	Header page {startPage} written last as the commit point.
+Vollständiger Read-back fehlgeschlagen:\u0020	Full read-back failed:\u0020
+Read-back weicht bytegenau vom Zielcontainer ab	Read-back differs byte-for-byte from the target container
+Vollständiger Read-back stimmt bytegenau.	Full read-back matches byte-for-byte.
+Read-back fehlgeschlagen:\u0020	Read-back failed:\u0020
+Read-back der Hälfte {half} weicht bytegenau ab	Read-back of half {half} differs byte-for-byte
+Read-back der Hälfte {half} stimmt bytegenau.	Read-back of half {half} matches byte-for-byte.
+Read-back der Sicherung weicht bytegenau ab	Read-back of backup differs byte-for-byte
+)} {name}	)} {name}
+Provision A/B succeeds	Provision A/B succeeds
+Provision reports A/B mode	Provision reports A/B mode
+Provision reports the target generation	Provision reports the target generation
+Provision writes byte-exact target	Provision writes byte-exact target
+Provision erases upper half before lower half	Provision erases upper half before lower half
+Provision writes page 128 last in slot B	Provision writes page 128 last in slot B
+Provision writes page 0 last overall	Provision writes page 0 last overall
+Provision backup is byte-exact	Provision backup is byte-exact
+Provision refuses an existing valid container	Provision refuses an existing valid container
+Refusal performs no writes	Refusal performs no writes
+Refusal keeps the device byte-exact	Refusal keeps the device byte-exact
+Provision rejects an invalid target	Provision rejects an invalid target
+Invalid target performs no writes	Invalid target performs no writes
+Write failure is reported	Write failure is reported
+Write failure is rolled back	Write failure is rolled back
+Rollback has no explicit error	Rollback has no explicit error
+Rollback restores the previous image	Rollback restores the previous image
+Provision selftest run	Provision selftest run
+simulierter Schreibfehler bei Schreibvorgang {_writes.Count}	simulated write error at write operation {_writes.Count}
+Ungültiger Sicherungspfad	Invalid backup path
+Die temporäre Sicherung ist nicht bytegenau	The temporary backup is not byte-exact
+Keine Sicherung vorhanden:\u0020	No backup available:\u0020
+Sicherung konnte nicht gelesen werden:\u0020	Backup could not be read:\u0020
+CRC32/ISO-HDLC reference vector	CRC32/ISO-HDLC reference vector
+UUID canonical byte order	UUID canonical byte order
+Deterministic profile UUID	Deterministic profile UUID
+Single round-trip size	Single round-trip size
+Single round-trip profiles	Single round-trip profiles
+Single round-trip resources	Single round-trip resources
+Exactly one ACTIVE profile	Exactly one ACTIVE profile
+Resource dedup shares one block	Resource dedup shares one block
+No relocation diagnostic in single mode	No relocation diagnostic in single mode
+Single round-trip	Single round-trip
+A/B selects higher generation	A/B selects higher generation
+A/B selected slot is upper half	A/B selected slot is upper half
+Damaged high slot falls back to valid lower slot	Damaged high slot falls back to valid lower slot
+A/B selection and fallback	A/B selection and fallback
+Invalidated page 0 falls back to slot B	Invalidated page 0 falls back to slot B
+Fallback reports only one valid slot	Fallback reports only one valid slot
+A/B fallback after page 0 invalidation	A/B fallback after page 0 invalidation
+Relocated SlotIndex stays valid	Relocated SlotIndex stays valid
+Relocation diagnostic is reported	Relocation diagnostic is reported
+Optional flag bits 16-31 are ignored	Optional flag bits 16-31 are ignored
+Relocation and optional flags	Relocation and optional flags
+Same generation: ACTIVE role wins	Same generation: ACTIVE role wins
+SEALED role update lower	SEALED role update lower
+SEALED role update upper	SEALED role update upper
+Role update flips same-generation selection	Role update flips same-generation selection
+Role update keeps generation and directory CRC	Role update keeps generation and directory CRC
+Invalid mandatory flag on page 0 falls back to slot B	Invalid mandatory flag on page 0 falls back to slot B
+SEALED role update and header fallback	SEALED role update and header fallback
+Single sync succeeds	Single sync succeeds
+Single sync mode/generation	Single sync mode/generation
+Single sync writes match built image	Single sync writes match built image
+Single sync keeps header page last	Single sync keeps header page last
+Single sync erases both halves	Single sync erases both halves
+Single sync backup is byte-exact	Single sync backup is byte-exact
+Single sync reloads new generation	Single sync reloads new generation
+Single sync did not roll back	Single sync did not roll back
+Single -> Single sync	Single -> Single sync
+A/B sync succeeds	A/B sync succeeds
+A/B sync mode/generation	A/B sync mode/generation
+A/B sync writes into the free lower half	A/B sync writes into the free lower half
+A/B sync keeps upper payload	A/B sync keeps upper payload
+A/B sync roles after correction	A/B sync roles after correction
+A/B sync selects new generation	A/B sync selects new generation
+A/B sync header pages written last	A/B sync header pages written last
+A/B sync backup is byte-exact	A/B sync backup is byte-exact
+A/B -> A/B sync	A/B -> A/B sync
+Single -> A/B succeeds	Single -> A/B succeeds
+Single -> A/B mode	Single -> A/B mode
+Single -> A/B builds both slots	Single -> A/B builds both slots
+Single -> A/B publishes roles	Single -> A/B publishes roles
+Single -> A/B selects slot B	Single -> A/B selects slot B
+Single -> A/B invalidates page 0 first	Single -> A/B invalidates page 0 first
+Single -> A/B backup is byte-exact	Single -> A/B backup is byte-exact
+Single -> A/B sync	Single -> A/B sync
+A/B -> Single with consent succeeds	A/B -> Single with consent succeeds
+A/B -> Single mode/generation	A/B -> Single mode/generation
+A/B -> Single writes match built image	A/B -> Single writes match built image
+A/B -> Single keeps header page last	A/B -> Single keeps header page last
+A/B -> Single reloads new container	A/B -> Single reloads new container
+A/B -> Single backup is byte-exact	A/B -> Single backup is byte-exact
+A/B -> Single sync	A/B -> Single sync
+A/B -> Single without consent is rejected	A/B -> Single without consent is rejected
+Rejected mode switch performs no writes	Rejected mode switch performs no writes
+Rejected mode switch creates no backup	Rejected mode switch creates no backup
+A/B -> Single consent	A/B -> Single consent
+Rollback restores byte-exact image	Rollback restores byte-exact image
+Rollback backup is byte-exact	Rollback backup is byte-exact
+Write failure rollback	Write failure rollback
+Rollback failure stays a failure	Rollback failure stays a failure
+Rollback failure is explicit	Rollback failure is explicit
+Rollback fehlgeschlagen	Rollback failed
+Rollback failure message contains the reason	Rollback failure message contains the reason
+Rollback failure reporting	Rollback failure reporting
+Oversized container is rejected	Oversized container is rejected
+Oversized container performs no writes	Oversized container performs no writes
+Oversized container	Oversized container
+Invalid current state is rejected	Invalid current state is rejected
+Invalid current state performs no writes	Invalid current state performs no writes
+Invalid current state	Invalid current state
+simulierter Schreibfehler bei Schreibvorgang {number}	Simulated write error during write operation {number}
+Kein gültiger Container auf dem Gerät; Sync abgebrochen:\u0020	No valid container on the device; sync aborted:\u0020
+ContainerUUID und DeviceID müssen jeweils 16 Bytes haben.	ContainerUUID and DeviceID must each be 16 bytes.
+Generation {_request.Generation} auf {generation} erhöht, damit die neue Generation eindeutig ist.	Generation {_request.Generation} increased to {generation} so the new generation is unique.
+Container konnte nicht vorbereitet werden:\u0020	Could not prepare container:\u0020
+Vollständige Containergröße {usedSize} Bytes → Modus {targetMode}.	Full container size {usedSize} bytes → mode {targetMode}.
+Wechsel von A/B nach Single entfernt die Redundanz; ausdrückliche Zustimmung fehlt.	Switching from A/B to Single removes redundancy; explicit consent is missing.
+Single-Modus: keine Redundanz auf dem Gerät; die Host-Sicherung ist die einzige Rückfallebene.	Single mode: no redundancy on the device; the host backup is the only fallback.
+Automatische Rückkehr zu A/B: die Redundanz wird wiederhergestellt.	Automatic return to A/B: redundancy is restored.
+Zielcontainer konnte nicht gebaut werden:\u0020	Could not build target container:\u0020
+Zielcontainer vollständig im Host-Speicher gebaut und geprüft.	Target container fully built and verified in host memory.
+Neue Generation in der freien Hälfte {half} geschrieben und validiert.	New generation written and validated in free half {half}.
+Rollenkorrektur am alten Slot fehlgeschlagen (	Role correction on old slot failed (
+). Sie wird beim nächsten Sync nachgeholt; die Auswahl bleibt über die Generation eindeutig.	). It will be retried on the next sync; selection remains unique by generation.
+Finaler Container hat Generation {finalHeader.Generation} und Modus {finalHeader.Mode}, erwartet {generation}/{targetMode}.	Final container has generation {finalHeader.Generation} and mode {finalHeader.Mode}, expected {generation}/{targetMode}.
+Finaler Read-back und Loader-Auswahl: OK.	Final read-back and loader selection: OK.
+Sync erfolgreich abgeschlossen.	Sync completed successfully.
+Sync fehlgeschlagen; der Onboard-Zustand wurde aus der Sicherung wiederhergestellt.	Sync failed; onboard state was restored from the backup.
+Schreiben der Header-Seite {headerPage} fehlgeschlagen: {error}	Writing header page {headerPage} failed: {error}
+Header-Seite {headerPage} als Commit-Punkt zuletzt geschrieben.	Header page {headerPage} written last as commit point.
+Rollenkorrektur an Slot {slot} über die SEALED-Ausnahme.	Role correction on slot {slot} via the SEALED exception.
+Invalid profile entry	Invalid profile entry
+ProfileCount {header.ProfileCount} does not match {profileEntries.Count} entries	ProfileCount {header.ProfileCount} does not match {profileEntries.Count} entries
+profile directory	profile directory
+Duplicate ProfileID {id}	Duplicate ProfileID {id}
+Profile {id} has unknown compression {entry.CompressionId}	Profile {id} has unknown compression {entry.CompressionId}
+Profile {id} has invalid mandatory flags 0x{entry.ProfileFlags:X4}	Profile {id} has invalid mandatory flags 0x{entry.ProfileFlags:X4}
+Profile {id} CRC32 mismatch	Profile {id} CRC32 mismatch
+Profile {id} uncompressed size is too large	Profile {id} uncompressed size is too large
+Profile {id}: {decompressError}	Profile {id}: {decompressError}
+Profile {id}: {jsonError}	Profile {id}: {jsonError}
+Profile {id} does not match Super-JSON id {document.Id}	Profile {id} does not match Super-JSON id {document.Id}
+Profile {id} references missing resource {reference}	Profile {id} references missing resource {reference}
+profile\u0020	profile\u0020
+Expected exactly one ACTIVE profile, found {activeCount}	Expected exactly one ACTIVE profile, found {activeCount}
+Profile entry header is outside the directory	Profile entry header is outside the directory
+Invalid profile entry size {rawSize}	Invalid profile entry size {rawSize}
+Invalid profile entry size {entrySize}	Invalid profile entry size {entrySize}
+Profile name does not fit into the entry	Profile name does not fit into the entry
+Unsupported profile version {document.Version}	Unsupported profile version {document.Version}
+Standard	Default
+Profil {Profiles.Count + 1}	Profile {Profiles.Count + 1}
+empty profile file	empty profile file
+Profile konnten nicht gelesen werden ({ex.Message}); Standardwerte aktiv.	Profiles could not be read ({ex.Message}); defaults active.
+Capability-Id fehlt	Capability ID missing
+Condition-Handler fehlt	Condition handler missing
+Action-Handler fehlt	Action handler missing
+Capability \"{capability.Id}\" ist bereits registriert	Capability \"{capability.Id}\" is already registered
+Aktion lieferte kein Ergebnis	Action returned no result
+Unbekannte Fähigkeit \"{id}\"	Unknown capability \"{id}\"
+\"{id}\" ist keine {kind}	\"{id}\" is not a {kind}
+\"{id}\" ist für {caller} nicht freigegeben	\"{id}\" is not permitted for {caller}
+\"{id}\" benötigt die nicht registrierte Fähigkeit \"{required}\"	\"{id}\" requires the unregistered capability \"{required}\"
+\"{id}\" benötigt \"{required}\", das für {caller} nicht freigegeben ist	\"{id}\" requires \"{required}\", which is not permitted for {caller}
+ausstehender Vorgang \"{operationId}\" unbekannt	pending operation \"{operationId}\" unknown
+Zeitüberschreitung bei asynchroner Antwort	Timeout on asynchronous response
+Event-Queue voll – Ereignis verworfen	Event queue full – event discarded
+Regeln geladen: {_configPath}	Rules loaded: {_configPath}
+Name fehlt	Name missing
+mindestens ein Trigger fehlt	At least one trigger missing
+Zielzustand einer Transition fehlt	Target state of transition missing
+Regeln gespeichert: {_configPath}	Rules saved: {_configPath}
+Zustand {name} = {value}	State {name} = {value}
+Engine-Fehler: {ex.Message}	Engine error: {ex.Message}
+Ausführung abgebrochen	Execution cancelled
+Rekursion erkannt und gestoppt (Tiefe {envelope.Depth}, Kette \"{chain}\")	Recursion detected and stopped (depth {envelope.Depth}, chain \"{chain}\")
+Simulation: Übergang {transition.StateName}: {current} → {transition.To}	Simulation: transition {transition.StateName}: {current} → {transition.To}
+Übergang {transition.StateName}: {current} → {transition.To}	Transition {transition.StateName}: {current} → {transition.To}
+Regelfehler: {ex.Message}	Rule error: {ex.Message}
+Simulation: Aktion \"{spec.Type}\" würde ausgeführt	Simulation: action \"{spec.Type}\" would be executed
+Aktion \"{spec.Type}\" fehlgeschlagen: {result.Message}	Action \"{spec.Type}\" failed: {result.Message}
+Aktion \"{spec.Type}\": {result.Message ??\u0020	Action \"{spec.Type}\": {result.Message ??\u0020
+Aktion \"{action.Type}\": {error}	Action \"{action.Type}\": {error}
+State-Engine-Konfiguration leer	State engine configuration empty
+== {name} ==	== {name} ==
+Registrierung	Registration
+Bausteine registriert	Components registered
+Verbotene Fähigkeit nicht im Scope	Forbidden capability not in scope
+Voraussetzung geprüft	Prerequisite checked
+Abhängigkeit	Dependency
+nicht registriert	not registered
+ok	ok
+Aktion ausgeführt	Action executed
+Simulation führt keine Aktion aus	Simulation does not execute an action
+Simulation protokolliert	Simulation logged
+Simulation: Aktion	Simulation: action
+Fehlerfall	Error case
+weiter	continue
+Fehler protokolliert	Error logged
+Testfehler	Test error
+Fehler stoppt nachfolgende Aktion nicht	Error does not stop subsequent action
+Berechtigung zur Laufzeit	Permission at runtime
+Editor-Validierung erkennt fehlende Rechte	Editor validation detects missing permissions
+nicht freigegeben	not permitted
+Laufzeit verweigert Aktion	Runtime denies action
+Verweigerung protokolliert	Denial logged
+Zustandsübergang	State transition
+Übergang	Transition
+phase	phase
+Zustand gesetzt	State set
+Übergang protokolliert	Transition logged
+Übergang phase	Transition phase
+Selbstauslösung	Self-triggering
+Zyklus erkannt	Cycle detected
+Zyklus protokolliert	Cycle logged
+Rekursion erkannt	Recursion detected
+Asynchrone Antwort	Asynchronous response
+Vorgang ausstehend	Operation pending
+Antwort verarbeitet	Response processed
+Antwort auf \"test.async\"	Response to \"test.async\"
+Vorgang abgeschlossen	Operation completed
+Scheduler und Abbruch	Scheduler and cancellation
+Timer registriert	Timer registered
+Timer-Event ausgeführt	Timer event executed
+Timer verbraucht	Timer consumed
+abgebrochenes Event ohne Wirkung	cancelled event has no effect
+Ende-zu-Ende: Makro und Layer	End-to-end: macro and layer
+Makro aktiviert Layer	Macro activates layer
+Spielhinweis	Game hint
+Makro → Layer	Macro → layer
+Layer startet Makro	Layer starts macro
+macro.start	macro.start
+Layer → Makro	Layer → macro
+macro.started	macro.started
+Ende-zu-Ende: Host-Text	End-to-end: host text
+Prozess läuft	Process running
+Prozess beendet	Process exited
+host.process.stopped	host.process.stopped
+Spiel läuft noch	Game still running
+Host → Text eingeblendet	Host → text shown
+Condition blockiert Text	Condition blocks text
+Text ausgeblendet	Text hidden
+Ende-zu-Ende: Plugin und Workflow	End-to-end: plugin and workflow
+Plugin → Layer	Plugin → layer
+Workflow angelegt	Workflow created
+Layer-Ausblendung erhält Workflow	Layer hide receives workflow
+Layer quittiert an Plugin	Layer acknowledges to plugin
+Plugin-Antwort ausstehend	Plugin response pending
+an Plugin gesendet	sent to plugin
+Layer → Plugin mit Rückmeldung	Layer → plugin with feedback
+Antwort auf \"plugin.ack\"	Response to \"plugin.ack\"
+Workflow abgeschlossen	Workflow completed
+Quittierung ist nicht 'erledigt'	Acknowledgment is not 'done'
+Speichern ohne Fehler	Save without errors
+Regeln geladen	Rules loaded
+{restored.Rules.Count} von {rulesBeforeDispose}	{restored.Rules.Count} of {rulesBeforeDispose}
+Zustände geladen	States loaded
+Gespeicherte Regel aktiv	Saved rule active
+FAIL unerwartete Ausnahme –\u0020	FAIL unexpected exception –\u0020
+Zustand geschrieben	State written
+veröffentlicht	published
+Makro angelegt	Macro created
+Abhängig	Dependent
+Makro gestartet	Macro started
+Layer aktiviert	Layer activated
+Text eingeblendet	Text shown
+Audiodatei nicht lesbar (HRESULT 0x{created:X8}).	Audio file unreadable (HRESULT 0x{created:X8}).
+Audiospur konnte nicht ausgewählt werden.	Audio track could not be selected.
+Datei hat keine Audiospur.	File has no audio track.
+Audiospur konnte nicht aktiviert werden.	Audio track could not be activated.
+PCM-Medientyp nicht erstellbar.	PCM media type could not be created.
+PCM 16-Bit wird vom Decoder nicht angeboten.	PCM 16-bit is not offered by the decoder.
+Audio-Lesefehler (HRESULT 0x{read:X8}).	Audio read error (HRESULT 0x{read:X8}).
+Stream {i}: {kind}, Subtyp {subtype}, {channels} Kanäle/{rate} Hz	Stream {i}: {kind}, subtype {subtype}, {channels} channels/{rate} Hz
+Auswahl alle=aus: 0x{allOff:X8}; FIRST_AUDIO=an: 0x{firstOn:X8}	Selection all=off: 0x{allOff:X8}; FIRST_AUDIO=on: 0x{firstOn:X8}
+PCM-Decoder OK: {reader.Channels} Kanäle, {reader.SampleRate} Hz,\u0020	PCM decoder OK: {reader.Channels} channels, {reader.SampleRate} Hz,\u0020
+Decoder: {probe.Channels} Kanäle, {probe.SampleRate} Hz,\u0020	Decoder: {probe.Channels} channels, {probe.SampleRate} Hz,\u0020
+Sample {i}: Lesefehler {(probe.LastError ??\u0020	Sample {i}: read error {(probe.LastError ??\u0020
+Gelesen: {total} PCM-Bytes	Read: {total} PCM bytes
+WAVEHDR-Größe: {Marshal.SizeOf<WaveHeader>()} Bytes	WAVEHDR size: {Marshal.SizeOf<WaveHeader>()} bytes
+Puffer fertig: {signalled}, dwFlags 0x{afterWrite.dwFlags:X8}\u0020	Buffer done: {signalled}, dwFlags 0x{afterWrite.dwFlags:X8}\u0020
+Audiospur nicht verfügbar.	Audio track unavailable.
+Audio-Puffer konnte nicht vorbereitet werden (MMSYSERR {prepared}).	Audio buffer could not be prepared (MMSYSERR {prepared}).
+Audio-Puffer fehlgeschlagen (MMSYSERR {written}).	Audio buffer failed (MMSYSERR {written}).
+Audio-Thread konnte nicht beendet werden.	Audio thread could not be terminated.
+Media Foundation nicht verfügbar (HRESULT 0x{result:X8}).	Media Foundation unavailable (HRESULT 0x{result:X8}).
+Datei nicht lesbar (HRESULT 0x{created:X8}).	File unreadable (HRESULT 0x{created:X8}).
+Keine Videospur gefunden.	No video track found.
+Format nicht unterstützt (weder RGB32 noch ein bekanntes Rohformat).	Format not supported (neither RGB32 nor a known raw format).
+Bildgröße nicht lesbar.	Image size unreadable.
+Lesefehler (HRESULT 0x{read:X8}).	Read error (HRESULT 0x{read:X8}).
+Sprung fehlgeschlagen (HRESULT 0x{result:X8}).	Seek failed (HRESULT 0x{result:X8}).
+Lesefehler beim Suchen (HRESULT 0x{read:X8}).	Read error while seeking (HRESULT 0x{read:X8}).
+Sample nicht lesbar (HRESULT 0x{contiguous:X8},\u0020	Sample unreadable (HRESULT 0x{contiguous:X8},\u0020
+Puffer nicht gesperrt (HRESULT 0x{locked:X8}).	Buffer not locked (HRESULT 0x{locked:X8}).
+Frame ist kleiner als erwartet.	Frame is smaller than expected.
+Frame ist kleiner als erwartet (NV12).	Frame is smaller than expected (NV12).
+Frame ist kleiner als erwartet (YV12/I420).	Frame is smaller than expected (YV12/I420).
+Frame ist kleiner als erwartet (YUY2).	Frame is smaller than expected (YUY2).
+Bildformat nicht unterstützt ({_subtype}).	Image format not supported ({_subtype}).
+Registry leer	Registry empty
+drei Layer registriert	three layers registered
+nur sichtbare Layer	only visible layers
+alle Quellen auch wenn unsichtbar	all sources even when invisible
+Quelle trägt Plugin-ID	Source carries plugin ID
+TryResolve findet Anbieter	TryResolve finds provider
+Abmeldung entfernt alle Layer des Owners	Unregister removes all layers of the owner
+TryResolve nach Abmeldung negativ	TryResolve negative after unregister
+Entfernte Layer verschwinden sofort aus der Renderliste	Removed layers disappear from the render list immediately
+API-Version 1.4	API version 1.4
+ColorKey keyt den Rand und schützt eingeschlossene Bereiche	ColorKey keys the border and protects enclosed areas
+ManualMask schützt überlagernde Bereiche	ManualMask protects overlapping areas
+Automatic erkennt randverbundenen Hintergrund	Automatic detects border-connected background
+Konturfarbe schützt eingeschlossenen Bereich	Contour color protects enclosed area
+Video-Region bleibt bei ColorKey deckend	Video region remains opaque with ColorKey
+Stabilisierung bestätigt neuen Key erst nach drei Frames	Stabilization confirms a new key only after three frames
+Stabilisierung hält einen Key bei kurzen Fehlschlägen	Stabilization keeps a key through brief failures
+Stabilisierung verwirft den Key nach Dauerfehler	Stabilization discards the key after a persistent error
+Stabilisierung übernimmt einen neuen Key erst nach Bestätigung	Stabilization adopts a new key only after confirmation
+Stabilisierung verwendet keinen Key unbegrenzt weiter	Stabilization does not keep using a key indefinitely
+Reset entfernt einen unbestätigten Kandidaten	Reset removes an unconfirmed candidate
+Stabilisierung akzeptiert leichte Farbstreuung	Stabilization accepts slight color variation
+Stabilisierung bestätigt auch bei 1-Hz-Karten	Stabilization also confirms on 1 Hz cards
+Stabilisierung passt Haltezeit an den 1-Hz-Takt an	Stabilization adapts hold time to the 1 Hz clock
+RemoveBg-Default erlaubt interne Quellen	RemoveBg default allows internal sources
+RemoveBg 0 sperrt trotz aktivem Layer	RemoveBg 0 blocks even with an active layer
+Mirror, Capture und Video bleiben hart ausgeschlossen	Mirror, Capture, and Video remain hard-excluded
+Debug-Override gilt pro Quelle und nicht für harte Ausschlüsse	Debug override applies per source and not to hard exclusions
+Release ignoriert Debug-Override	Release ignores debug override
+Widget: CPU	Widget: CPU
+Beispiel (Plugin-Seite)	Example (plugin page)
+Karten, Widgets und Plugin-Seiten bleiben interne Quellen	Cards, widgets, and plugin pages remain internal sources
+LCD Film	LCD Film
+Applets mit externen Inhalten bleiben Applet-Quellen	Applets with external content remain applet sources
+RemoveBg 0 sperrt Karten und Applets gleichermaßen	RemoveBg 0 blocks cards and applets alike
+Harte Ausschlüsse behalten eigene Kategorie und feste Sperre	Hard exclusions keep their own category and fixed block
+  System\u0020\u0020	  System\u0020\u0020
+Quellschlüssel sind getrimmt, stabil und getrennt	Source keys are trimmed, stable, and distinct
+Background-Opt-out ist additiv und default-aus	Background opt-out is additive and off by default
+Plugin schaltet Background-Entfernung für die eigene Seite ab	Plugin disables background removal for its own page
+Fehlerhafte Opt-out-Abfrage schützt den Plugin-Frame	Faulty opt-out query protects the plugin frame
+Plugin (Selbsttest)	Plugin (self-test)
+Opt-out wird zur weichen Quellen-Sperre auf derselben Seite	Opt-out becomes a soft source block on the same page
+Harte Ausschlüsse bleiben vom Plugin-Opt-out unberührt	Hard exclusions are unaffected by plugin opt-out
+Opt-out ist zur Laufzeit umschaltbar	Opt-out can be toggled at runtime
+Neuer Vorschlag	New suggestion
+Plugin-Registrierung wird gelesen	Plugin registration is read
+lcd && process:game	lcd && process:game
+Kartenbild	Card image
+Altes Applet	Old applet
+Layer-Datei speichern	Save layer file
+Layer-Datei laden	Load layer file
+Quelltypen überleben JSON	Source types survive JSON
+unbekannter Quelltyp wird Text	Unknown source type becomes text
+Plugin-Ursprung überlebt JSON	Plugin origin survives JSON
+Background-Flag überlebt JSON und Definition	Background flag survives JSON and definition
+Erkennung überlebt JSON und Definition	Detection survives JSON and definition
+Ablehnung überlebt JSON	Rejection survives JSON
+Bildquelle überlebt JSON	Image source survives JSON
+Definition wird Laufzeit-Layer	Definition becomes runtime layer
+Applet-Ausschnitt überlebt JSON	Applet crop survives JSON
+Installation wird einmal übernommen	Installation is adopted only once
+Widerruf verhindert erneute Aktivierung	Revocation prevents reactivation
+Manuelle Freigabe hebt Widerruf auf	Manual approval clears revocation
+Plugin-Alias wird beim Speichern entfernt	Plugin alias is removed on save
+plugin.alpha (Alpha)	plugin.alpha (Alpha)
+Plugin-Seiten-Alias bleibt erhalten	Plugin page alias is preserved
+Plugin-Seiten-Alias liefert den Seitennamen	Plugin page alias provides the page name
+Kartenname mit Klammern bleibt erhalten	Card name with parentheses is preserved
+Speichertest (Plugin)	Save test (plugin)
+Appletname mit Klammern bleibt erhalten	Applet name with parentheses is preserved
+LCD Clock (LCDClock)	LCD Clock (LCDClock)
+Ohne Opt-out	Without opt-out
+Mit Opt-out	With opt-out
+Fehlerhaftes Opt-out	Faulty opt-out
+Ungueltiger BGRA32-Frame-Puffer.	Invalid BGRA32 frame buffer.
+Speicher nicht lesbar.	Storage unreadable.
+{key}: beschädigte Daten ({ex.Message})	{key}: corrupted data ({ex.Message})
+Empfänger {registration.Receiver.GetType().Name} blockiert\u0020	Receiver {registration.Receiver.GetType().Name} is blocking\u0020
+(> {MaxPendingBatches} ausstehende Eingaben); Zustellung deaktiviert.	(> {MaxPendingBatches} pending inputs); delivery disabled.
+Eingabeempfänger {registration.Receiver.GetType().Name}: {ex.Message}	Input receiver {registration.Receiver.GetType().Name}: {ex.Message}
+Empfänger {registration.Receiver.GetType().Name} nach\u0020	Receiver {registration.Receiver.GetType().Name} after\u0020
+{registration.Failures} Ausnahmen deaktiviert.	{registration.Failures} exceptions disabled.
+SDK-Pfad nicht lesbar: {ex.Message}	SDK path unreadable: {ex.Message}
+LogitechLcd.dll nicht gefunden (LGS SDK fehlt).	LogitechLcd.dll not found (LGS SDK missing).
+LoadLibrary fehlgeschlagen (win32={Marshal.GetLastWin32Error()}).	LoadLibrary failed (win32={Marshal.GetLastWin32Error()}).
+LogiLcdIsButtonPressed	LogiLcdIsButtonPressed
+LGS-SDK-Initialisierung fehlgeschlagen.	LGS SDK initialization failed.
+LogiLcdInit fehlgeschlagen (LCore läuft nicht?).	LogiLcdInit failed (LCore not running?).
+Kein Farb-LCD über die Logitech LCD API verbunden.	No color LCD connected via the Logitech LCD API.
+Export {name} fehlt in LogitechLcd.dll.	Export {name} missing in LogitechLcd.dll.
+zu viele Tastenereignisse · ältestes Ereignis verworfen	too many button events · oldest event discarded
+Tastenereignis für Applet vorgemerkt: Maske 0x{next:X4}	Button event queued for applet: mask 0x{next:X4}
+Applet-Prozess beendet · Shutdown durchgeführt	Applet process exited · shutdown performed
+ungültiger Request magic=0x{magic:X8} code={code} len={length}	invalid request magic=0x{magic:X8} code={code} len={length}
+Init('{name}') fehlgeschlagen: {_shim.LastError}	Init('{name}') failed: {_shim.LastError}
+Connect('{name}') Init fehlgeschlagen: {_shim.LastError}	Connect('{name}') Init failed: {_shim.LastError}
+Connect('{name}') fehlgeschlagen: {_shim.LastError}	Connect('{name}') failed: {_shim.LastError}
+ReadButtons ohne Init	ReadButtons without Init
+UpdateBitmap(format={format}) wird nicht unterstützt	UpdateBitmap(format={format}) is not supported
+UpdateBitmap(format={format}, priority={priority}, {bitmap.Length} Byte) fehlgeschlagen: {_shim.LastError}	UpdateBitmap(format={format}, priority={priority}, {bitmap.Length} bytes) failed: {_shim.LastError}
+UpdateBitmap(priority={priority}) Update fehlgeschlagen: {error}	UpdateBitmap(priority={priority}) update failed: {error}
+ · Tastenmaske 0x{sent:X4} an Applet	 · button mask 0x{sent:X4} to applet
+SetForeground({foreground}) fehlgeschlagen: {_shim.LastError}	SetForeground({foreground}) failed: {_shim.LastError}
+unbekannter IPC-Code {(uint)code}	unknown IPC code {(uint)code}
+{code} fehlgeschlagen: {message}	{code} failed: {message}
+Keine Applet-Session für PID {processId}, Schlüssel {key} erstellt.	No applet session created for PID {processId}, key {key}.
+{DateTimeOffset.Now:HH:mm:ss.fff}  IPC-Server gestartet ({PipeName})\n	{DateTimeOffset.Now:HH:mm:ss.fff}  IPC server started ({PipeName})\n
+Pipe-Verbindung fehlgeschlagen: {ex.Message}	Pipe connection failed: {ex.Message}
+Client-PID nicht verfügbar · Verbindung ohne Applet-Session abgelehnt	Client PID unavailable · connection without applet session rejected
+Ungültige Payload-Länge {length}	Invalid payload length {length}
+Keyed Request ohne Sitzungsschlüssel	Keyed request without session key
+IPC-Fehler: {ex.GetType().Name}: {ex.Message}	IPC error: {ex.GetType().Name}: {ex.Message}
+{DateTimeOffset.Now:HH:mm:ss.fff}  IPC-Server beendet\n	{DateTimeOffset.Now:HH:mm:ss.fff}  IPC server stopped\n
+Ungültiger LCD-Typ {lcdType}	Invalid LCD type {lcdType}
+Applet-Name aus Connect-Kontext ist leer	Applet name from Connect context is empty
+Shim nicht initialisiert	Shim not initialized
+Kein LCD-Typ angegeben	No LCD type specified
+Displaytyp {lcdType} ist auf {Capabilities.Identity.Model} nicht vorhanden	Display type {lcdType} is not available on {Capabilities.Identity.Model}
+IsButtonPressed(0x{button:X6})	IsButtonPressed(0x{button:X6})
+Unbekannte SDK-Tastenmaske 0x{button:X6}	Unknown SDK button mask 0x{button:X6}
+Monochrome SDK-Ausgabe ist für die bekannten Geräte nicht implementiert	Monochrome SDK output is not implemented for the known devices
+Bitmap zu klein: {bitmap.Length} < {LgsSdk.BgraByteCount}	Bitmap too small: {bitmap.Length} < {LgsSdk.BgraByteCount}
+Ungültiger Text oder RGB-Wert	Invalid text or RGB value
+Vordergrundauswahl wird vom Host verwaltet	Foreground selection is managed by the host
+SDK-Aufruf fehlgeschlagen	SDK call failed
+bool (int button)	bool (int button)
+Kein Cookie eingegeben	No cookie entered
+Cookie ungueltig oder abgelaufen	Cookie invalid or expired
+angemeldet	logged in
+Playwright fehlt:\u0020	Playwright missing:\u0020
+Browser wird gestartet ...	Starting browser ...
+Bitte im Browser anmelden ...	Please log in in the browser ...
+Kein Login erkannt (Timeout)	No login detected (timeout)
+Captcha fehlt - bitte zuerst laden	Captcha missing - please load it first
+Account gesperrt	Account locked
+Captcha falsch - bitte neu laden	Captcha incorrect - please reload
+Benutzername oder Passwort falsch	Incorrect username or password
+Captcha abgelaufen - bitte neu laden	Captcha expired - please reload
+Login: keine Session-ID in der Antwort	Login: no session ID in response
+Tkinter nicht verfuegbar	Tkinter unavailable
+pr0gramm G19 Einstellungen	pr0gramm G19 settings
+Filter (NSFW/NSFL/POL brauchen Login):	Filter (NSFW/NSFL/POL require login):
+Ton:	Sound:
+Video-Ton auf Host abspielen	Play video audio on host
+Lautstaerke	Volume
+Debug-Overlay anzeigen (Tasten)	Show debug overlay (buttons)
+Oeffnet einen echten Browser. Bitte dort ganz normal	Opens a real browser. Please log in there
+anmelden - der Session-Cookie wird automatisch uebernommen.	as usual - the session cookie is picked up automatically.
+nicht angemeldet	not logged in
+Session: aktiv	Session: active
+Mit Browser anmelden	Log in with browser
+Speichern & Schliessen	Save & Close
+Link im Browser geoeffnet	Link opened in browser
+FEHLER:\u0020	ERROR:\u0020
+Lade pr0gramm ...	Loading pr0gramm ...
+pr0gramm gestartet	pr0gramm started
+
+# --- 1.0.1: numbered aliases for interpolated strings (TFormat) ---
+Format (z. B. {0} % oder HH:mm)	Format (e.g. {0} % or HH:mm)
+(PID {0}) konnte nicht gesetzt werden: {1}	(PID {0}) could not be set: {1}
+{0} Medien übernommen, {1} vorhandene Dateien behalten.	{0} media adopted, {1} existing files kept.
+{0}  Layer-Datei: {1}	{0}  Layer file: {1}
+{0}  State Engine: Makro "{1}" nicht gefunden	{0}  State Engine: macro "{1}" not found
+{0} nicht ohne Privilegien beendbar	{0} cannot be stopped without privileges
+{0} davon zwangsweise, {1} eigenständig (AIDA64) weiterlaufend,	{0} of them forced, {1} continuing standalone (AIDA64),
+{0}/{1}: {2} nicht gefunden	{0}/{1}: {2} not found
+{0}/{1}: Assembly muss eine Datei im Pluginordner sein	{0}/{1}: assembly must be a file in the plugin folder
+{0}: Typ {1} nicht gefunden	{0}: type {1} not found
+{0}: Fehler beim Rendern: {1}	{0}: render error: {1}
+{0} Plugin(s), {1} Fehler.	{0} plugin(s), {1} error(s).
+{0} Regel(n) aus dem Ablauf übernommen.	{0} rule(s) adopted from the flow.
+{0} hinzugefügt – Werte rechts eintragen und „Übernehmen“ drücken.	{0} added – enter values on the right and press "Apply".
+„{0}“ muss zwischen {1} und {2} liegen.	"{0}" must be between {1} and {2}.
+„{0}“ gehört schon zu „{1}“.	"{0}" already belongs to "{1}".
+Applet {0} konnte für das Beenden nicht geöffnet werden: {1}	Applet {0} could not be opened for termination: {1}
+Applet {0} konnte nicht geprüft werden: {1}	Applet {0} could not be checked: {1}
+Applet {0} konnte ohne Privilegien nicht beendet werden: {1}	Applet {0} could not be stopped without privileges: {1}
+Applet {0} nicht an Beendigungs-Job gebunden: {1}	Applet {0} not bound to termination job: {1}
+Applet konnte nicht angezeigt werden: {0}	Applet could not be displayed: {0}
+Applet konnte nicht beendet werden: {0}	Applet could not be stopped: {0}
+Applet-Identität: {0} (PID {1},	Applet identity: {0} (PID {1},
+Applet-Job konnte nicht beendet werden: {0}	Applet job could not be stopped: {0}
+Applet-Job konnte nicht erstellt werden: {0}	Applet job could not be created: {0}
+Applet-Ordner {0} nicht lesbar: {1}	Applet folder {0} not readable: {1}
+Applet-Prozess {0} konnte nicht überwacht werden: {1}	Applet process {0} could not be monitored: {1}
+Das temporäre Prüfverzeichnis konnte nicht erstellt werden: {0}	The temporary check directory could not be created: {0}
+Das Zielverzeichnis konnte nicht erstellt werden: {0}	The target directory could not be created: {0}
+Datei: {0}	File: {0}
+Der Export konnte nicht erstellt werden: {0}	The export could not be created: {0}
+Der Import konnte nicht geprüft werden: {0}	The import could not be checked: {0}
+die Datei hat {0} Bytes.	the file has {0} bytes.
+Die Datei konnte nicht gelesen werden: {0}	The file could not be read: {0}
+Farbe {0} bei {1},{2} aufgenommen – noch „Übernehmen“ drücken.	Colour {0} sampled at {1},{2} – still press "Apply".
+G19Control-Appletregister nicht lesbar: {0}	G19Control applet registry not readable: {0}
+Geprüft: {0} Profile,	Checked: {0} profiles,
+Geräte-ID: {0}	Device ID: {0}
+GIF nicht lesbar: {0}	GIF not readable: {0}
+Host-LCD verfügbar: {0}, {1}x{2}	Host LCD available: {0}, {1}x{2}
+Karte {0}/{1}: {2}	Card {0}/{1}: {2}
+Karte „{0}“ gibt es nicht.	Card "{0}" does not exist.
+Konfiguration an Applet gesendet: PID {0}, Schlüssel {1}	Configuration sent to applet: PID {0}, key {1}
+Konfiguration fehlgeschlagen: PID {0}, Schlüssel {1}	Configuration failed: PID {0}, key {1}
+Konfigurationsoverlay konnte nicht gezeichnet werden: {0}	Configuration overlay could not be drawn: {0}
+kürzeste Verzögerung {0} ms	shortest delay {0} ms
+LCD-Fehler: {0}	LCD error: {0}
+LCD-Menü-Wechsel fehlgeschlagen: {0}	LCD menu switch failed: {0}
+Letzte {0} Vorgänge: {1} Relokalisierungen (Schwelle {2}).	Last {0} operations: {1} relocations (threshold {2}).
+LGS und Applets beendet ({0} Prozess(e)) · LCD wird übernommen	LGS and applets stopped ({0} process(es)) · LCD is taken over
+LGS-Applet-Katalog nicht lesbar: {0}	LGS applet catalogue not readable: {0}
+Makro "{0}" nicht gefunden	Macro "{0}" not found
+Makro {0} existiert nicht mehr.	Macro {0} no longer exists.
+Makro heißt jetzt „{0}“.	Macro is now named "{0}".
+Onboard-Test läuft · Karte {0} · Sektor {1}	Onboard test running · card {0} · sector {1}
+Onboard-Test PASS · Karte {0}	Onboard test PASS · card {0}
+Ordner konnte nicht geöffnet werden: {0}	Folder could not be opened: {0}
+Plugin-Layer "{0}" aus Installation übernommen – im Layer-Dialog änderbar.	Plugin layer "{0}" adopted from installation – can be changed in the layer dialog.
+Position {0},{1} übernommen – noch „Übernehmen“ drücken.	Position {0},{1} applied – still press "Apply".
+Quelle {0}×{1}	Source {0}×{1}
+Regel „{0}“: {1}.	Rule "{0}": {1}.
+RemoveBg für {0}: {(removeBg.Value ?	RemoveBg for {0}: {(removeBg.Value ?
+RemoveBg-Override für {0} entfernt.	RemoveBg override for {0} removed.
+Schlüssel {0})	Key {0})
+Simuliert: {0}:{1} – Ergebnis im Protokoll.	Simulated: {0}:{1} – result in the log.
+Speichern fehlgeschlagen: {0}	Save failed: {0}
+Typ auf „{0}“ geändert.	Type changed to "{0}".
+übernommen · {0}/{1}/	applied · {0}/{1}/
+Verbinde von „{0}“ – Zielblock wählen.	Connect from "{0}" – select the target block.
+Vorgänge gesamt: {0} · Relokalisierungen gesamt: {1}	Operations total: {0} · relocations total: {1}
+WM_CLOSE an Applet {0} nicht vorbereitet: {1}	WM_CLOSE for applet {0} could not be prepared: {1}
+WM_CLOSE an Applet {0} nicht zustellbar: {1}	WM_CLOSE for applet {0} could not be delivered: {1}
+Fremder Registry-Wert in {0}: {1}. Es wird nichts überschrieben.	Foreign registry value in {0}: {1}. Nothing will be overwritten.
+{0}-Wert wurde zwischenzeitlich geändert. Fremde Werte werden nicht überschrieben.	The {0} value was changed in the meantime. Foreign values will not be overwritten.
+{0}-Registrierung gesetzt und geprüft: {1}	{0} registry set and verified: {1}
+{0}-Wert wurde nach dem Wiederherstellen nicht bestätigt.	The {0} value was not confirmed after restoration.
+{0}-Wert wurde nach dem Schreiben nicht bestätigt.	The {0} value was not confirmed after writing.
+  {0} | {1} | gesichert={2}	  {0} | {1} | backed_up={2}
+ | registriert={0} | statisch_geprüft={1}	 | registered={0} | static_checked={1}
+LGS-Migration: {0} gefunden,\u0020	LGS migration: {0} found,\u0020
+{0} gesichert, {1} registriert,\u0020	{0} backed up, {1} registered,\u0020
+{0} nicht übernommen.	{0} not carried over.
+Verifikation nach {0} fehlgeschlagen: MI_00 verwendet weiterhin nicht libusbK.	Verification after {0} failed: MI_00 still does not use libusbK.
+Treiber verifiziert nach {0}: MI_00 = libusbK, MI_01 unverändert.	Driver verified after {0}: MI_00 = libusbK, MI_01 unchanged.
+Vorheriger INF {0} nicht gesichert – manuelle Wiederherstellung nötig.	Previous INF {0} not backed up – manual restoration required.
+Prüfsumme abweichend: {0}	Checksum mismatch: {0}
+{0} nicht prüfbar: {1}	{0} not verifiable: {1}
+{0} wurde geändert und bleibt erhalten.	{0} was changed and is kept.
+{0} konnte nicht entfernt werden: {1}	{0} could not be removed: {1}
+LGS-Applet-Bridge: gespeicherte Auswahl von {0}\u0020	LGS applet bridge: saved selection from {0}\u0020
+Einstellungen: {0}	Settings: {0}
+} · aktiv={0}	} · active={0}
+ · autostart={0} · Quelle={1}	 · autostart={0} · source={1}
+{0} Prüfung(en) fehlgeschlagen.	{0} check(s) failed.
+Zadig nicht lesbar: {0}: {1}	Zadig unreadable: {0}: {1}
+Mitgeliefertes Zadig hat eine unerwartete Prüfsumme: {0}	Bundled Zadig has an unexpected checksum: {0}
+Zadig gefunden: {0} · SHA256={1}	Zadig found: {0} · SHA256={1}
+Zadig wurde nach {0} s nicht beendet. Bitte den Vorgang in der GUI abschließen	Zadig did not exit after {0} s. Please complete the process in the GUI
+Zadig-Konfiguration {0} nicht kopiert: {1}	Zadig configuration {0} not copied: {1}
+Zadig-Begleitdatei {0} fehlt in der Installationsquelle.	Zadig companion file {0} missing from the installation source.
+Makro {0}	Macro {0}
+Tasten {0}	Keys {0}
+Profil {0}	Profile {0}
+Ebene zeigen: {0}	Show layer: {0}
+Ebene verstecken: {0}	Hide layer: {0}
+Ebene umschalten: {0}	Toggle layer: {0}
+Ebene: {0}	Layer: {0}
+Audioausgabe nicht verfügbar (MMSYSERR {0}).	Audio output unavailable (MMSYSERR {0}).
+PCM-Puffer konnte nicht vorbereitet werden (MMSYSERR {0}).	PCM buffer could not be prepared (MMSYSERR {0}).
+PCM-Puffer fehlgeschlagen (MMSYSERR {0}).	PCM buffer failed (MMSYSERR {0}).
+Desktop Duplication nicht verfügbar (HRESULT 0x{0}).	Desktop Duplication unavailable (HRESULT 0x{0}).
+Direct3D-Gerät nicht erstellt (HRESULT 0x{0}).	Direct3D device not created (HRESULT 0x{0}).
+Bitmap zu klein: {0} < {1}	Bitmap too small: {0} < {1}
+Unbekannte SDK-Tastenmaske 0x{0}	Unknown SDK key mask 0x{0}
+LCD-Übertragung fehlgeschlagen: {0}	LCD transfer failed: {0}
+Applet-Frame auf LCD geschrieben · Generation {0}	Applet frame written to LCD · generation {0}
+Applet-Frame auf LCD geschrieben (Repaint) · Generation {0}	Applet frame written to LCD (repaint) · generation {0}
+{0} reagiert nicht	{0} is not responding
+Feature 0x06 lieferte für Seite {0} {1} Bytes	Feature 0x06 for page {0} returned {1} bytes
+Ungültige Seite {0}	Invalid page {0}
+Eine Seite braucht genau {0} Bytes, erhalten {1}	A page needs exactly {0} bytes, received {1}
+Schreiben von Seite {0} fehlgeschlagen (Win32 {1})	Writing page {0} failed (Win32 {1})
+Ungültige Hälfte {0}	Invalid half {0}
+{0} fehlgeschlagen (Win32 {1})	{0} failed (Win32 {1})
+{0}: {1} {2}	{0}: {1} {2}
+Erase Sektor {0} fehlgeschlagen	Erase sector {0} failed
+Seite {0} statt {1}, erstes abweichendes Byte {2}	Page {0} instead of {1}, first differing byte {2}
+Write Seite {0} fehlgeschlagen	Write page {0} failed
+Commit Seite {0} fehlgeschlagen	Commit page {0} failed
+Gelesen: Seite {0}, erwartet {1}	Read: page {0}, expected {1}
+Pointer Seite {0} fehlgeschlagen	Pointer page {0} failed
+WinUSB-Interface nicht oeffenbar (Win32 {0}).	WinUSB interface could not be opened (Win32 {0}).
+WinUsb_Initialize fehlgeschlagen (Win32 {0}).	WinUsb_Initialize failed (Win32 {0}).
+WinUSB 0x83 Read fehlgeschlagen (Win32 {0}).	WinUSB 0x83 read failed (Win32 {0}).
+Regel '{0}': Aktion oder Bereich unbekannt.	Rule '{0}': action or scope unknown.
+)} {0}{(string.IsNullOrEmpty(detail) ?\u0020	)} {0}{(string.IsNullOrEmpty(detail) ?\u0020
+{0}/{1}	{0}/{1}
+{0} Regeln, {1} Fehler	{0} rules, {1} errors
+libusbK.dll konnte nicht geladen werden (Win32-Fehler {0}).	libusbK.dll could not be loaded (Win32 error {0}).
+libusbK.dll exportiert {0} nicht (Win32-Fehler {1}).	libusbK.dll does not export {0} (Win32 error {1}).
+AppContainer-Profil {0} konnte nicht erstellt werden.	AppContainer profile {0} could not be created.
+AppContainer-Profil {0} konnte nicht gelöscht werden.	AppContainer profile {0} could not be deleted.
+Worker konnte nicht gestartet werden (Win32={0}).	Worker could not be started (Win32={0}).
+Frame zu klein: {0} < {1}	Frame too small: {0} < {1}
+{0}: PluginId oder LayerName fehlt	{0}: PluginId or LayerName missing
+Taste: {0}	Key: {0}
+Taste ↓: {0}	Key ↓: {0}
+Taste ↑: {0}	Key ↑: {0}
+Maus → {0},{1}	Mouse → {0},{1}
+Klick {0}	Click {0}
+Maus ↓ {0}	Mouse ↓ {0}
+Maus ↑ {0}	Mouse ↑ {0}
+Start: {0}	Start: {0}
+Warte Fenster: {0} (max. {1})	Wait for window: {0} (max. {1})
+Makro „{0}“ läuft …	Macro "{0}" is running …
+Makro „{0}“ gestoppt.	Macro "{0}" stopped.
+Makrokette nach {0} Gliedern gestoppt (Kreis?).	Macro chain stopped after {0} links (loop?).
+Folgemakro „{0}“ existiert nicht mehr.	Follow-up macro "{0}" no longer exists.
+unbekannter Schritt {0}	unknown step {0}
+Start fehlgeschlagen: {0}	Start failed: {0}
+Fenster „{0}“ nicht erschienen.	Window "{0}" did not appear.
+Farbe {0} blieb sichtbar.	Color {0} remained visible.
+Farbe {0} nicht gefunden.	Color {0} not found.
+--- Aufnahme beendet: {0} Ereignisse, {1} Schritte ---	--- Recording finished: {0} events, {1} steps ---
+Maus {0} {(isDown ?\u0020	Mouse {0} {(isDown ?\u0020
+Makros konnten nicht gelesen werden ({0}); Datei wurde gesichert.	Macros could not be read ({0}); file was backed up.
+mehr als eine Taste („{0}“)	more than one key ("{0}")
+unbekannte Taste „{0}“	unknown key "{0}"
+Ungültige Python-Nachrichtenlänge: {0}	Invalid Python message length: {0}
+Python-Skript fehlt: {0}	Python script missing: {0}
+Ungültiger Python-Frame: {0} Bytes	Invalid Python frame: {0} bytes
+Audio-Steuerung: unbekannte id {0}.	Audio control: unknown id {0}.
+Audio fehlt: {0}	Audio missing: {0}
+Diagnosehistorie konnte nicht gelesen werden ({0}); Zähler wurden zurückgesetzt.	Diagnostic history could not be read ({0}); counters were reset.
+Warnung: {0} Slot-Relokalisierungen in den letzten {1} Schreib-/Lesevorgängen\u0020	Warning: {0} slot relocations in the last {1} write/read operations\u0020
+(Schwelle {0}). Bitte Onboard-Speicher und Übertragung prüfen;\u0020	(threshold {0}). Please check onboard memory and transfer;\u0020
+SlotRelocationDetected: logischer Slot {0} auf physischer Startseite\u0020	SlotRelocationDetected: logical slot {0} on physical start page\u0020
+{0} (Generation {1}).	{0} (generation {1}).
+Für Profil „{0}“ sind keine Layouts vorhanden; Medien bleiben extern.	No layouts exist for profile "{0}"; media remain external.
+Der Export benötigt {0} Bytes und überschreitet die 64 KiB des Onboard-Speichers.\u0020	The export requires {0} bytes and exceeds the 64 KiB of onboard memory.\u0020
+Profil „{0}“ verweist auf das fehlende Makro „{1}“.	Profile "{0}" references the missing macro "{1}".
+Profil „{0}“, Layout „{1}“, Widget	Profile "{0}", layout "{1}", widget
+Profil „{0}“, Layout „{1}“, Ebene „{2}“	Profile "{0}", layout "{1}", layer "{2}"
+{0}: Mediendatei „{1}“ wurde nicht gefunden; der Pfad bleibt extern.	{0}: media file "{1}" was not found; the path remains external.
+{0}: Mediendatei „{1}“ konnte nicht gelesen werden: {2}	{0}: media file "{1}" could not be read: {2}
+{0}: „{1}“ konnte nicht abgeleitet werden: {2}	{0}: "{1}" could not be derived: {2}
+{0}: Bildformat von „{1}“ wird ohne Bildbibliothek nicht abgeleitet; die Datei bleibt extern.	{0}: image format of "{1}" is not derived without an image library; the file remains external.
+{0}: „{1}“ ist keine GIF-Animation; die Datei bleibt extern.	{0}: "{1}" is not a GIF animation; the file remains external.
+Der Container markiert {0} Profile als ACTIVE; erwartet genau eins.	The container marks {0} profiles as ACTIVE; exactly one is expected.
+Ressource {0} (Referenz „{1}“) ist nicht im Container enthalten.	Resource {0} (reference "{1}") is not contained in the container.
+Ungültige Ressourcen-UUID „{0}“ bei Referenz „{1}“.	Invalid resource UUID "{0}" for reference "{1}".
+Ressource {0} konnte nicht extrahiert werden: {1}	Resource {0} could not be extracted: {1}
+Profil-UUID {0} hat keine bekannte Host-ID; „P{1}“ wird vergeben.	Profile UUID {0} has no known host ID; "P{1}" is assigned.
+Super-JSON stammt aus Profilsettings-Version {0}; diese App kennt {1}.	Super-JSON comes from profile settings version {0}; this app knows {1}.
+Das Zielabbild hat {0} Bytes statt {1}.	The target image has {0} bytes instead of {1}.
+Unbekannter Containermodus {0}.	Unknown container mode {0}.
+Finaler Container hat Generation {0} und Modus\u0020	Final container has generation {0} and mode\u0020
+Erase Hälfte {0} (Seiten {1}–{2}).	Erase half {0} (pages {1}–{2}).
+Erase Hälfte {0} fehlgeschlagen: {1}	Erase half {0} failed: {1}
+Schreiben von Seite {0} fehlgeschlagen: {1}	Writing page {0} failed: {1}
+Schreiben der Header-Seite {0} fehlgeschlagen: {1}	Writing header page {0} failed: {1}
+Header-Seite {0} als Commit-Punkt zuletzt geschrieben.	Header page {0} written last as the commit point.
+Read-back der Hälfte {0} weicht bytegenau ab	Read-back of half {0} differs byte-for-byte
+Read-back der Hälfte {0} stimmt bytegenau.	Read-back of half {0} matches byte-for-byte.
+)} {0}	)} {0}
+simulierter Schreibfehler bei Schreibvorgang {0}	simulated write error at write operation {0}
+Generation {0} auf {1} erhöht, damit die neue Generation eindeutig ist.	Generation {0} increased to {1} so the new generation is unique.
+Vollständige Containergröße {0} Bytes → Modus {1}.	Full container size {0} bytes → mode {1}.
+Neue Generation in der freien Hälfte {0} geschrieben und validiert.	New generation written and validated in free half {0}.
+Finaler Container hat Generation {0} und Modus {1}, erwartet {2}/{3}.	Final container has generation {0} and mode {1}, expected {2}/{3}.
+Rollenkorrektur an Slot {0} über die SEALED-Ausnahme.	Role correction on slot {0} via the SEALED exception.
+ProfileCount {0} does not match {1} entries	ProfileCount {0} does not match {1} entries
+Duplicate ProfileID {0}	Duplicate ProfileID {0}
+Profile {0} has unknown compression {1}	Profile {0} has unknown compression {1}
+Profile {0} has invalid mandatory flags 0x{1}	Profile {0} has invalid mandatory flags 0x{1}
+Profile {0} CRC32 mismatch	Profile {0} CRC32 mismatch
+Profile {0} uncompressed size is too large	Profile {0} uncompressed size is too large
+Profile {0}: {1}	Profile {0}: {1}
+Profile {0} does not match Super-JSON id {1}	Profile {0} does not match Super-JSON id {1}
+Profile {0} references missing resource {1}	Profile {0} references missing resource {1}
+Expected exactly one ACTIVE profile, found {0}	Expected exactly one ACTIVE profile, found {0}
+Invalid profile entry size {0}	Invalid profile entry size {0}
+Unsupported profile version {0}	Unsupported profile version {0}
+Profile konnten nicht gelesen werden ({0}); Standardwerte aktiv.	Profiles could not be read ({0}); defaults active.
+Capability \"{0}\" ist bereits registriert	Capability \"{0}\" is already registered
+Unbekannte Fähigkeit \"{0}\"	Unknown capability \"{0}\"
+\"{0}\" ist keine {1}	\"{0}\" is not a {1}
+\"{0}\" ist für {1} nicht freigegeben	\"{0}\" is not permitted for {1}
+\"{0}\" benötigt die nicht registrierte Fähigkeit \"{1}\"	\"{0}\" requires the unregistered capability \"{1}\"
+\"{0}\" benötigt \"{1}\", das für {2} nicht freigegeben ist	\"{0}\" requires \"{1}\", which is not permitted for {2}
+ausstehender Vorgang \"{0}\" unbekannt	pending operation \"{0}\" unknown
+Regeln geladen: {0}	Rules loaded: {0}
+Regeln gespeichert: {0}	Rules saved: {0}
+Zustand {0} = {1}	State {0} = {1}
+Engine-Fehler: {0}	Engine error: {0}
+Rekursion erkannt und gestoppt (Tiefe {0}, Kette \"{1}\")	Recursion detected and stopped (depth {0}, chain \"{1}\")
+Simulation: Übergang {0}: {1} → {2}	Simulation: transition {0}: {1} → {2}
+Übergang {0}: {1} → {2}	Transition {0}: {1} → {2}
+Regelfehler: {0}	Rule error: {0}
+Simulation: Aktion \"{0}\" würde ausgeführt	Simulation: action \"{0}\" would be executed
+Aktion \"{0}\" fehlgeschlagen: {1}	Action \"{0}\" failed: {1}
+Aktion \"{0}\": {result.Message ??\u0020	Action \"{0}\": {result.Message ??\u0020
+Aktion \"{0}\": {1}	Action \"{0}\": {1}
+== {0} ==	== {0} ==
+{0} von {1}	{0} of {1}
+Audiodatei nicht lesbar (HRESULT 0x{0}).	Audio file unreadable (HRESULT 0x{0}).
+Audio-Lesefehler (HRESULT 0x{0}).	Audio read error (HRESULT 0x{0}).
+Stream {0}: {1}, Subtyp {2}, {3} Kanäle/{4} Hz	Stream {0}: {1}, subtype {2}, {3} channels/{4} Hz
+Auswahl alle=aus: 0x{0}; FIRST_AUDIO=an: 0x{1}	Selection all=off: 0x{0}; FIRST_AUDIO=on: 0x{1}
+PCM-Decoder OK: {0} Kanäle, {1} Hz,\u0020	PCM decoder OK: {0} channels, {1} Hz,\u0020
+Decoder: {0} Kanäle, {1} Hz,\u0020	Decoder: {0} channels, {1} Hz,\u0020
+Sample {0}: Lesefehler {(probe.LastError ??\u0020	Sample {0}: read error {(probe.LastError ??\u0020
+Gelesen: {0} PCM-Bytes	Read: {0} PCM bytes
+WAVEHDR-Größe: {0} Bytes	WAVEHDR size: {0} bytes
+Puffer fertig: {0}, dwFlags 0x{1}\u0020	Buffer done: {0}, dwFlags 0x{1}\u0020
+Audio-Puffer konnte nicht vorbereitet werden (MMSYSERR {0}).	Audio buffer could not be prepared (MMSYSERR {0}).
+Audio-Puffer fehlgeschlagen (MMSYSERR {0}).	Audio buffer failed (MMSYSERR {0}).
+Media Foundation nicht verfügbar (HRESULT 0x{0}).	Media Foundation unavailable (HRESULT 0x{0}).
+Datei nicht lesbar (HRESULT 0x{0}).	File unreadable (HRESULT 0x{0}).
+Lesefehler (HRESULT 0x{0}).	Read error (HRESULT 0x{0}).
+Sprung fehlgeschlagen (HRESULT 0x{0}).	Seek failed (HRESULT 0x{0}).
+Lesefehler beim Suchen (HRESULT 0x{0}).	Read error while seeking (HRESULT 0x{0}).
+Sample nicht lesbar (HRESULT 0x{0},\u0020	Sample unreadable (HRESULT 0x{0},\u0020
+Puffer nicht gesperrt (HRESULT 0x{0}).	Buffer not locked (HRESULT 0x{0}).
+Bildformat nicht unterstützt ({0}).	Image format not supported ({0}).
+{0}: beschädigte Daten ({1})	{0}: corrupted data ({1})
+Empfänger {0} blockiert\u0020	Receiver {0} is blocking\u0020
+(> {0} ausstehende Eingaben); Zustellung deaktiviert.	(> {0} pending inputs); delivery disabled.
+Eingabeempfänger {0}: {1}	Input receiver {0}: {1}
+Empfänger {0} nach\u0020	Receiver {0} after\u0020
+{0} Ausnahmen deaktiviert.	{0} exceptions disabled.
+SDK-Pfad nicht lesbar: {0}	SDK path unreadable: {0}
+LoadLibrary fehlgeschlagen (win32={0}).	LoadLibrary failed (win32={0}).
+Export {0} fehlt in LogitechLcd.dll.	Export {0} missing in LogitechLcd.dll.
+Tastenereignis für Applet vorgemerkt: Maske 0x{0}	Button event queued for applet: mask 0x{0}
+ungültiger Request magic=0x{0} code={1} len={2}	invalid request magic=0x{0} code={1} len={2}
+Init('{0}') fehlgeschlagen: {1}	Init('{0}') failed: {1}
+Connect('{0}') Init fehlgeschlagen: {1}	Connect('{0}') Init failed: {1}
+Connect('{0}') fehlgeschlagen: {1}	Connect('{0}') failed: {1}
+UpdateBitmap(format={0}) wird nicht unterstützt	UpdateBitmap(format={0}) is not supported
+UpdateBitmap(format={0}, priority={1}, {2} Byte) fehlgeschlagen: {3}	UpdateBitmap(format={0}, priority={1}, {2} bytes) failed: {3}
+UpdateBitmap(priority={0}) Update fehlgeschlagen: {1}	UpdateBitmap(priority={0}) update failed: {1}
+ · Tastenmaske 0x{0} an Applet	 · button mask 0x{0} to applet
+SetForeground({0}) fehlgeschlagen: {1}	SetForeground({0}) failed: {1}
+unbekannter IPC-Code {0}	unknown IPC code {0}
+{0} fehlgeschlagen: {1}	{0} failed: {1}
+Keine Applet-Session für PID {0}, Schlüssel {1} erstellt.	No applet session created for PID {0}, key {1}.
+{0}  IPC-Server gestartet ({1})\n	{0}  IPC server started ({1})\n
+Pipe-Verbindung fehlgeschlagen: {0}	Pipe connection failed: {0}
+Ungültige Payload-Länge {0}	Invalid payload length {0}
+IPC-Fehler: {0}: {1}	IPC error: {0}: {1}
+{0}  IPC-Server beendet\n	{0}  IPC server stopped\n
+Ungültiger LCD-Typ {0}	Invalid LCD type {0}
+Displaytyp {0} ist auf {1} nicht vorhanden	Display type {0} is not available on {1}
+IsButtonPressed(0x{0})	IsButtonPressed(0x{0})
+Fremder Registry-Wert	Foreign registry value
+
+# --- 1.0.1: numbered aliases for TFormat call sites ---
+    Version={0} · aktiv={1}	    Version={0} · active={1}
+  {0}	  {0}
+  {0} {1}\u0020	  {0} {1}\u0020
+  {0}: Fehler beim Rendern: {1}	  {0}: render error: {1}
+  {0}: gerendert -> {1}	  {0}: rendered -> {1}
+  ·  {0}	  ·  {0}
+  ·  {0}{1}	  ·  {0}{1}
+ (PID {0}) fehlgeschlagen: {1}	 (PID {0}) failed: {1}
+ (PID {0}) konnte nicht gesetzt werden: {1}	 (PID {0}) could not be set: {1}
+ (zuletzt: {0})	 (last: {0})
+ Schlüssel {0})	  key {0})
+ · Hotkey {0}	  · hotkey {0}
+ · Ton {0} %	  · volume {0} %
+ · Ton-Fehler: {0}	  · audio error: {0}
+ · Ton: {0}	  · audio: {0}
+ · nicht gespeichert: {0}	  · not saved: {0}
+ „{0}“\u0020	  „{0}“\u0020
+ „{0}“ {1}{2}.	  „{0}“ {1}{2}.
+({0} Makros, {1} Layouts)	({0} macros, {1} layouts)
+({0}) wird übernommen.	({0}) is applied.
+--- Aufnahme gestartet (injiziert={0}) ---	--- capture started (injected={0}) ---
+Aktion fehlgeschlagen: {0}	Action failed: {0}
+Anzeige: {0}	Display: {0}
+Applet PID {0} meldet Verbindungsverlust	Applet PID {0} reports connection loss
+Applet abgemeldet: PID {0}	Applet unregistered: PID {0}
+Applet angemeldet: {0} (PID {1},	Applet registered: {0} (PID {1},
+Applet gestartet: {0} (PID {1})	Applet started: {0} (PID {1})
+Applet {0} nach WM_CLOSE zwangsweise beendet	Applet {0} forcibly terminated after WM_CLOSE
+Applet-Beendigung: {0} geschlossen,\u0020	Applet termination: {0} closed,\u0020
+Applet-Prozess {0} beendet · Shim-Session geschlossen	Applet process {0} exited · shim session closed
+Applet-Prozess {0} durch g19control beendet	Applet process {0} terminated by g19control
+Applet-Start fehlgeschlagen: {0}	Applet start failed: {0}
+Applet-Start fehlgeschlagen: {0}: {1}	Applet start failed: {0}: {1}
+Applet-Wechsel fehlgeschlagen: {0}	Applet switch failed: {0}
+Aufnahme fertig: {0} Schritte.\u0020	Capture finished: {0} steps.\u0020
+Aufnahme läuft · {0} Eingaben	Capture running · {0} inputs
+Auslastung: {0} ·\u0020	Load: {0} ·\u0020
+Connect: LCD={0}, Transport={1}	Connect: LCD={0}, Transport={1}
+Container-UUID: {0} ·\u0020	Container UUID: {0} ·\u0020
+Das Abbild konnte nicht gespeichert werden: {0}	The image could not be saved: {0}
+Daten: {0}	Data: {0}
+Der Block-Editor konnte nicht geöffnet werden:\n\n{0}	The block editor could not be opened:\n\n{0}
+Dies ist der Zweig „{0}“.\u0020	This is the „{0}“ branch.\u0020
+Ein Container-Abbild muss genau {0} Bytes (64 KiB) haben;\u0020	A container image must be exactly {0} bytes (64 KiB);\u0020
+Engine: {0} ·\u0020	Engine: {0} ·\u0020
+Externe neu geladen · {0} Plugin(s)	External components reloaded · {0} plugin(s)
+Farben {0}	Colours {0}
+GIF \"{0}\": {1} Bild(er),\u0020	GIF \"{0}\": {1} frame(s),\u0020
+Geprüft: {0} Profile,\u0020	Checked: {0} profiles,\u0020
+Gespeichert: {0}	Saved: {0}
+Host: LCD meldet Verbindungsverlust: {0}	Host: LCD reports connection loss: {0}
+Hotkey nicht möglich – {0}	Hotkey not possible – {0}
+Hotkey {0} gesetzt.	Hotkey {0} set.
+Kartenaktion: {0}	Card action: {0}
+Konfiguration abgelehnt: PID {0} hat keinen OnConfigure-Callback	Configuration denied: PID {0} has no OnConfigure callback
+Konfiguration abgelehnt: PID {0} ohne OnConfigure-Callback	Configuration denied: PID {0} without OnConfigure callback
+Kopieren nicht möglich: {0}	Copying not possible: {0}
+LCD Frame {0} ms · {1} fps effektiv · gesendet {2} / übersprungen {3}	LCD frame {0} ms · {1} fps effective · sent {2} / skipped {3}
+LCD-Menü-Wechsel: {0}	LCD menu switch: {0}
+LCD-Schnittstelle: {0}	LCD interface: {0}
+LCD: {0}\nBeleuchtung: {1}	LCD: {0}\nLighting: {1}
+LED aus · {0} „{1}“ bleibt gespeichert	LED off · {0} „{1}“ remains saved
+LGS installiert: {0}	LGS installed: {0}
+LGS läuft weiter (evtl. als Administrator): {0}	LGS keeps running (possibly as administrator): {0}
+LGS-Applet-Wechsel: {0}	LGS applet switch: {0}
+LGS-Konfiguration: {0}	LGS configuration: {0}
+LGS-Konfigurationsoverlay: {0}	LGS configuration overlay: {0}
+Lautstärke konnte nicht gespeichert werden: {0}	Volume could not be saved: {0}
+Lautstärke {0} % · {1}	Volume {0} % · {1}
+Lautstärke {0} %{1} · {2}	Volume {0} %{1} · {2}
+Makro abgebrochen: {0}	Macro aborted: {0}
+Makro „{0}“	Macro „{0}“
+Maus {0} {1} bei {2},{3}	Mouse {0} {1} at {2},{3}
+Mittelwert {0}, helle Punkte {1}/{2},\u0020	Average {0}, bright points {1}/{2},\u0020
+Modus: {0} · Generation {1} · logischer Slot {2}\u0020	Mode: {0} · generation {1} · logical slot {2}\u0020
+Neu laden: {0}	Reload: {0}
+Nichts aufgenommen: {0} Eingaben kamen an, aber keine wurde ein Schritt.\u0020	Nothing captured: {0} inputs arrived, but none became a step.\u0020
+Onboard-Test FAIL · {0}	Onboard test FAIL · {0}
+Onboard-Test gestartet: {0}	Onboard test started: {0}
+Overlay-Repaint fehlgeschlagen: {0}	Overlay repaint failed: {0}
+PID {0}	PID {0}
+Plugin-Installation: {0}; abwählen oder löschen widerruft dauerhaft.	Plugin installation: {0}; deselecting or deleting permanently revokes it.
+Plugin-Layer \"{0}\" konnte nicht gespeichert werden: {1}	Plugin layer \"{0}\" could not be saved: {1}
+Plugin-Ordner: {0}	Plugin folder: {0}
+Plugin-Reload: {0}	Plugin reload: {0}
+Profil {0} · Ende-Signal (2× lang)	Profile {0} · end signal (2× long)
+Profil {0} · Pause	Profile {0} · pause
+Profil {0} · Start-Signal (2× kurz)	Profile {0} · start signal (2× short)
+Profil {0} · Ziffer {1}/{2}: {3} = {4}	Profile {0} · digit {1}/{2}: {3} = {4}
+Profil {0}/{1} · {2}	Profile {0}/{1} · {2}
+Profile: {0} · Ressourcen: {1}	Profiles: {0} · resources: {1}
+Rekursionen: {0} · ausstehend: {1}	Recursions: {0} · pending: {1}
+RemoveBg für {0}: {1} (nur diese Sitzung).	RemoveBg for {0}: {1} (this session only).
+Repaint für {0}	Repaint for {0}
+Repaint nach Applet-Wechsel fehlgeschlagen: {0}	Repaint after applet switch failed: {0}
+Sample {0}: Lesefehler {1}	Sample {0}: read error {1}
+Sicherung: vorhanden ({0})	Backup: available ({0})
+Slot ab Seite {0}: {1}{2}	Slot from page {0}: {1}{2}
+Sonst {0} Schritte. Beide Zweige stehen als aufklappbare\u0020	Else {0} steps. Both branches are available as expandable\u0020
+Standard-Layout: {0}	Default layout: {0}
+Start {0}{1}	Start {0}{1}
+Status: {0}	Status: {0}
+Tasten ungültig: {0}	Keys invalid: {0}
+Ton {0} %	Volume {0} %
+Trockenlauf: Bridge würde {0}.	Dry run: bridge would {0}.
+Unbekannte Aktion \"{0}\"	Unknown action \"{0}\"
+Verzweigung: Dann {0} Schritte,\u0020	Branch: then {0} steps,\u0020
+Vordergrund für {0}	Foreground for {0}
+Vordergrundwunsch von {0}	Foreground request from {0}
+Warten auf Applet {0} fehlgeschlagen: {1}	Waiting for applet {0} failed: {1}
+aktiv {0} · {1} · #{2} · LCD {3} % · Tasten {4} %	active {0} · {1} · #{2} · LCD {3} % · keys {4} %
+aktuell {0}/{1} · {2}	current {0}/{1} · {2}
+gesendet: {0}	sent: {0}
+gesetzt: #{0} · {1} %	set: #{0} · {1} %
+gestartet: {0}	started: {0}
+läuft · {0} · {1} Bilder · Quelle {2}×{3}{4}	running · {0} · {1} frames · source {2}×{3}{4}
+läuft · {0}{1}{2}	running · {0}{1}{2}
+läuft · {0}×{1} · Ziel {2} fps · {3} fps · {4} Bilder{5}{6}{7}	running · {0}×{1} · target {2} fps · {3} fps · {4} frames{5}{6}{7}
+läuft · {0}×{1} · Ziel {2} fps{3}	running · {0}×{1} · target {2} fps{3}
+spielt „{0}“ … („Stop“ beendet)	playing „{0}“ … („Stop“ ends)
+verarbeitet: {0} · verworfen: {1} ·\u0020	processed: {0} · dropped: {1} ·\u0020
+{0}	{0}
+{0}\nM-LEDs: Profilnummer Ziffer für Ziffer binär (M1=1, M2=2, M3=4, MR=8), Pause zwischen den Ziffern. Ziffer 0 = alle vier LEDs an, weil „alles aus“ die Pause ist. Die Sequenz wiederholt sich; Puls- und Ziffernzeiten stehen im Feld „M-LEDs“.	{0}\nM-LEDs: profile number digit by digit in binary (M1=1, M2=2, M3=4, MR=8), pause between digits. Digit 0 turns all four LEDs on because „all off“ is the pause. The sequence repeats; pulse and digit times are in the „M-LEDs“ field.
+{0}\nOrdner: {1}	{0}\nfolder: {1}
+{0}  Externe neu geladen · {1} Plugin(s){2}	{0}  External components reloaded · {1} plugin(s){2}
+{0}  Layer-Regeln: {1}	{0}  layer rules: {1}
+{0}  {1}	{0}  {1}
+{0}  ·  {1} Schritte	{0}  ·  {1} steps
+{0} (PID {1}): {2}	{0} (PID {1}): {2}
+{0} ({1})	{0} ({1})
+{0} Karten · {1} Layout(s) · {2} Plugin(s)	{0} cards · {1} layout(s) · {2} plugin(s)
+{0} Layouts,\u0020	{0} layouts,\u0020
+{0} Makros,\u0020	{0} macros,\u0020
+{0} Profile · {1} Makros · {2} globale Layouts	{0} profiles · {1} macros · {2} global layouts
+{0} Schritte · {1}	{0} steps · {1}
+{0} Schritte · {1} · {2}	{0} steps · {1} · {2}
+{0} Slot-Relokalisierung(en) als Diagnose erkannt;\u0020	{0} slot relocation(s) detected as diagnostics;\u0020
+{0} davon zwangsweise, {1} eigenständig (AIDA64) weiterlaufend,\u0020	{0} of them forced, {1} still running independently (AIDA64),\u0020
+{0} extrahierte Medien.	{0} extracted media.
+{0} ist jetzt frei.	{0} is now free.
+{0} ist nicht belegt.	{0} is unassigned.
+{0} {1}	{0} {1}
+{0} {1}{2}	{0} {1}{2}
+{0} · Tastatur nicht gefunden, suche weiter …	{0} · keyboard not found, still searching …
+{0} · verbinde neu …	{0} · reconnecting …
+{0} → {1}	{0} → {1}
+{0} → {1}. Gespeichert.	{0} → {1}. Saved.
+{0}.D  ▸ Dann ({1})	{0}.D  ▸ Then ({1})
+{0}/{1}: keine verwaltete Assembly	{0}/{1}: no managed assembly
+{0}/{1}: {2}	{0}/{1}: {2}
+{0}: Initialize: {1}	{0}: Initialize: {1}
+{0}: Maus auf die Zielstelle bewegen – {1} …	{0}: move mouse to the target position – {1} …
+{0}: Quelldatei fehlt	{0}: source file missing
+{0}: Shutdown: {1}	{0}: Shutdown: {1}
+{0}: {1}	{0}: {1}
+{0}: {1}: Konstruktor ohne Parameter fehlt	{0}: {1}: parameterless constructor missing
+{0}:{1}	{0}:{1}
+{0}{1} s	{0}{1} s
+{0}|{1}|{2}	{0}|{1}|{2}
+· physische Startseite {0}	· physical start page {0}
+übernommen · {0}/{1}/{2} ms	applied · {0}/{1}/{2} ms
+„{0}“ ist keine ganze Zahl.	„{0}“ is not an integer.
+→ {0}	→ {0}
+Antwort auf \"{0}\": {1}	Response to \"{0}\": {1}
+
+# --- 1.0.1: remaining exact T() gaps ---
+  Fehler:\u0020	  Error:\u0020
+ Bei getrennten Ereignissen steht die Haltezeit in einer Pause zwischen ↓ und ↑.	 For separate events, the hold time is in a pause between ↓ and ↑.
+ · Fenster geparkt	 · window parked
+ · als Anzeigeziel gewählt	 · selected as display target
+ „Maus bewegen“-Schritt einfügen, wenn die Position wichtig ist.	 Insert a \"Move mouse\" step when the position matters.
+ „Maustaste drücken“ und diesem Schritt.	 \"Press mouse button\" and this step.
+Abbrechen	Cancel
+Aufnahme startet nicht:\u0020	Capture does not start:\u0020
+Das Abbild ist kein gültiger Container v1:\u0020	The image is not a valid v1 container:\u0020
+Fehler	Error
+Fehler:\u0020	Error:\u0020
+Fenster	Window
+Helligkeit der Farbe	Brightness of the colour
+Host-Ereignis senden	Send host event
+Hotkey ungültig:\u0020	Hotkey invalid:\u0020
+LCD verbunden	LCD connected
+Löschen fehlgeschlagen:\u0020	Delete failed:\u0020
+Noch kein Makro oder Schritt ausgewählt.\u0020	No macro or step selected yet.\u0020
+Nur Modifikatortasten (z. B. „Win“ allein) und Klicks im Editor ergeben keinen\u0020	Modifier keys alone (e.g. \"Win\") and clicks in the editor do not produce a\u0020
+Ordner konnte nicht geöffnet werden:\u0020	Could not open folder:\u0020
+Plugin-Ereignis	Plugin event
+Region: Breite/Höhe 1 = ein Pixel, größer = Durchschnitt.\u0020	Region: width/height 1 = one pixel, larger = average.\u0020
+Run-Schlüssel nicht verfügbar	Run key unavailable
+Speichern fehlgeschlagen:\u0020	Save failed:\u0020
+Startet über die Shell, also auch Dokumente und URLs.\u0020	Starts via the shell, so documents and URLs work too.\u0020
+Taste ungültig:\u0020	Key invalid:\u0020
+Ungültig:\n•\u0020	Invalid:\n•\u0020
+Z. B. „Ctrl+Alt+F5“, „A“ oder „Strg+Umschalt+Pos1“.\u0020	E.g. \"Ctrl+Alt+F5\", \"A\" or \"Ctrl+Shift+Home\".\u0020
+ZURÜCK	BACK
+Zustand	State
+Zustand schreiben	Write state
+Zustand setzen	Set state
+
+# --- 1.0.1: remaining exact keys ---
+    Datei:\u0020	    File:\u0020
+Ereignis	Event
+Logitech LCD-Uhr	Logitech LCD clock
+Platzhalter oder NUL im Programmpfad	Placeholder or NUL in program path
+S5 nur kompatibles registriert	S5 only compatible registered
+
+# --- 1.0.1: remaining format aliases ---
+  {0}  ({1})	  {0}  ({1})
+  {0}: {1}: {2}	  {0}: {1}: {2}
+Datei bleibt: {0} ({1})	File remains: {0} ({1})
+LGS erkannt: {0}	LGS detected: {0}
+Layout \"{0}\": {1} Widget(s),\u0020	Layout \"{0}\": {1} widget(s),\u0020
+Read-back von Seite {0} weicht ab	Read-back from page {0} differs
+Unerwartete Seitennummer {0} beim Lesen von Seite {1}	Unexpected page number {0} while reading page {1}
+{0}: „{1}“ bleibt extern, damit das Abbild in 64 KiB passt.	{0}: \"{1}\" stays external so the image fits in 64 KiB.
+
+# --- 1.0.1: remaining XAML text ---
+0 = alle vier · 1 = M1 · 2 = M2 · 3 = M1+M2 · 4 = M3 · 5 = M1+M3 · 6 = M2+M3 · 7 = M1+M2+M3 · 8 = MR · 9 = M1+MR	0 = all four · 1 = M1 · 2 = M2 · 3 = M1+M2 · 4 = M3 · 5 = M1+M3 · 6 = M2+M3 · 7 = M1+M2+M3 · 8 = MR · 9 = M1+MR
+
+# --- 1.0.1: remaining interpolated diagnostics ---
+ (max. {0})	 (max. {0})
+ ({0} ms halten)	 ({0} ms hold)
+Connect('{0}') hat Session initialisiert	Connect('{0}') initialized session
+Connect{0} -> {1}	Connect{0} -> {1}
+Init('{0}') ok · {1}	Init('{0}') ok · {1}
+Pause {0} ms	Pause {0} ms
+Rad {0}{1}	Wheel {0}{1}
+Seite {0} · Sektor {1}	Page {0} · sector {1}
+Warte {0} #{1} ±{2} in {3}	Wait {0} #{1} ±{2} in {3}
+Wenn #{0} ±{1} in {2}: {3} / sonst {4}	If #{0} ±{1} in {2}: {3} / else {4}

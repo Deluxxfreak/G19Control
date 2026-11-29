@@ -1,0 +1,237 @@
+<Window x:Class="G19Control.App.Layers.LayerManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Globale Layer" Height="620" Width="720"
+        MinHeight="520" MinWidth="640"
+        Background="#1B1B1F" Foreground="#E8E8EA"
+        WindowStartupLocation="CenterOwner"
+        TextOptions.TextFormattingMode="Display">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0" Margin="0,0,14,0">
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <Button Content="+ Layer" Click="OnAdd" Margin="0,0,6,0" />
+                <Button Content="Löschen" Click="OnRemove" />
+            </WrapPanel>
+            <Button DockPanel.Dock="Top" Content="Abläufe (Blöcke)" Click="OnOpenFlowEditor"
+                    Margin="0,0,0,8"
+                    ToolTip="Öffnet den Block-Editor der zentralen State Engine." />
+            <ListBox x:Name="LayerList" SelectionChanged="OnSelectionChanged"
+                     DisplayMemberPath="Name" />
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Definition" Style="{StaticResource CardTitle}" Margin="0,0,0,6" />
+
+                <TextBlock Text="Name" Foreground="#9A9AA2" />
+                <TextBox x:Name="NameBox" Margin="0,2,0,8" />
+
+                <WrapPanel Margin="0,0,0,8">
+                    <StackPanel Width="180" Margin="0,0,10,0">
+                        <TextBlock Text="Quelle" Foreground="#9A9AA2" />
+                        <ComboBox x:Name="SourceKindBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="320">
+                        <TextBlock x:Name="SourceLabel" Text="Quellname / Plugin-ID"
+                                   Foreground="#9A9AA2" />
+                        <DockPanel>
+                            <Button x:Name="BrowseImageButton" DockPanel.Dock="Right"
+                                    Content="…" Margin="6,2,0,0" Padding="8,2"
+                                    Visibility="Collapsed" Click="OnBrowseImage"
+                                    ToolTip="Bild oder animiertes GIF auswählen" />
+                            <ComboBox x:Name="SourceBox" IsEditable="True" Margin="0,2,0,0"
+                                      MaxDropDownHeight="360">
+                                <!-- Long applet/plugin names need a taller item than the compact default. -->
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="ComboBoxItem"
+                                           BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                        <Setter Property="MinHeight" Value="24" />
+                                        <Setter Property="Padding" Value="6,5" />
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                            </ComboBox>
+                        </DockPanel>
+                    </StackPanel>
+                </WrapPanel>
+
+                <TextBlock Text="Text (nur für Text-Layer)" Foreground="#9A9AA2" />
+                <TextBox x:Name="TextBox" Margin="0,2,0,8" />
+
+                <TextBlock Text="Darf angezeigt werden, wenn" Foreground="#9A9AA2" />
+                <TextBox x:Name="AllowWhenBox" Margin="0,2,0,2"
+                         ToolTip="z. B. time:09:00-17:00 &amp;&amp; process:game.exe; leer = immer" />
+                <TextBlock Text="Bedingung gilt zusätzlich zu Ereignisregeln. Leer = keine Einschränkung."
+                           Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                <WrapPanel Margin="0,0,0,8">
+                    <CheckBox x:Name="EnabledCheck" Content="aktiv" Margin="0,0,16,0" />
+                    <CheckBox x:Name="VisibleCheck" Content="standardmäßig sichtbar"
+                              Margin="0,0,16,0" />
+                    <CheckBox x:Name="BackgroundCheck" Content="Background-Layer" />
+                </WrapPanel>
+
+                <TextBlock Text="Position und Größe" Style="{StaticResource CardTitle}" Margin="0,4,0,6" />
+                <WrapPanel Margin="0,0,0,8">
+                    <StackPanel Width="90" Margin="0,0,8,0">
+                        <TextBlock Text="X" Foreground="#9A9AA2" />
+                        <TextBox x:Name="XBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="90" Margin="0,0,8,0">
+                        <TextBlock Text="Y" Foreground="#9A9AA2" />
+                        <TextBox x:Name="YBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="90" Margin="0,0,8,0">
+                        <TextBlock Text="Breite" Foreground="#9A9AA2" />
+                        <TextBox x:Name="WidthBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="90">
+                        <TextBlock Text="Höhe" Foreground="#9A9AA2" />
+                        <TextBox x:Name="HeightBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                </WrapPanel>
+
+                <TextBlock Text="Bildausschnitt in der Quelle (Applet/Karte)" Style="{StaticResource CardTitle}"
+                           Margin="0,4,0,6" />
+                <WrapPanel Margin="0,0,0,8">
+                    <StackPanel Width="90" Margin="0,0,8,0">
+                        <TextBlock Text="X" Foreground="#9A9AA2" />
+                        <TextBox x:Name="CropXBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="90" Margin="0,0,8,0">
+                        <TextBlock Text="Y" Foreground="#9A9AA2" />
+                        <TextBox x:Name="CropYBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="90" Margin="0,0,8,0">
+                        <TextBlock Text="Breite" Foreground="#9A9AA2" />
+                        <TextBox x:Name="CropWidthBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="90">
+                        <TextBlock Text="Höhe" Foreground="#9A9AA2" />
+                        <TextBox x:Name="CropHeightBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                </WrapPanel>
+                <TextBlock Text="0/0/0/0 oder Breite/Höhe 0 = vollständiges 320×240-Quellbild. Der Ausschnitt wird in die Zieldimension skaliert."
+                           Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                <TextBlock Text="Background-Erkennung" Style="{StaticResource CardTitle}"
+                           Margin="0,4,0,6" />
+                <WrapPanel Margin="0,0,0,8">
+                    <StackPanel Width="150" Margin="0,0,10,0">
+                        <TextBlock Text="Modus" Foreground="#9A9AA2" />
+                        <ComboBox x:Name="DetectionModeBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="130" Margin="0,0,10,0">
+                        <TextBlock Text="Key-Farbe" Foreground="#9A9AA2" />
+                        <TextBox x:Name="KeyColorBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="110">
+                        <TextBlock Text="Toleranz %" Foreground="#9A9AA2" />
+                        <TextBox x:Name="ColorToleranceBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                </WrapPanel>
+                <WrapPanel Margin="0,0,0,6">
+                    <StackPanel Width="110" Margin="0,0,10,0">
+                        <TextBlock Text="Mindestfläche %" Foreground="#9A9AA2" />
+                        <TextBox x:Name="MinCoverageBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="130" Margin="0,0,10,0">
+                        <TextBlock Text="Konturfarbe" Foreground="#9A9AA2" />
+                        <TextBox x:Name="OutlineColorBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="110" Margin="0,0,10,0">
+                        <TextBlock Text="Kontur %" Foreground="#9A9AA2" />
+                        <TextBox x:Name="OutlineToleranceBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <CheckBox x:Name="ProtectEnclosedCheck" Content="Eingeschlossene schützen"
+                              VerticalAlignment="Bottom" Margin="0,0,0,5" />
+                </WrapPanel>
+                <TextBlock Text="Automatic, ColorKey und ManualMask sind aktiv. Automatic bestätigt neue Farben über mehrere Frames, toleriert leichte Schwankungen und hält einen Key bei kurzen Fehlschlägen. ManualMask benötigt mindestens einen Transparent-Bereich in der Liste unten. Nur der erste sichtbare Background-Layer mit aktivem Modus bestimmt die Maske."
+                           Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                <Border x:Name="DebugRemoveBgPanel" BorderBrush="#3A3A42" BorderThickness="1"
+                        Padding="8" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="Debug: RemoveBg pro Quelle" Foreground="#9A9AA2"
+                                   Margin="0,0,0,4" />
+                        <WrapPanel>
+                            <ComboBox x:Name="RemoveBgSourceBox" Width="230" Margin="0,0,6,0" />
+                            <ComboBox x:Name="RemoveBgOverrideBox" Width="100" Margin="0,0,6,0" />
+                            <Button Content="Übernehmen" Click="OnApplyRemoveBgOverride" />
+                            <Button Content="Zurücksetzen" Click="OnResetRemoveBgOverrides"
+                                    Margin="6,0,0,0" />
+                        </WrapPanel>
+                        <TextBlock Text="Nur im Debug-Build und nicht persistent. Screen-Mirror, Program Capture und Video bleiben immer ausgeschlossen."
+                                   Foreground="#6E6E78" FontSize="11" TextWrapping="Wrap"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Manuelle Maskenbereiche" Foreground="#9A9AA2" Margin="0,0,0,2" />
+                <ListBox x:Name="MaskRegionsList" Height="84" DisplayMemberPath="Display"
+                         Margin="0,0,0,6" />
+                <WrapPanel Margin="0,0,0,8">
+                    <StackPanel Width="120" Margin="0,0,8,0">
+                        <TextBlock Text="Art" Foreground="#9A9AA2" />
+                        <ComboBox x:Name="MaskKindBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="58" Margin="0,0,8,0">
+                        <TextBlock Text="X" Foreground="#9A9AA2" />
+                        <TextBox x:Name="MaskXBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="58" Margin="0,0,8,0">
+                        <TextBlock Text="Y" Foreground="#9A9AA2" />
+                        <TextBox x:Name="MaskYBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="58" Margin="0,0,8,0">
+                        <TextBlock Text="Breite" Foreground="#9A9AA2" />
+                        <TextBox x:Name="MaskWidthBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="58" Margin="0,0,8,0">
+                        <TextBlock Text="Höhe" Foreground="#9A9AA2" />
+                        <TextBox x:Name="MaskHeightBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Button Content="+ Bereich" Click="OnAddMaskRegion" Margin="0,20,6,0" />
+                    <Button Content="Entfernen" Click="OnRemoveMaskRegion" Margin="0,20,0,0" />
+                </WrapPanel>
+
+                <WrapPanel Margin="0,0,0,8">
+                    <StackPanel Width="110" Margin="0,0,8,0">
+                        <TextBlock Text="Deckkraft (0-255)" Foreground="#9A9AA2" />
+                        <TextBox x:Name="OpacityBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="110" Margin="0,0,8,0">
+                        <TextBlock Text="Z-Reihenfolge" Foreground="#9A9AA2" />
+                        <TextBox x:Name="ZBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="90">
+                        <TextBlock Text="Schriftgröße" Foreground="#9A9AA2" />
+                        <TextBox x:Name="FontSizeBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                </WrapPanel>
+
+                <WrapPanel Margin="0,0,0,10">
+                    <StackPanel Width="150" Margin="0,0,8,0">
+                        <TextBlock Text="Hintergrund" Foreground="#9A9AA2" />
+                        <TextBox x:Name="BackgroundBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="150">
+                        <TextBlock Text="Vordergrund" Foreground="#9A9AA2" />
+                        <TextBox x:Name="ForegroundBox" Margin="0,2,0,0" />
+                    </StackPanel>
+                </WrapPanel>
+
+                <WrapPanel>
+                    <Button Content="Speichern" Click="OnSave" Margin="0,0,8,0" />
+                    <Button Content="Schließen" Click="OnClose" />
+                </WrapPanel>
+                <TextBlock x:Name="StatusText" Foreground="#9A9AA2" FontSize="11"
+                           TextWrapping="Wrap" Margin="0,8,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

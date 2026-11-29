@@ -1,0 +1,146 @@
+<Window x:Class="G19Control.App.Macros.MacroWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Makro-Editor"
+        Height="840" Width="1180" MinHeight="680" MinWidth="1040"
+        Background="#1B1B1F" Foreground="#E8E8EA"
+        WindowStartupLocation="CenterOwner"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <Style TargetType="TreeView">
+            <Setter Property="Background" Value="#1B1B1F" />
+            <Setter Property="Foreground" Value="#CFCFD6" />
+            <Setter Property="BorderBrush" Value="#3C3C46" />
+        </Style>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#CFCFD6" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="330" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- macro list and its properties -->
+        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Makros" Style="{StaticResource CardTitle}" />
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <WrapPanel>
+                        <Button Content="Neu" Click="OnNewMacro" />
+                        <Button Content="Duplizieren" Click="OnDuplicateMacro" />
+                        <Button Content="Löschen" Click="OnDeleteMacro" />
+                    </WrapPanel>
+
+                    <TextBlock Text="Name" Foreground="#9A9AA2" FontSize="11" Margin="0,4,0,2" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="MacroName" Grid.Column="0" Margin="0,0,6,0"
+                                 KeyDown="OnMacroNameKeyDown" />
+                        <Button Grid.Column="1" Content="Umbenennen" Margin="0" Click="OnRenameMacro" />
+                    </Grid>
+
+                    <TextBlock Text="Globaler Hotkey (z. B. Ctrl+Alt+1)" Foreground="#9A9AA2"
+                               FontSize="11" Margin="0,8,0,2" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="MacroHotkey" Grid.Column="0" Margin="0,0,6,0"
+                                 KeyDown="OnMacroHotkeyKeyDown" />
+                        <Button Grid.Column="1" Content="Setzen" Margin="0" Click="OnApplyHotkey" />
+                    </Grid>
+                    <Button Content="Hotkey entfernen" Click="OnClearHotkey" Margin="0,6,0,0" />
+
+                    <TextBlock Text="Wiedergabe" Foreground="#9A9AA2" FontSize="11"
+                               Margin="0,10,0,2" />
+                    <CheckBox x:Name="MacroToggle"
+                              Content="Toggle – 2. Auslösen stoppt (aus = neu starten)"
+                              FontSize="11" Foreground="#CFCFD6" />
+
+                    <TextBlock Text="Wiederholung" Foreground="#9A9AA2" FontSize="11"
+                               Margin="0,6,0,2" />
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox x:Name="MacroRepeatSelect" Width="112"
+                                  SelectionChanged="OnMacroRepeatSelectionChanged" />
+                        <TextBox x:Name="MacroRepeatCount" Width="56" Margin="6,0,0,0"
+                                 ToolTip="Anzahl, wenn „x-mal“ gewählt ist" />
+                    </StackPanel>
+
+                    <TextBlock Text="Folgemakro" Foreground="#9A9AA2" FontSize="11"
+                               Margin="0,6,0,2" />
+                    <ComboBox x:Name="MacroNext" />
+                    <CheckBox x:Name="IgnoreCycleWarning" Content="Kreiswarnung ignorieren"
+                              FontSize="11" Foreground="#CFCFD6" Margin="0,4,0,0" />
+                    <Button Content="Wiedergabe übernehmen" Click="OnApplyPlayback"
+                            Margin="0,6,0,0" />
+
+                    <TextBlock x:Name="MacroStatus" Foreground="#9A9AA2" FontSize="11"
+                               TextWrapping="Wrap" Margin="0,6,0,0" />
+                </StackPanel>
+
+                <ListBox x:Name="MacroList" Margin="0,0,0,8" SelectionChanged="OnMacroSelected" />
+            </DockPanel>
+        </Border>
+
+        <!-- steps and editor -->
+        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0">
+                    <Button x:Name="RecordButton" Content="● Aufnehmen" Click="OnRecord" />
+                    <Button x:Name="PlayButton" Content="▶ Abspielen" Click="OnPlay" />
+                    <Button Content="■ Stop" Click="OnStop" />
+
+                    <ComboBox x:Name="NewStepType" Width="176" Margin="12,0,6,6" />
+                    <Button Content="＋ Schritt" Click="OnAddStep" />
+                    <Button Content="▲" Click="OnMoveUp" ToolTip="nach oben" />
+                    <Button Content="▼" Click="OnMoveDown" ToolTip="nach unten" />
+                    <Button Content="Duplizieren" Click="OnDuplicateStep" />
+                    <Button Content="Löschen" Click="OnDeleteStep" />
+                </WrapPanel>
+
+                <ListBox x:Name="StepList" Grid.Row="1" SelectionChanged="OnStepSelected"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                         VirtualizingPanel.IsVirtualizing="False">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Text}" Foreground="{Binding Brush}"
+                                       Margin="{Binding Indent}" FontFamily="Consolas" FontSize="12" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <ScrollViewer Grid.Row="2" MaxHeight="340" Margin="0,8,0,0"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="EditorPanel" />
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- status -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#232327" BorderBrush="#33333C"
+                BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,4,0,0">
+            <TextBlock x:Name="StatusText" Foreground="#9A9AA2" FontSize="11"
+                       TextTrimming="CharacterEllipsis" Text="Bereit." />
+        </Border>
+    </Grid>
+</Window>

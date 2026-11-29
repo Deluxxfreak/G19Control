@@ -1,0 +1,56 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Native foreign-process proof: built locally by run-native-proof.ps1
+/tests/native/lgs-shim-bridge/*.dll
+/tests/native/lgs-shim-bridge/*.exe
+
+# Applet proof: local registry backup and built bridge (run-applet-proof.ps1)
+/tests/native/lgs-applet-bridge/bin/
+/tests/native/lgs-applet-bridge/logs/*registry-backup.json
+
+# Test and diagnostic artifacts produced locally
+/video.png
+*.log
+recording.log
+captures/*.local.jsonl
+TestResults/
+*.trx
+*.coverage
+
+# Generated layout previews / plugin renders
+/out/
+*.tmp
+*.bak
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Never commit credentials or keys
+*.pfx
+*.snk
+id_rsa*
+id_ed25519*
+*.token
+secrets.json
+
+# Firmware dumps of the G19 display unit stay local (copyrighted, large, see docs/research/display-hardware.md)
+/docs/research/firmware/
+*.nand
+*.nanddump

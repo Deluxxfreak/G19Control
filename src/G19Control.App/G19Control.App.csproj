@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>G19Control.App</RootNamespace>
+    <AssemblyName>g19control</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The shared dictionary is embedded in G19Control.Localization and shipped as a payload file. -->
+    <ProjectReference Include="..\G19Control.Localization\G19Control.Localization.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\G19Control.Core\G19Control.Core.csproj" />
+    <ProjectReference Include="..\G19Control.LcdSdk\G19Control.LcdSdk.csproj" />
+    <ProjectReference Include="..\G19Control.LgsShim\G19Control.LgsShim.csproj" />
+    <ProjectReference Include="..\G19Control.LgsIpc\G19Control.LgsIpc.csproj" />
+  </ItemGroup>
+
+  <!-- WPF and WinForms both define Application, MessageBox, Button, Color, Brush, ... so the
+       WinForms namespace stays out of the global usings; TrayIcon.cs imports it explicitly. -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>
